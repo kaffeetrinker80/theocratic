@@ -202,6 +202,22 @@
   .contact-link{color:inherit;text-decoration:none}
   .contact-link:hover,.contact-link:focus{text-decoration:underline;text-decoration-color:var(--navy-soft)}
   .contact-link:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:2px}
+  /* Copy button next to email / phone (screen only, hidden in print via .screen-only) */
+  .cell:has(.copy-btn){display:flex;align-items:center;gap:4px}
+  .cell:has(.copy-btn) .contact-link,.cell:has(.copy-btn) .contact-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .copy-btn{
+    display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+    width:1.45em;height:1.45em;min-width:18px;min-height:18px;padding:0;margin-left:4px;
+    border:1px solid rgba(37,65,95,.22);border-radius:5px;background:#fff;color:var(--navy);
+    font-size:inherit;line-height:1;vertical-align:middle;cursor:pointer;opacity:.55;
+    transition:opacity .14s ease,background .14s ease,border-color .14s ease
+  }
+  .cell:has(.copy-btn) .copy-btn{margin-left:0}
+  .copy-btn svg{width:62%;height:62%;pointer-events:none}
+  .person-row:hover .copy-btn,.group-title:hover .copy-btn,.person-extra:hover .copy-btn,.copy-btn:focus-visible{opacity:1}
+  .copy-btn:hover{background:rgba(37,65,95,.08);border-color:var(--navy-soft);opacity:1}
+  .copy-btn.copied{background:#e6f2ea;border-color:#5b9a70;color:#2f6b43;opacity:1}
+  @media (hover:none){.copy-btn{opacity:1}}
   .info-btn{
     width:25px;height:25px;padding:0;border:1px solid rgba(37,65,95,.28);border-radius:999px;
     background:#fff;color:var(--navy);font-weight:700;line-height:1;
@@ -632,7 +648,7 @@
   <div class="brand">
     <span class="brand-dot" aria-hidden="true"></span>
     <div style="min-width:0">
-      <h1>Convention Organization Chart <span class="ver">v1.10.6</span></h1>
+      <h1>Convention Organization Chart <span class="ver">v1.10.7</span></h1>
       <p>Editable English template · separate personnel master JSON · local autosave · A4 landscape print</p>
     </div>
   </div>
@@ -1320,7 +1336,28 @@
   function emailLink(value, placeholder='—'){
     const text = String(value ?? '').trim();
     if(!text) return `<span class="placeholder">${esc(placeholder)}</span>`;
-    return `<a class="contact-link" href="${esc('mailto:'+text)}" title="Write email">${esc(text)}</a>`;
+    return `<a class="contact-link" href="${esc('mailto:'+text)}" title="Write email">${esc(text)}</a>${copyButton(text,'Email')}`;
+  }
+
+  const COPY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+  const CHECK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+  function copyButton(text,label){
+    return `<button type="button" class="copy-btn screen-only" data-copy="${esc(text)}" data-copy-label="${esc(label)}" title="Copy ${esc(label.toLowerCase())}" aria-label="Copy ${esc(label.toLowerCase())}">${COPY_ICON}</button>`;
+  }
+
+  async function copyText(text){
+    try{
+      if(navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(text); return true; }
+    }catch(err){ /* fall through to legacy copy */ }
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly','');
+    ta.style.cssText = 'position:fixed;top:-1000px;left:-1000px;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try{ ok = document.execCommand('copy'); }catch(err){ ok = false; }
+    ta.remove();
+    return ok;
   }
 
   function phoneToWhatsApp(value){
@@ -1337,9 +1374,9 @@
     const text = String(value ?? '').trim();
     if(!text) return `<span class="placeholder">${esc(placeholder)}</span>`;
     const number = phoneToWhatsApp(text);
-    return number
+    return (number
       ? `<a class="contact-link" href="https://wa.me/${esc(number)}" target="_blank" rel="noopener noreferrer" title="Open WhatsApp chat">${esc(text)}</a>`
-      : esc(text);
+      : `<span class="contact-text">${esc(text)}</span>`) + copyButton(text,'Phone');
   }
 
   // Accepts "2001", "14.03.2001", "14/03/2001", "2001-03-14" (and 2-digit day/month variants).
@@ -2214,7 +2251,19 @@
     array.splice(to,0,item);
   }
 
-  preview.addEventListener('click', e => {
+  preview.addEventListener('click', async e => {
+    const copyBtn = e.target.closest('[data-copy]');
+    if(copyBtn){
+      e.preventDefault(); e.stopPropagation();
+      const ok = await copyText(copyBtn.dataset.copy);
+      toast(ok ? `${copyBtn.dataset.copyLabel || 'Text'} copied: ${copyBtn.dataset.copy}` : 'Copy failed – please copy manually');
+      if(ok){
+        copyBtn.classList.add('copied'); copyBtn.innerHTML = CHECK_ICON;
+        clearTimeout(copyBtn._t);
+        copyBtn._t = setTimeout(()=>{ copyBtn.classList.remove('copied'); copyBtn.innerHTML = COPY_ICON; },1400);
+      }
+      return;
+    }
     const btn = e.target.closest('[data-person-details]');
     if(!btn) return;
     openPersonDetails(btn.dataset.personDetails);
