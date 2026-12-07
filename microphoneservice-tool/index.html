@@ -1,14 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
- <!-- Icons + Manifest -->
+<!-- Icons + Manifest -->
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#172f4d">
+<meta name="theme-color" content="#0e2440">
 <meta name="apple-mobile-web-app-title" content="Microphone Service">
 <meta name="application-name" content="Microphone Service Tool">
 
@@ -19,293 +18,295 @@
 <meta property="og:url" content="https://kaffeetrinker80.github.io/theocratic/microphoneservice-tool/">
 <meta property="og:image" content="https://kaffeetrinker80.github.io/theocratic/microphoneservice-tool/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-
+ <meta charset="UTF-8">
  <title>Microphone Service Tool</title>
  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 
 <link rel="icon" type="image/png" sizes="32x32" href="microphone-service-icon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="microphone-service-icon-180.png">
 <link rel="manifest" href="microphone-service-manifest.json">
-<meta name="theme-color" content="#1557b0">
 
- <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
  <style>
  :root{
- --bg-body:#f4f6fa;
- --bg-header-grad1:#304ffe;
- --bg-header-grad2:#00bfa5;
- --text-main:#222;
- --text-muted:#777;
- --card-bg:#fff;
- --card-border:#e0e4ef;
- --tab-border:#e0e4ef;
- --input-bg:#fff;
- --input-border:#cfd4e5;
- --table-header-bg:#f3f5ff;
- --table-border:#e2e6f0;
- --table-row-hover:#eef2ff;
- --badge-midweek-bg:#e3f2fd;
- --badge-midweek-text:#1565c0;
- --badge-weekend-bg:#e8f5e9;
- --badge-weekend-text:#2e7d32;
- --footer-text:#888;
- --button-secondary-bg:#e3e7ff;
- --button-secondary-border:transparent;
- --button-secondary-text:#1a237e;
- --brother-row-border:#eceff5;
-
- /* bar fill color (light mode) */
- --bar-fill: var(--bg-header-grad1);
+  --bg:#eef2f7;
+  --surface:#ffffff;
+  --surface-2:#f5f7fb;
+  --border:#e2e8f0;
+  --border-strong:#cbd5e1;
+  --text:#0f172a;
+  --muted:#64748b;
+  --accent:#1557b0;
+  --accent-hover:#0f4590;
+  --accent-soft:#e6efff;
+  --accent-text:#0f3d80;
+  --hdr1:#0e2440;
+  --hdr2:#1557b0;
+  --mid-bg:#e6efff;
+  --mid-text:#1d4ed8;
+  --wk-bg:#dcfce7;
+  --wk-text:#15803d;
+  --green:#16a34a;
+  --orange:#f59e0b;
+  --red:#ef4444;
+  --next:#1557b0;
+  --next-soft:rgba(21,87,176,.07);
+  --shadow:0 1px 2px rgba(15,23,42,.05),0 6px 18px rgba(15,23,42,.06);
+  --radius:14px;
+  --bar-fill:#1557b0;
  }
-
  body.dark-mode{
- --bg-body:#2b2f36;
- --bg-header-grad1:#2a2f36;
- --bg-header-grad2:#3a414d;
- --text-main:#f3f4f6;
- --text-muted:#cbd5e1;
- --card-bg:#323842;
- --card-border:#46505f;
- --tab-border:#46505f;
- --input-bg:#2f3540;
- --input-border:#556175;
- --table-header-bg:#3a414d;
- --table-border:#46505f;
- --table-row-hover:#404857;
- --badge-midweek-bg:#2b3f7a;
- --badge-midweek-text:#e5edff;
- --badge-weekend-bg:#1f6b5b;
- --badge-weekend-text:#d7fff3;
- --footer-text:#aab4c4;
- --button-secondary-bg:#2f3540;
- --button-secondary-border:#556175;
- --button-secondary-text:#f3f4f6;
- --brother-row-border:#46505f;
-
- /* make bars clearly visible in dark mode */
- --bar-fill: #93c5fd;
+  color-scheme:dark;
+  --bg:#0d141c;
+  --surface:#151f2a;
+  --surface-2:#1b2733;
+  --border:#263443;
+  --border-strong:#34465a;
+  --text:#e5edf6;
+  --muted:#93a4b8;
+  --accent:#3b82f6;
+  --accent-hover:#2563eb;
+  --accent-soft:#1c2c44;
+  --accent-text:#bfdbfe;
+  --hdr1:#0a1119;
+  --hdr2:#13304f;
+  --mid-bg:#1c2c4a;
+  --mid-text:#bfd4ff;
+  --wk-bg:#123524;
+  --wk-text:#bbf7d0;
+  --green:#22c55e;
+  --orange:#fbbf24;
+  --red:#f87171;
+  --next:#60a5fa;
+  --next-soft:rgba(96,165,250,.09);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25);
+  --bar-fill:#60a5fa;
  }
 
  *{box-sizing:border-box}
- body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg-body);color:var(--text-main)}
- header{
- background:linear-gradient(135deg,var(--bg-header-grad1),var(--bg-header-grad2));
- color:#fff;padding:16px 20px 18px;box-shadow:0 2px 8px rgba(0,0,0,.35)
+ html{-webkit-text-size-adjust:100%}
+ body{
+  margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.4;
  }
- .header-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
- header h1{margin:0;font-size:1.6rem;letter-spacing:.03em}
- header p{margin:4px 0 0;font-size:.95rem;opacity:.95}
+ b{font-weight:600}
+ code{font-size:.85em;background:var(--surface-2);border:1px solid var(--border);border-radius:5px;padding:1px 5px}
 
- .header-actions{display:flex;align-items:center;gap:10px}
- .theme-toggle-btn{
- background:rgba(15,23,42,.25);border:1px solid rgba(148,163,184,.7);color:#e5e7eb;
- border-radius:999px;padding:6px 12px;cursor:pointer;font-size:.8rem;display:inline-flex;align-items:center;gap:6px
+ /* ---------- header ---------- */
+ header{
+  background:linear-gradient(135deg,var(--hdr1) 0%,var(--hdr2) 100%);
+  color:#fff;padding:18px 20px 20px;
+  padding-top:max(18px, env(safe-area-inset-top));
  }
+ .header-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
+ .brand{display:flex;align-items:center;gap:14px;min-width:0}
+ .brand-icon{
+  flex:0 0 auto;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:1.45rem;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+ }
+ header h1{margin:0;font-size:1.45rem;font-weight:700;letter-spacing:.01em;line-height:1.2}
+ header h1 .h-app{font-weight:400;opacity:.8}
+ header p{margin:3px 0 0;font-size:.88rem;opacity:.85}
+
+ .header-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+ .theme-toggle-btn{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;
+  border-radius:999px;padding:7px 12px;cursor:pointer;font-size:.8rem;display:inline-flex;align-items:center;gap:6px
+ }
+ .theme-toggle-btn:hover{background:rgba(255,255,255,.18)}
  .theme-toggle-btn span.icon{font-size:1rem}
 
  .sync-chip{
- display:inline-flex;align-items:center;gap:8px;
- padding:6px 10px;border-radius:999px;
- background:rgba(15,23,42,.20);
- border:1px solid rgba(148,163,184,.65);
- color:#e5e7eb;font-size:.8rem;user-select:none;
+  display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);
+  color:#fff;font-size:.8rem;user-select:none;
  }
  .sync-chip-text{display:flex;flex-direction:column;line-height:1.15}
- .sync-chip-detail{font-size:.72rem;opacity:.82;font-weight:400;margin-top:1px}
- .dot{width:10px;height:10px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 2px rgba(255,255,255,.15) inset}
- .dot.ok{background:#22c55e}
- .dot.warn{background:#f59e0b}
- .dot.bad{background:#ef4444}
+ .sync-chip-detail{font-size:.72rem;opacity:.78;font-weight:400;margin-top:1px}
+ .dot{width:10px;height:10px;border-radius:50%;background:#ef4444;flex:0 0 auto}
+ .dot.ok{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.25)}
+ .dot.warn{background:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.25)}
+ .dot.bad{background:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.25)}
 
- .container{max-width:1100px;margin:20px auto;padding:0 16px 30px}
+ /* ---------- layout ---------- */
+ .container{max-width:1100px;margin:0 auto;padding:16px 16px 30px}
  .card{
- background:var(--card-bg);border-radius:10px;box-shadow:0 2px 8px rgba(15,23,42,.15);
- padding:16px 18px 20px;border:1px solid var(--card-border)
+  background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:18px 20px 20px;border:1px solid var(--border);margin-bottom:16px;
  }
- .tabs{display:flex;gap:8px;margin-bottom:16px;border-bottom:1px solid var(--tab-border)}
+ .card h3{margin:0 0 4px;font-size:1.02rem}
+
+ .tabs{
+  display:flex;gap:4px;margin:0 0 16px;padding:4px;background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;box-shadow:var(--shadow);width:max-content;max-width:100%;
+ }
  .tab-button{
- border:none;background:transparent;padding:10px 14px;cursor:pointer;font-size:.95rem;border-radius:8px 8px 0 0;
- border-bottom:2px solid transparent;display:flex;align-items:center;gap:6px;color:var(--text-muted)
+  border:none;background:transparent;padding:9px 16px;cursor:pointer;font-size:.92rem;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;gap:6px;color:var(--muted);font-weight:500;white-space:nowrap
  }
- .tab-button.active{background:var(--card-bg);border-color:#3b82f6;font-weight:600;color:var(--text-main)}
- .tab-content{display:none;margin-top:4px}
+ .tab-button:hover{color:var(--text)}
+ .tab-button.active{background:var(--accent);color:#fff;font-weight:600}
+ .tab-content{display:none}
  .tab-content.active{display:block}
 
- .controls{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px;align-items:flex-end}
+ /* ---------- form ---------- */
+ .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
  .form-group{display:flex;flex-direction:column;font-size:.9rem}
- label{margin-bottom:3px;color:var(--text-muted)}
- input[type="text"],input[type="date"],select{
- padding:6px 8px;border-radius:6px;border:1px solid var(--input-border);font-size:.9rem;background:var(--input-bg);color:var(--text-main)
+ label{margin-bottom:4px;color:var(--muted);font-size:.8rem;font-weight:500}
+ input[type="text"],input[type="date"],input[type="time"],select{
+  padding:8px 10px;border-radius:9px;border:1px solid var(--border-strong);font-size:.9rem;
+  background:var(--surface);color:var(--text);min-height:38px;font-family:inherit
  }
- input::placeholder{color:var(--text-muted)}
- button.primary{background:#3b82f6;color:#fff;border:none;border-radius:6px;padding:8px 14px;cursor:pointer;font-size:.9rem;font-weight:500}
- button.secondary{background:var(--button-secondary-bg);color:var(--button-secondary-text);border:1px solid var(--button-secondary-border);border-radius:6px;padding:8px 12px;cursor:pointer;font-size:.85rem}
- button.danger{background:#7f1d1d;color:#fee2e2;border:none;border-radius:6px;padding:6px 10px;cursor:pointer;font-size:.8rem}
- button.primary:hover{background:#2563eb}
- button.secondary:hover{opacity:.9}
- button.danger:hover{background:#b91c1c}
+ input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+ input::placeholder{color:var(--muted)}
+ button{font-family:inherit}
+ button.primary{background:var(--accent);color:#fff;border:none;border-radius:9px;padding:9px 16px;cursor:pointer;font-size:.9rem;font-weight:600;min-height:38px}
+ button.secondary{background:var(--accent-soft);color:var(--accent-text);border:1px solid transparent;border-radius:9px;padding:9px 14px;cursor:pointer;font-size:.86rem;font-weight:500;min-height:38px}
+ button.danger{background:transparent;color:var(--red);border:1px solid color-mix(in srgb, var(--red) 45%, transparent);border-radius:9px;padding:7px 12px;cursor:pointer;font-size:.82rem;font-weight:500}
+ button.primary:hover{background:var(--accent-hover)}
+ button.secondary:hover{filter:brightness(.96)}
+ button.danger:hover{background:var(--red);color:#fff}
 
- table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.9rem}
- th,td{border-bottom:1px solid var(--table-border);padding:6px 6px;text-align:left}
- th{
- background:var(--table-header-bg);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted)
+ .muted{color:var(--muted);font-size:.86rem}
+
+ /* ---------- planner bar ---------- */
+ .plan-bar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px
  }
- tr:hover td{background:var(--table-row-hover)}
- .badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:.75rem}
- .badge-midweek{background:var(--badge-midweek-bg);color:var(--badge-midweek-text)}
- .badge-weekend{background:var(--badge-weekend-bg);color:var(--badge-weekend-text)}
- .muted{color:var(--text-muted);font-size:.85rem}
+ .plan-summary{font-size:.95rem}
+ .plan-summary b{color:var(--accent)}
+ body.dark-mode .plan-summary b{color:var(--next)}
 
- .brother-row{display:flex;align-items:center;justify-content:space-between;padding:4px 0;border-bottom:1px dashed var(--brother-row-border);font-size:.9rem;gap:10px}
- .brother-row .left{display:flex;flex-direction:column;min-width:210px}
- .brother-row .right{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
- .brother-row input[type="date"]{padding:5px 7px;font-size:.82rem}
- .chip{
- display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:999px;border:1px solid var(--table-border);
- font-size:.78rem;color:var(--text-muted);background:rgba(148,163,184,.10);white-space:nowrap;
+ .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.8rem;color:var(--muted);margin:2px 0 14px}
+ .legend span{display:inline-flex;align-items:center;gap:6px}
+ .legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+ .legend .lg-green{background:var(--green)}
+ .legend .lg-orange{background:var(--orange)}
+ .legend .lg-red{background:var(--red)}
+
+ .filters{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:12px}
+
+ details.tools{
+  border:1px solid var(--border);border-radius:12px;background:var(--surface-2);margin-bottom:14px
  }
- .select-info{margin-top:4px;font-size:.75rem;color:var(--text-muted);line-height:1.15;white-space:nowrap}
-
- footer{margin-top:18px;font-size:.75rem;color:var(--footer-text);text-align:right}
-
- @media print{
- body{background:#fff!important;color:#000!important}
- header{background:#fff!important;color:#000!important;box-shadow:none!important;border-bottom:1px solid #000}
- .tabs,#brothers-tab,#json-tab,#plan-controls,footer,.sync-toast{display:none!important}
- th{background:#f3f4f6!important;color:#111827!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- tr:hover td{background:#fff!important}
+ details.tools > summary{
+  cursor:pointer;padding:10px 14px;font-size:.88rem;font-weight:600;color:var(--muted);list-style:none;user-select:none
  }
-
- .sync-panel{
- margin-top:10px;padding:10px 12px;border:1px solid var(--card-border);border-radius:10px;background:rgba(148,163,184,.06);
- }
- .sync-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
- .sync-kv{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:.85rem;color:var(--text-muted)}
- .sync-kv b{color:var(--text-main);font-weight:600}
+ details.tools > summary::-webkit-details-marker{display:none}
+ details.tools > summary::after{content:"▾";float:right;transition:transform .15s}
+ details.tools[open] > summary::after{transform:rotate(180deg)}
+ details.tools .controls{padding:0 14px 14px}
 
  .planner-sync-btn{
- margin-left:auto;
- min-width:190px;
- font-weight:600;
- border-radius:999px;
- padding:8px 14px;
- border:1px solid transparent;
- cursor:pointer;
- transition:transform .05s ease, opacity .15s ease;
+  font-weight:600;border-radius:999px;padding:8px 16px;border:1px solid transparent;cursor:pointer;font-size:.86rem;
+  transition:transform .05s ease, opacity .15s ease;min-height:38px
  }
- .planner-sync-btn:hover{opacity:.95}
+ .planner-sync-btn:hover{opacity:.92}
  .planner-sync-btn:active{transform:translateY(1px)}
- .planner-sync-btn.state-disabled{
- background:#e5e7eb;
- color:#4b5563;
- border-color:#cbd5e1;
- }
- .planner-sync-btn.state-unsaved{
- background:#b91c1c;
- color:#fff;
- border-color:#991b1b;
- }
- .planner-sync-btn.state-saved{
- background:#15803d;
- color:#fff;
- border-color:#166534;
- }
- .planner-sync-btn.state-working{
- background:#b45309;
- color:#fff;
- border-color:#92400e;
- }
+ .planner-sync-btn.state-disabled{background:#e5e7eb;color:#4b5563;border-color:#cbd5e1}
+ .planner-sync-btn.state-unsaved{background:#b91c1c;color:#fff}
+ .planner-sync-btn.state-saved{background:#15803d;color:#fff}
+ .planner-sync-btn.state-working{background:#b45309;color:#fff}
+ body.dark-mode .planner-sync-btn.state-disabled{background:#374151;color:#e5e7eb;border-color:#4b5563}
+ body.dark-mode .planner-sync-btn.state-unsaved{background:#dc2626}
+ body.dark-mode .planner-sync-btn.state-saved{background:#16a34a}
+ body.dark-mode .planner-sync-btn.state-working{background:#d97706}
 
- .planner-sync-wrap{
- margin-left:auto;
- display:flex;
- align-items:center;
- gap:10px;
- flex-wrap:wrap;
- }
-
- .planner-sync-status{
- font-size:.82rem;
- color:var(--text-muted);
- white-space:nowrap;
- min-width:170px;
- text-align:right;
- transition:color .2s ease, opacity .2s ease;
- }
+ .planner-sync-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+ .planner-sync-status{font-size:.82rem;color:var(--muted);white-space:nowrap;transition:color .2s ease}
  .planner-sync-status.saved{color:#15803d;font-weight:600}
  .planner-sync-status.unsaved{color:#b91c1c;font-weight:600}
  .planner-sync-status.saving{color:#b45309;font-weight:600}
- body.dark-mode .planner-sync-status.saved{color:#bbf7d0}
- body.dark-mode .planner-sync-status.unsaved{color:#fecaca}
- body.dark-mode .planner-sync-status.saving{color:#fde68a}
+ body.dark-mode .planner-sync-status.saved{color:#86efac}
+ body.dark-mode .planner-sync-status.unsaved{color:#fca5a5}
+ body.dark-mode .planner-sync-status.saving{color:#fcd34d}
 
- .sync-device-row{
- display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:10px;
+ /* ---------- table ---------- */
+ .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px}
+ table{width:100%;border-collapse:collapse;font-size:.9rem}
+ th,td{border-bottom:1px solid var(--border);padding:9px 10px;text-align:left;vertical-align:top}
+ tbody tr:last-child td{border-bottom:none}
+ th{
+  background:var(--surface-2);font-weight:600;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)
  }
- .sync-device-row .form-group{min-width:220px}
- .sync-banner{
- display:none;margin-top:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--card-border);
- background:rgba(59,130,246,.10);font-size:.88rem;line-height:1.35;
- }
- .sync-banner.show{display:block}
- .sync-banner.cloud-newer{background:rgba(245,158,11,.13);border-color:rgba(245,158,11,.45)}
- .sync-banner.local-newer{background:rgba(59,130,246,.12);border-color:rgba(59,130,246,.45)}
- .sync-banner.same{background:rgba(34,197,94,.10);border-color:rgba(34,197,94,.40)}
- .sync-banner-title{font-weight:700;margin-bottom:2px}
- .sync-banner-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
- .sync-banner-actions button{padding:6px 10px;border-radius:999px;font-size:.8rem}
+ tbody tr:hover td{background:var(--surface-2)}
+ #assignmentsTable td{vertical-align:middle}
+ #assignmentsTable td:nth-child(1){font-weight:600;white-space:nowrap}
+ #assignmentsTable select{width:100%;min-width:210px}
+ tr.is-past td{color:var(--muted)}
+ tr.is-past select{opacity:.75}
+ tr.is-next td{background:var(--next-soft)}
+ tr.is-next td:first-child{box-shadow:inset 4px 0 0 var(--next)}
+ tr.is-nomeeting td{background:repeating-linear-gradient(135deg,transparent 0 8px,rgba(148,163,184,.07) 8px 16px)}
 
- .sync-toast{
-  position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);
-  background:#111827;color:#f9fafb;border:1px solid #374151;
-  padding:10px 16px;border-radius:999px;font-size:.85rem;
-  box-shadow:0 6px 20px rgba(0,0,0,.35);
-  opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;z-index:9999;
+ .badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:.74rem;font-weight:600}
+ .badge-midweek{background:var(--mid-bg);color:var(--mid-text)}
+ .badge-weekend{background:var(--wk-bg);color:var(--wk-text)}
+ .pill-next{
+  display:inline-block;padding:3px 9px;border-radius:999px;font-size:.72rem;font-weight:700;
+  background:var(--next);color:#fff;letter-spacing:.03em
  }
- .sync-toast.show{opacity:1;transform:translate(-50%,0)}
- .sync-device-hint{
- display:none;margin-top:8px;padding:8px 10px;border-radius:8px;
- background:rgba(59,130,246,.10);border:1px solid rgba(59,130,246,.25);
- color:#1e3a8a;font-size:.8rem;line-height:1.35;
- }
- body.dark-mode .sync-device-hint{background:rgba(96,165,250,.12);border-color:rgba(96,165,250,.32);color:#dbeafe}
- .sync-device-hint.show{display:block}
- .sync-device-hint button{
- margin-left:8px;border:none;background:transparent;color:inherit;text-decoration:underline;
- cursor:pointer;font:inherit;padding:0;
- }
+ body.dark-mode .pill-next{color:#0b1520}
+ .meeting-cell{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+ .suggest-btn{padding:5px 10px !important;min-height:0 !important;font-size:.78rem !important;border-radius:999px !important}
 
- body.dark-mode .planner-sync-btn.state-disabled{
- background:#374151;
- color:#e5e7eb;
- border-color:#4b5563;
- }
- body.dark-mode .planner-sync-btn.state-unsaved{
- background:#dc2626;
- color:#fff;
- border-color:#b91c1c;
- }
- body.dark-mode .planner-sync-btn.state-saved{
- background:#16a34a;
- color:#fff;
- border-color:#15803d;
- }
- body.dark-mode .planner-sync-btn.state-working{
- background:#d97706;
- color:#fff;
- border-color:#b45309;
- }
+ .select-info{margin-top:4px;font-size:.74rem;color:var(--muted);line-height:1.2}
 
- .bar-cell{min-width:180px}
- .bar-wrap{width:100%;height:12px;border-radius:999px;border:1px solid var(--table-border);background:rgba(148,163,184,.15);overflow:hidden}
- .bar-fill{height:100%;width:0%;background:var(--bar-fill)}
- .stat-heat{border-left:6px solid transparent}
- .stat-green{border-left-color:#16a34a}
- .stat-orange{border-left-color:#f59e0b}
- .stat-red{border-left-color:#ef4444}
- body.dark-mode .stat-green{border-left-color:#22c55e}
- body.dark-mode .stat-orange{border-left-color:#fbbf24}
- body.dark-mode .stat-red{border-left-color:#f87171}
+ select.heat-green{box-shadow:inset 4px 0 0 var(--green)}
+ select.heat-orange{box-shadow:inset 4px 0 0 var(--orange)}
+ select.heat-red{box-shadow:inset 4px 0 0 var(--red)}
+
+ /* ---------- mobile cards ---------- */
+ .mcards{display:none;flex-direction:column;gap:10px}
+ .mcard{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 12px 14px;box-shadow:var(--shadow)
+ }
+ .mcard.is-past{opacity:.7}
+ .mcard.is-next{border-color:var(--next);box-shadow:0 0 0 3px var(--next-soft),var(--shadow)}
+ .mcard.is-nomeeting{background:repeating-linear-gradient(135deg,var(--surface) 0 10px,var(--surface-2) 10px 20px)}
+ .mcard-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+ .mcard-when{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+ .mcard-day{font-weight:700;color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.04em}
+ .mcard-date{font-weight:700;font-size:1.08rem}
+ .mcard-time{color:var(--muted);font-size:.85rem}
+ .mcard-tags{display:flex;gap:6px;align-items:center;flex:0 0 auto}
+ .mslots{display:grid;gap:10px}
+ .mslot-label{font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700;margin-bottom:4px}
+ .mslot select{width:100%;font-size:16px;min-height:46px}
+ .mcard .suggest-btn{margin-top:10px;width:100%;padding:10px !important;font-size:.88rem !important}
+ .mcards-empty{padding:18px;text-align:center}
+
+ /* ---------- brothers ---------- */
+ .brother-add{margin-bottom:14px}
+ .brother-row{
+  display:flex;align-items:center;justify-content:space-between;padding:10px 0;
+  border-bottom:1px solid var(--border);font-size:.92rem;gap:12px
+ }
+ .brother-row:last-child{border-bottom:none}
+ .brother-row .left{display:flex;flex-direction:column;gap:3px;min-width:200px}
+ .brother-row .name{font-weight:600}
+ .brother-row .tags{display:flex;flex-wrap:wrap;gap:5px}
+ .brother-row .right{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
+ .brother-row input[type="date"]{padding:5px 7px;font-size:.82rem;min-height:32px}
+ .brother-row input[type="text"]{min-height:34px;padding:6px 9px;font-size:.85rem}
+ .brother-row.inactive .name{color:var(--muted);text-decoration:line-through}
+ .chip{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid var(--border);
+  font-size:.78rem;color:var(--muted);background:var(--surface-2);white-space:nowrap;margin:0
+ }
+ .tag{display:inline-block;font-size:.7rem;font-weight:600;padding:2px 8px;border-radius:999px}
+ .tag-away{background:rgba(245,158,11,.16);color:#a16207}
+ .tag-inactive{background:rgba(148,163,184,.2);color:var(--muted)}
+ body.dark-mode .tag-away{color:#fcd34d}
+
+ /* ---------- stats / sync ---------- */
+ .bar-cell{min-width:150px}
+ .bar-wrap{width:100%;height:10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);overflow:hidden}
+ .bar-fill{height:100%;width:0%;background:var(--bar-fill);border-radius:999px}
+ .stat-heat td:first-child{box-shadow:inset 4px 0 0 transparent;font-weight:600}
+ .stat-green td:first-child{box-shadow:inset 4px 0 0 var(--green)}
+ .stat-orange td:first-child{box-shadow:inset 4px 0 0 var(--orange)}
+ .stat-red td:first-child{box-shadow:inset 4px 0 0 var(--red)}
 
  select option.stat-green{background:#d2f1da;color:#0f3d20}
  select option.stat-orange{background:#fde7c2;color:#5a3b00}
@@ -313,24 +314,128 @@
  body.dark-mode select option.stat-green{background:#214b2f;color:#e9ffe9}
  body.dark-mode select option.stat-orange{background:#4b3a18;color:#fff3d6}
  body.dark-mode select option.stat-red{background:#4b1f1f;color:#ffe6e6}
+ select option.no-meeting-option{background:#dbeafe;color:#1e3a8a;font-style:italic;font-weight:600}
+ body.dark-mode select option.no-meeting-option{background:#1e3a5f;color:#bfdbfe}
 
- select option.no-meeting-option{
- background:#dbeafe;
- color:#1e3a8a;
- font-style:italic;
- font-weight:600;
+ .sync-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+ .sync-kv{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:.82rem;color:var(--muted)}
+ .sync-kv b{color:var(--text)}
+ .sync-device-row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:12px}
+ .sync-device-row .form-group{min-width:200px}
+ .sync-banner{
+  display:none;margin-top:12px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);
+  background:rgba(59,130,246,.10);font-size:.88rem;line-height:1.35;
  }
- body.dark-mode select option.no-meeting-option{
- background:#1e3a5f;
- color:#bfdbfe;
- }
+ .sync-banner.show{display:block}
+ .sync-banner.cloud-newer{background:rgba(245,158,11,.13);border-color:rgba(245,158,11,.45)}
+ .sync-banner.local-newer{background:rgba(59,130,246,.12);border-color:rgba(59,130,246,.45)}
+ .sync-banner.same{background:rgba(34,197,94,.10);border-color:rgba(34,197,94,.40)}
+ .sync-banner-title{font-weight:700;margin-bottom:2px}
+ #planBanner{margin:0 0 14px}
 
- @media (max-width:720px){
- header{padding:12px 10px 14px}
- .header-inner{flex-direction:column;align-items:flex-start}
- .card{padding:12px 12px 16px}
- th,td{padding:4px 4px}
- .tabs{flex-wrap:wrap}
+ .sync-toast{
+  position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,20px);
+  background:#111827;color:#f9fafb;border:1px solid #374151;max-width:calc(100% - 32px);
+  padding:10px 16px;border-radius:999px;font-size:.85rem;text-align:center;
+  box-shadow:0 6px 20px rgba(0,0,0,.35);
+  opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;z-index:9999;
+ }
+ .sync-toast.show{opacity:1;transform:translate(-50%,0)}
+ .sync-device-hint{
+  display:none;margin-top:10px;padding:8px 10px;border-radius:8px;
+  background:rgba(59,130,246,.10);border:1px solid rgba(59,130,246,.25);
+  color:#1e3a8a;font-size:.8rem;line-height:1.35;
+ }
+ body.dark-mode .sync-device-hint{background:rgba(96,165,250,.12);border-color:rgba(96,165,250,.32);color:#dbeafe}
+ .sync-device-hint.show{display:block}
+ .sync-device-hint button{margin-left:8px;border:none;background:transparent;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+
+ footer.app-footer{
+  max-width:1100px;margin:0 auto;padding:4px 16px calc(28px + env(safe-area-inset-bottom));
+  font-size:.78rem;color:var(--muted);text-align:center
+ }
+ footer.app-footer a{color:var(--muted)}
+
+ /* ---------- setup modal ---------- */
+ .modal-backdrop{
+  position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:16px;
+  background:rgba(8,15,25,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+ }
+ .modal-backdrop.show{display:flex}
+ .modal{
+  width:100%;max-width:420px;background:var(--surface);color:var(--text);border:1px solid var(--border);
+  border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.35);padding:22px 22px 18px;
+ }
+ .modal-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;background:var(--accent-soft);margin-bottom:12px}
+ .modal h2{margin:0 0 6px;font-size:1.2rem;line-height:1.25}
+ .modal p{margin:0 0 14px;color:var(--muted);font-size:.9rem}
+ .modal .form-group{margin-bottom:12px}
+ .modal input,.modal select{width:100%;font-size:16px;min-height:46px}
+ .modal input.code-input{letter-spacing:.5em;font-weight:700;text-align:center;font-size:1.3rem}
+ .modal-hint{font-size:.78rem;color:var(--muted);margin-top:4px}
+ .modal-error{display:none;margin:0 0 12px;padding:8px 10px;border-radius:9px;font-size:.85rem;
+  background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.4);color:#b91c1c}
+ body.dark-mode .modal-error{color:#fca5a5}
+ .modal-error.show{display:block}
+ .modal-actions{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+ .modal-actions button{width:100%;min-height:46px;font-size:.95rem}
+ .modal-actions .link-btn{background:transparent;border:none;color:var(--muted);font-size:.85rem;min-height:36px;cursor:pointer;text-decoration:underline}
+ .modal-replace-note{display:none;font-size:.78rem;color:#a16207;margin:-4px 0 12px}
+ body.dark-mode .modal-replace-note{color:#fcd34d}
+ .modal-replace-note.show{display:block}
+
+ /* ---------- mobile ---------- */
+ @media (max-width:700px){
+  .modal-backdrop{align-items:flex-end;padding:0}
+  .modal{max-width:none;border-radius:20px 20px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+  header{padding:14px 14px 16px;padding-top:max(14px, env(safe-area-inset-top))}
+  .brand{gap:10px}
+  .brand-icon{width:38px;height:38px;font-size:1.15rem;border-radius:11px}
+  header h1{font-size:1.12rem}
+  header h1 .h-sep,header h1 .h-app{display:none}
+  header p{font-size:.76rem}
+  .sync-chip{padding:8px;gap:0}
+  .sync-chip-text{display:none}
+  .theme-toggle-btn{padding:7px 9px}
+  .theme-toggle-btn .label{display:none}
+
+  .container{padding:12px 12px 20px}
+  .tabs{
+   position:sticky;top:0;z-index:30;width:100%;margin:0 0 12px;
+   border-radius:0 0 12px 12px;border-top:none;
+  }
+  .tabs{top:0}
+  .tab-button{flex:1;padding:10px 6px;font-size:.85rem}
+  .card{padding:14px;border-radius:12px}
+  .planner-sync-wrap{width:100%;justify-content:space-between}
+  .plan-bar{margin-bottom:10px}
+  .filters .filter-ym{display:none}
+  .filters .form-group{flex:1}
+  .filters select{width:100%;font-size:16px;min-height:44px}
+  .legend{gap:10px;margin-bottom:12px}
+  details.tools .controls > *{flex:1 1 auto}
+
+  .brother-row{flex-direction:column;align-items:stretch;gap:8px}
+  .brother-row .left{min-width:0}
+  .brother-row .right{justify-content:flex-start}
+  .brother-row input[type="text"]{flex:1 1 140px}
+  .brother-add .form-group{flex:1}
+  .sync-device-row .form-group{min-width:0;flex:1 1 100%}
+ }
+ body.is-mobile .mcards{display:flex}
+ body.is-mobile #assignmentsTableWrap{display:none}
+
+ @media print{
+  body{background:#fff!important;color:#000!important}
+  header{background:#fff!important;color:#000!important;border-bottom:1px solid #000}
+  .brand-icon,.header-actions,.tabs,#brothers-tab,#json-tab,#plan-controls,.plan-bar,.filters,.legend,
+  #planBanner,.app-footer,.sync-toast,.mcards,.suggest-btn,.select-info{display:none!important}
+  #assignmentsTableWrap{display:block!important;border:none}
+  .card{box-shadow:none;border:none;padding:0}
+  th{background:#f3f4f6!important;color:#111827!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  tbody tr:hover td,tr.is-next td{background:#fff!important;box-shadow:none!important}
+  tr.is-past td{color:#000}
+  select{border:none;appearance:none;-webkit-appearance:none;box-shadow:none!important;padding:0;min-height:0;background:transparent;color:#000}
  }
  </style>
 </head>
@@ -338,117 +443,156 @@
 <body>
 <header>
  <div class="header-inner">
- <div>
- <h1 id="headerTitle">Sample Congregation &ndash; Microphone Assignments</h1>
- <p id="headerSubtitle">Midweek Meeting (Wednesday 7:00 pm) &middot; Weekend Meeting (Sunday 1:00 pm)</p>
- </div>
+  <div class="brand">
+   <div class="brand-icon" aria-hidden="true">🎙️</div>
+   <div style="min-width:0">
+    <h1 id="headerTitle">Sample Congregation <span class="h-sep">&ndash;</span> <span class="h-app">Microphone Assignments</span></h1>
+    <p id="headerSubtitle">Midweek Meeting (Wednesday 7:00 pm) &middot; Weekend Meeting (Sunday 1:00 pm)</p>
+   </div>
+  </div>
 
- <div class="header-actions">
- <div class="sync-chip" title="Cloud sync status">
- <span id="sbDot" class="dot warn"></span>
- <span class="sync-chip-text">
- <span id="sbLabel">Cloud: connecting…</span>
- <span id="sbHeaderDetail" class="sync-chip-detail">Waiting for first sync</span>
- </span>
- </div>
-
- <button id="themeToggle" class="theme-toggle-btn" type="button">
- <span class="icon">🌙</span>
- <span class="label">Dark mode</span>
- </button>
- </div>
+  <div class="header-actions">
+   <div class="sync-chip" title="Cloud sync status">
+    <span id="sbDot" class="dot warn"></span>
+    <span class="sync-chip-text">
+     <span id="sbLabel">Cloud: connecting…</span>
+     <span id="sbHeaderDetail" class="sync-chip-detail">Waiting for first sync</span>
+    </span>
+   </div>
+   <button id="themeToggle" class="theme-toggle-btn" type="button" title="Toggle dark mode">
+    <span class="icon">🌙</span>
+    <span class="label">Dark mode</span>
+   </button>
+  </div>
  </div>
 </header>
 
-<div class="container">
- <div class="card">
+<main class="container">
 
- <div class="tabs">
- <button class="tab-button active" data-tab="plan-tab">📋 Planner</button>
- <button class="tab-button" data-tab="brothers-tab">👤 Brothers</button>
- <button class="tab-button" data-tab="json-tab">📊 JSON & Stats</button>
- </div>
+ <nav class="tabs">
+  <button class="tab-button active" data-tab="plan-tab">📋 Planner</button>
+  <button class="tab-button" data-tab="brothers-tab">👤 Brothers</button>
+  <button class="tab-button" data-tab="json-tab">📊 Stats &amp; Sync</button>
+ </nav>
 
- <div id="plan-tab" class="tab-content active">
- <p class="muted">Microphone assignments overview – data is stored locally in this browser. Use the filters to keep the view short.</p>
+ <!-- ================= PLANNER ================= -->
+ <section id="plan-tab" class="tab-content active">
+  <div class="card">
+   <div class="plan-bar">
+    <div class="plan-summary" id="planSummary"></div>
+    <div class="planner-sync-wrap">
+     <div class="planner-sync-status" id="plannerSyncStatus">Connecting to cloud…</div>
+     <button class="planner-sync-btn state-working" id="plannerSyncBtn" type="button" title="Sync with the cloud now">Connecting…</button>
+    </div>
+   </div>
 
- <div class="controls" id="plan-controls">
- <div class="form-group">
- <label for="startDate">Start date</label>
- <input type="date" id="startDate">
- </div>
- <button class="primary" id="addWeekBtn" type="button">Add 1 week</button>
- <button class="secondary" id="add4WeeksBtn" type="button">Add 4 weeks</button>
- <button class="secondary" id="clearMeetingsBtn" type="button">Clear all meetings</button>
- <button class="secondary" id="printBtn" type="button">Print planner</button>
- <div class="planner-sync-wrap">
- <div class="planner-sync-status" id="plannerSyncStatus">Connecting to cloud…</div>
- <button class="planner-sync-btn state-working" id="plannerSyncBtn" type="button" title="Sync with the cloud now">Connecting…</button>
-</div>
- </div>
+   <div id="planBanner" class="sync-banner"></div>
 
- <div class="controls">
- <div class="form-group">
- <label for="filterYear">Filter year</label>
- <select id="filterYear"><option value="all">All years</option></select>
- </div>
- <div class="form-group">
- <label for="filterMonth">Filter month</label>
- <select id="filterMonth"><option value="all">All months</option></select>
- </div>
- <div class="form-group">
- <label for="filterRange">View range</label>
- <select id="filterRange">
- <option value="focus">Focus (last 4 + next free)</option>
- <option value="around90">Around today (~3 months)</option>
- <option value="next90">Next ~3 months</option>
- <option value="last90">Last ~3 months</option>
- <option value="all">All (incl. history)</option>
- </select>
- </div>
- </div>
+   <div class="filters">
+    <div class="form-group">
+     <label for="filterRange">View</label>
+     <select id="filterRange">
+      <option value="focus">Focus (last 4 + next free)</option>
+      <option value="around90">Around today (~3 months)</option>
+      <option value="next90">Next ~3 months</option>
+      <option value="last90">Last ~3 months</option>
+      <option value="all">All (incl. history)</option>
+     </select>
+    </div>
+    <div class="form-group filter-ym">
+     <label for="filterYear">Year</label>
+     <select id="filterYear"><option value="all">All years</option></select>
+    </div>
+    <div class="form-group filter-ym">
+     <label for="filterMonth">Month</label>
+     <select id="filterMonth"><option value="all">All months</option></select>
+    </div>
+   </div>
 
- <table id="assignmentsTable">
- <thead>
- <tr>
- <th>Date</th><th>Day</th><th>Time</th><th>Meeting</th><th>Mic 1</th><th>Mic 2</th>
- </tr>
- </thead>
- <tbody></tbody>
- </table>
- </div>
+   <div class="legend">
+    <span><i class="lg-green"></i>due / longest ago</span>
+    <span><i class="lg-orange"></i>served within the cycle</span>
+    <span><i class="lg-red"></i>just served</span>
+   </div>
 
- <div id="brothers-tab" class="tab-content">
- <p class="muted">List of brothers for microphone duty. You can mark someone as inactive or unavailable until a date (e.g., sick / vacation). They appear in the Mic 1 / Mic 2 dropdowns.</p>
+   <details class="tools" id="plan-controls" open>
+    <summary>⚙️ Add meetings &amp; print</summary>
+    <div class="controls">
+     <div class="form-group">
+      <label for="startDate">Start date (only for the very first week)</label>
+      <input type="date" id="startDate">
+     </div>
+     <button class="primary" id="addWeekBtn" type="button">Add 1 week</button>
+     <button class="secondary" id="add4WeeksBtn" type="button">Add 4 weeks</button>
+     <button class="secondary" id="printBtn" type="button">🖨️ Print</button>
+     <button class="danger" id="clearMeetingsBtn" type="button">Clear all meetings</button>
+    </div>
+   </details>
 
- <div class="controls">
- <div class="form-group">
- <label for="newBrotherName">New brother</label>
- <input type="text" id="newBrotherName" placeholder="e.g. Aigner Ulrich">
- </div>
- <button class="primary" id="addBrotherBtn" type="button">Add brother</button>
- <button class="secondary" id="clearBrothersBtn" type="button">Clear all brothers</button>
- </div>
+   <div class="table-wrap" id="assignmentsTableWrap">
+    <table id="assignmentsTable">
+     <thead>
+      <tr>
+       <th>Date</th><th>Day</th><th>Time</th><th>Meeting</th><th>Mic 1</th><th>Mic 2</th>
+      </tr>
+     </thead>
+     <tbody></tbody>
+    </table>
+   </div>
 
- <div id="brothersList"></div>
- </div>
+   <div class="mcards" id="assignmentsCards"></div>
+  </div>
+ </section>
 
- <div id="json-tab" class="tab-content">
- <h3>JSON export / import</h3>
- <p class="muted">Export the current data as JSON (backup) or import a previously saved JSON file.</p>
+ <!-- ================= BROTHERS ================= -->
+ <section id="brothers-tab" class="tab-content">
+  <div class="card">
+   <h3>Brothers</h3>
+   <p class="muted" style="margin-top:0;">
+    Everyone who can do microphone duty. Untick <b>Active</b> to take someone out of the rotation, or set
+    <b>Unavailable until</b> (sick, vacation). Expired absences are removed automatically.
+   </p>
 
- <div class="controls">
- <button class="primary" id="exportJsonBtn" type="button">Export JSON</button>
- <button class="secondary" id="importJsonBtn" type="button">Import JSON</button>
- <input type="file" id="jsonFileInput" accept="application/json" style="display:none;">
- </div>
+   <div class="controls brother-add">
+    <div class="form-group">
+     <label for="newBrotherName">New brother</label>
+     <input type="text" id="newBrotherName" placeholder="e.g. Aigner Ulrich">
+    </div>
+    <button class="primary" id="addBrotherBtn" type="button">Add brother</button>
+   </div>
 
- <div class="sync-panel">
- <h3 style="margin-top:0;">Cloud sync</h3>
-   <p class="muted" style="margin-top:4px;">
-    All devices that open this page share <b>one</b> data record. Changes are uploaded automatically after a
-    short pause and picked up by the other devices within about 20 seconds. No login required &ndash; anyone
-    with the link can read and edit.
+   <div id="brothersList"></div>
+
+   <div class="controls" style="margin-top:16px;">
+    <button class="danger" id="clearBrothersBtn" type="button">Clear all brothers</button>
+   </div>
+  </div>
+ </section>
+
+ <!-- ================= STATS & SYNC ================= -->
+ <section id="json-tab" class="tab-content">
+
+  <div class="card">
+   <h3>Microphone duty statistics</h3>
+   <p class="muted" style="margin-top:0;">How often each brother had microphone duty (Mic 1, Mic 2, total).</p>
+   <div class="table-wrap">
+    <table id="statsTable" class="stats-table">
+     <thead>
+      <tr>
+       <th>Brother</th><th>Mic 1</th><th>Mic 2</th><th>Total</th>
+       <th class="bar-cell">Distribution</th><th>Last served</th><th>Weeks ago</th>
+      </tr>
+     </thead>
+     <tbody></tbody>
+    </table>
+   </div>
+  </div>
+
+  <div class="card">
+   <h3>Congregation &amp; cloud sync</h3>
+   <p class="muted" style="margin-top:0;">
+    All devices of a congregation share <b>one</b> data record. Changes are uploaded automatically after a
+    short pause and picked up by the other devices within about 20 seconds.
    </p>
 
    <div class="sync-device-row">
@@ -456,24 +600,21 @@
      <label for="sbCongregationSelect">Congregation</label>
      <select id="sbCongregationSelect"></select>
     </div>
-    <button class="secondary" id="sbSwitchCongBtn" type="button">Switch</button>
+    <button class="primary" id="sbSwitchCongBtn" type="button">Switch</button>
     <button class="secondary" id="sbNewCongBtn" type="button">&#10133; New congregation…</button>
-    <button class="secondary" id="sbForgetCodeBtn" type="button">&#128274; Forget code on this device</button>
-    <button class="danger" id="sbDeleteCongBtn" type="button">&#128465; Delete congregation</button>
    </div>
 
-   <p class="muted" id="sbCongregationCurrent" style="margin:8px 0 0;"></p>
+   <p class="muted" id="sbCongregationCurrent" style="margin:10px 0 0;"></p>
    <p class="muted" style="margin:4px 0 0;font-size:.78rem;">
-    Each congregation gets its own record, derived from its name. This separates the data &ndash;
-    protected by a 5-digit access code. The code is verified <b>in the database</b>, not in this page &ndash;
-    without it the record cannot be read or written. The list of congregation names is visible to everyone;
-    the data behind them is not.
+    Each congregation gets its own record, derived from its name, protected by a 5-digit access code.
+    The code is verified <b>in the database</b>, not in this page &ndash; without it the record cannot be read or written.
+    The list of congregation names is visible to everyone; the data behind them is not.
    </p>
 
    <div class="sync-device-row">
     <div class="form-group">
-     <label for="sbDeviceName">This device</label>
-     <input type="text" id="sbDeviceName" placeholder="e.g. Hall-PC" autocomplete="off">
+     <label for="sbDeviceName">Your name / device</label>
+     <input type="text" id="sbDeviceName" placeholder="e.g. Marco or Saal-PC" autocomplete="off">
     </div>
    </div>
 
@@ -494,8 +635,15 @@
     <span><b>Status:</b> &mdash;</span>
    </div>
 
-   <h3 style="margin-top:22px;">Meeting times</h3>
-   <p class="muted" style="margin-top:4px;">
+   <div class="sync-row" style="margin-top:16px;">
+    <button class="secondary" id="sbForgetCodeBtn" type="button">&#128274; Forget code on this device</button>
+    <button class="danger" id="sbDeleteCongBtn" type="button">&#128465; Delete congregation</button>
+   </div>
+  </div>
+
+  <div class="card">
+   <h3>Meeting times</h3>
+   <p class="muted" style="margin-top:0;">
     Shown in the header and used when new weeks are generated. Stored with the congregation,
     so every device sees the same settings.
    </p>
@@ -523,23 +671,57 @@
    </div>
   </div>
 
-  <h3 style="margin-top:18px;">Microphone duty statistics</h3>
- <p class="muted">Overview of how often each brother had microphone duty (Mic 1, Mic 2, total).</p>
+  <div class="card">
+   <h3>JSON export / import</h3>
+   <p class="muted" style="margin-top:0;">Export the current data as JSON (backup) or import a previously saved JSON file.</p>
+   <div class="controls">
+    <button class="primary" id="exportJsonBtn" type="button">Export JSON</button>
+    <button class="secondary" id="importJsonBtn" type="button">Import JSON</button>
+    <input type="file" id="jsonFileInput" accept="application/json" style="display:none;">
+   </div>
+  </div>
 
- <table id="statsTable" class="stats-table">
- <thead>
- <tr>
- <th>Brother</th><th>Mic 1</th><th>Mic 2</th><th>Total</th>
- <th class="bar-cell">Distribution</th><th>Last served</th><th>Weeks ago</th>
- </tr>
- </thead>
- <tbody></tbody>
- </table>
- </div>
+ </section>
+</main>
 
- <footer>Made with Love © – Microphone Service Tool V 3.4.1</footer>
+<!-- ================= SETUP MODAL (new device / who are you) ================= -->
+<div class="modal-backdrop" id="setupModal" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
+ <div class="modal">
+  <div class="modal-icon" aria-hidden="true">🎙️</div>
+  <h2 id="setupTitle">Do you have the access code?</h2>
+  <p id="setupText">With the code, this device is connected right away and stays in sync with all other devices.</p>
+
+  <div id="setupError" class="modal-error"></div>
+
+  <div id="setupCodeFields">
+   <div class="form-group">
+    <label for="setupCong">Congregation</label>
+    <select id="setupCong"></select>
+   </div>
+   <div class="form-group">
+    <label for="setupCode">Access code</label>
+    <input type="password" id="setupCode" class="code-input" inputmode="numeric" pattern="\d*" maxlength="5" autocomplete="off" placeholder="•••••">
+   </div>
+   <div id="setupReplaceNote" class="modal-replace-note">⚠ The data currently on this device will be replaced by the cloud data.</div>
+  </div>
+
+  <div class="form-group">
+   <label for="setupName">Who are you?</label>
+   <input type="text" id="setupName" maxlength="40" autocomplete="off" placeholder="e.g. Marco or Saal-PC">
+   <div class="modal-hint">Shown with every change, so everyone can see who saved last.</div>
+  </div>
+
+  <div class="modal-actions">
+   <button class="primary" id="setupConnectBtn" type="button">Connect</button>
+   <button class="link-btn" id="setupSkipBtn" type="button">No code – use only on this device</button>
+  </div>
  </div>
 </div>
+
+<footer class="app-footer">
+ Microphone Service Tool &middot; V3.5.0 &middot; Made with Love &copy;
+ &middot; <a href="mailto:cryptopower@outlook.de?subject=Feedback%3A%20Microphone%20Service%20Tool%20V3.5.0">&#9993; Feedback</a>
+</footer>
 
 <script>
 /* =========================
@@ -555,6 +737,10 @@ const SB_TABLE = "mic_service";
 const LEGACY_DOC_ID = "mic_service_augsburg";
 const SB_CONGREGATION_KEY = "micPlannerCongregation";
 const SB_CODES_KEY = "micPlannerCongregationCodes";
+
+function esc(s){
+ return String(s ?? "").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
 
 /* Access codes are kept per congregation on this device only.
    The real check happens in the database (mic_read / mic_write). */
@@ -598,7 +784,7 @@ function sbSlugify(name){
  return String(name || "")
   .toLowerCase()
   .replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss")
-  .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+  .normalize("NFD").replace(/[̀-ͯ]/g,"")
   .replace(/[^a-z0-9]+/g,"-")
   .replace(/^-+|-+$/g,"")
   .slice(0,60);
@@ -623,7 +809,7 @@ const SB_PUSH_DEBOUNCE_MS = 1500;
 const SB_POLL_INTERVAL_MS = 20 * 1000;
 
 let db = null;
-let sbState = "init"; // init | offline | pending | saving | synced | error
+let sbState = "init"; // init | offline | pending | saving | synced | error | locked
 let sbDetail = "";
 let sbRemoteDevice = "";
 let sbLastPushMs = Number(localStorage.getItem(SB_LAST_PUSH_KEY) || 0);
@@ -722,19 +908,25 @@ function updateHeaderSavedInfo(){
 }
 
 /* ---------- banner / toast ---------- */
+/* The banner is shown both in the sync card and on top of the planner,
+   so it is also visible on a phone without switching tabs. */
 
 function hideSyncBanner(){
-  const el = document.getElementById("sbBanner");
-  if(!el) return;
-  el.className = "sync-banner";
-  el.innerHTML = "";
+  ["sbBanner","planBanner"].forEach(id=>{
+    const el = document.getElementById(id);
+    if(!el) return;
+    el.className = "sync-banner";
+    el.innerHTML = "";
+  });
 }
 
 function showSyncBanner(kind, title, body){
-  const el = document.getElementById("sbBanner");
-  if(!el) return;
-  el.className = `sync-banner show ${kind}`;
-  el.innerHTML = `<div class="sync-banner-title">${title}</div><div>${body}</div>`;
+  ["sbBanner","planBanner"].forEach(id=>{
+    const el = document.getElementById(id);
+    if(!el) return;
+    el.className = `sync-banner show ${kind}`;
+    el.innerHTML = `<div class="sync-banner-title">${title}</div><div>${body}</div>`;
+  });
 }
 
 let sbToastTimer = null;
@@ -800,7 +992,7 @@ function sbUpdateUI(){
     plannerStatus.classList.remove("saved","unsaved","saving");
     if(sbState === "synced"){
       plannerStatus.classList.add("saved");
-      plannerStatus.textContent = `Cloud in sync · ${sbTimeOnly(Math.max(sbLastPushMs, sbLastPullMs))}`;
+      plannerStatus.textContent = `✓ In sync · ${sbTimeOnly(Math.max(sbLastPushMs, sbLastPullMs))}`;
     } else if(sbState === "saving"){
       plannerStatus.classList.add("saving");
       plannerStatus.textContent = "Saving to cloud…";
@@ -815,7 +1007,7 @@ function sbUpdateUI(){
       plannerStatus.textContent = "Cloud sync failed";
     } else if(sbState === "locked"){
       plannerStatus.classList.add("unsaved");
-      plannerStatus.textContent = "Locked – access code needed";
+      plannerStatus.textContent = "Locked – code needed";
     } else if(!sbConfigured()){
       plannerStatus.textContent = "Cloud not configured";
     } else {
@@ -826,15 +1018,15 @@ function sbUpdateUI(){
   if(statusLine){
     statusLine.innerHTML =
       `<span><b>Status:</b> ${labelText.replace("Cloud: ","")}</span>` +
-      `<span><b>Congregation:</b> ${getCongregationName() || "not set"}</span>` +
-      `<span><b>Record:</b> ${getDocId()}</span>` +
+      `<span><b>Congregation:</b> ${esc(getCongregationName() || "not set")}</span>` +
+      `<span><b>Record:</b> ${esc(getDocId())}</span>` +
       `<span><b>Last upload:</b> ${sbFormatTs(sbLastPushMs)}</span>` +
       `<span><b>Last download:</b> ${sbFormatTs(sbLastPullMs)}</span>` +
-      `<span><b>Last device:</b> ${sbRemoteDevice || "—"}</span>`;
+      `<span><b>Last device:</b> ${esc(sbRemoteDevice || "—")}</span>`;
   }
 
   updateHeaderSavedInfo();
- updateHeaderTitle();
+  updateHeaderTitle();
 }
 
 /* ---------- core sync ---------- */
@@ -990,6 +1182,8 @@ async function sbPull({silent=true, force=false}={}){
    }
    sbApplyRemote(row.data, force ? Date.now() : remoteMs, sbRemoteDevice);
    sbSetState("synced");
+   // Local data now equals the cloud, so a cleanup can safely be uploaded.
+   cleanupExpiredAbsences();
    if(force) await sbPush({silent:true});
    return true;
   }
@@ -1001,6 +1195,7 @@ async function sbPull({silent=true, force=false}={}){
 
   sbSetState("synced");
   hideSyncBanner();
+  cleanupExpiredAbsences();
   if(!silent) sbToast("Already up to date.");
   return true;
  }catch(e){
@@ -1082,7 +1277,7 @@ function sbUpdateCongregationLabel(){
  if(!el) return;
  const name = getCongregationName();
  el.innerHTML = name
-  ? `Active: <b>${name}</b> &middot; record <code>${getDocId()}</code>`
+  ? `Active: <b>${esc(name)}</b> &middot; record <code>${esc(getDocId())}</code>`
   : `No congregation selected &ndash; using the legacy record <code>${LEGACY_DOC_ID}</code>.`;
 }
 
@@ -1097,7 +1292,6 @@ function sbPromptCode(title){
  return clean;
 }
 
-/* Unlock the currently selected congregation by asking for its code. */
 /* Unlock whatever congregation is currently selected.
    On a fresh device nothing is stored yet, so we must resolve the record from
    the picker instead of falling back to the legacy id. */
@@ -1107,7 +1301,7 @@ async function sbUnlockCurrent(){
 
  if(!storedName){
   if(!picked){
-   alert("Please choose a congregation in the JSON & Stats tab first.");
+   alert("Please choose a congregation in the Stats & Sync tab first.");
    return false;
   }
   return await sbSwitchCongregation(picked.name, picked.id);
@@ -1186,7 +1380,7 @@ async function sbDeleteCongregation(){
  updateHeaderTitle();
  sbUpdateUI();
  showSyncBanner("cloud-newer", "Congregation deleted",
-  `"${name}" was removed from the cloud. The data currently on this device is untouched &ndash; ` +
+  `"${esc(name)}" was removed from the cloud. The data currently on this device is untouched &ndash; ` +
   `use <b>New congregation…</b> if you want to upload it again under a different name.`);
  sbToast(`"${name}" deleted.`);
  return true;
@@ -1313,6 +1507,7 @@ async function sbSwitchCongregation(name, explicitId){
   sbSetState("synced");
  }
 
+ hideSyncBanner();
  updateFilterOptions();
  renderBrothers();
  renderAssignments();
@@ -1321,8 +1516,187 @@ async function sbSwitchCongregation(name, explicitId){
  renderMeetingSettings();
  updateHeaderTitle();
  sbUpdateUI();
+ cleanupExpiredAbsences();
  sbToast(`Switched to "${clean}".`);
  return true;
+}
+
+/* ---------- setup modal: code + "who are you" ---------- */
+
+const SB_SETUP_SKIPPED_KEY = "micPlannerSetupSkipped";
+const PREFERRED_CONGREGATION = "Augsburg English";
+let __setupNeedsCode = true;
+
+/* Connect to an existing congregation with a code. Returns null on success,
+   otherwise an error message to show in the modal (no alert boxes). */
+async function sbConnect(name, id, code){
+ if(!db) return "Cloud is not available right now (offline?).";
+ let row = null;
+ try{
+  const { data, error } = await db.rpc("mic_read", { p_id: id, p_code: code });
+  if(error) throw error;
+  row = Array.isArray(data) ? data[0] : data;
+ }catch(e){
+  return sbExplainError(sbErrorKind(e), e?.message);
+ }
+ if(!row) return "That congregation has no data record.";
+
+ localStorage.setItem(SB_CONGREGATION_KEY, name);
+ sbSetCode(id, code);
+ clearTimeout(sbPushTimer);
+ sbApplyingRemote = true;
+ appData = normalizeIncomingData(row.data);
+ setLocalUpdatedAt(parseMetaDate(row.updated_at) || Date.now());
+ saveLocal(false);
+ sbApplyingRemote = false;
+ sbRemoteDevice = (row.device || "").trim();
+ sbDirty = false;
+ sbLastPullMs = Date.now();
+ localStorage.setItem(SB_LAST_PULL_KEY, String(sbLastPullMs));
+ sbSetState("synced");
+ hideSyncBanner();
+
+ updateFilterOptions();
+ renderBrothers();
+ renderAssignments();
+ renderStats();
+ await sbRenderCongregationList();
+ renderMeetingSettings();
+ updateHeaderTitle();
+ sbUpdateUI();
+ cleanupExpiredAbsences();
+ return null;
+}
+
+function setupShowError(msg){
+ const el = document.getElementById("setupError");
+ el.textContent = msg || "";
+ el.classList.toggle("show", !!msg);
+}
+
+function setupFillCongregations(){
+ const src = document.getElementById("sbCongregationSelect");
+ const dst = document.getElementById("setupCong");
+ dst.innerHTML = "";
+ [...src.options].forEach(o=>{
+  if(!o.value) return;
+  const opt = document.createElement("option");
+  opt.value = o.value;
+  opt.textContent = o.textContent;
+  opt.dataset.recordId = o.dataset.recordId || `mic_${sbSlugify(o.value)}`;
+  dst.appendChild(opt);
+ });
+ if(!dst.options.length){
+  const opt = document.createElement("option");
+  opt.value = ""; opt.textContent = "— no congregations found (offline?) —";
+  dst.appendChild(opt);
+  return;
+ }
+ const stored = getCongregationName();
+ const values = [...dst.options].map(o=>o.value);
+ dst.value = values.includes(stored) ? stored
+  : (values.find(v=>v.toLowerCase()===PREFERRED_CONGREGATION.toLowerCase()) || values[0]);
+}
+
+function setupUpdateTitle(){
+ if(!__setupNeedsCode) return;
+ const name = document.getElementById("setupCong").value;
+ document.getElementById("setupTitle").textContent =
+  name ? `Do you have the code for ${name}?` : "Do you have an access code?";
+}
+
+function openSetupModal(needCode){
+ __setupNeedsCode = !!needCode;
+ setupShowError("");
+ document.getElementById("setupCodeFields").style.display = needCode ? "" : "none";
+ document.getElementById("setupSkipBtn").textContent = needCode
+  ? "No code – use only on this device" : "Later";
+ document.getElementById("setupConnectBtn").textContent = needCode ? "Connect" : "Save";
+ document.getElementById("setupName").value = getDeviceName();
+ document.getElementById("setupCode").value = "";
+
+ if(needCode){
+  setupFillCongregations();
+  setupUpdateTitle();
+  document.getElementById("setupText").textContent =
+   "With the code, this device is connected right away and stays in sync with all other devices.";
+  const hasLocal = appData.assignments.length > 0 || appData.brothers.length > 0;
+  document.getElementById("setupReplaceNote").classList.toggle("show", hasLocal && !getCongregationName());
+ }else{
+  document.getElementById("setupTitle").textContent = "Who are you?";
+  document.getElementById("setupText").textContent =
+   "Give this device a name, so every change shows who made it (e.g. Marco or Saal-PC).";
+ }
+
+ document.getElementById("setupModal").classList.add("show");
+ setTimeout(()=>{
+  const focusEl = needCode ? document.getElementById("setupCode") : document.getElementById("setupName");
+  focusEl.focus();
+ }, 50);
+}
+
+function closeSetupModal(){
+ document.getElementById("setupModal").classList.remove("show");
+}
+
+async function setupSubmit(){
+ const btn = document.getElementById("setupConnectBtn");
+ const who = document.getElementById("setupName").value.trim();
+ setupShowError("");
+
+ if(!__setupNeedsCode){
+  if(!who){ setupShowError("Please enter your name or the device name."); return; }
+  setDeviceName(who);
+  updateDeviceHint();
+  sbUpdateUI();
+  closeSetupModal();
+  sbToast(`Hi ${who} – your changes are now marked with your name.`);
+  return;
+ }
+
+ const sel = document.getElementById("setupCong");
+ const opt = sel.selectedOptions[0];
+ const code = document.getElementById("setupCode").value.trim();
+
+ if(!opt || !opt.value){ setupShowError("No congregation available. Check the internet connection."); return; }
+ if(!sbValidCodeFormat(code)){ setupShowError("The access code must be exactly 5 digits."); return; }
+ if(!who){ setupShowError("Please tell us who you are (e.g. Marco or Saal-PC)."); return; }
+
+ btn.disabled = true;
+ btn.textContent = "Connecting…";
+ setDeviceName(who);
+ const err = await sbConnect(opt.value, opt.dataset.recordId, code);
+ btn.disabled = false;
+ btn.textContent = "Connect";
+
+ if(err){
+  setupShowError(err);
+  sbSetState("locked");
+  return;
+ }
+ localStorage.removeItem(SB_SETUP_SKIPPED_KEY);
+ updateDeviceHint();
+ closeSetupModal();
+ __scrolledToNext = false;
+ renderAssignments();
+ sbToast(`Connected to "${opt.value}" as ${who}.`);
+}
+
+function wireSetupModal(){
+ document.getElementById("setupConnectBtn").onclick = setupSubmit;
+ document.getElementById("setupCong").onchange = setupUpdateTitle;
+ document.getElementById("setupSkipBtn").onclick = ()=>{
+  if(__setupNeedsCode) localStorage.setItem(SB_SETUP_SKIPPED_KEY, "true");
+  closeSetupModal();
+ };
+ ["setupCode","setupName"].forEach(id=>{
+  document.getElementById(id).addEventListener("keydown", e=>{
+   if(e.key === "Enter"){ e.preventDefault(); setupSubmit(); }
+  });
+ });
+ document.getElementById("setupCode").addEventListener("input", e=>{
+  e.target.value = e.target.value.replace(/\D/g,"").slice(0,5);
+ });
 }
 
 function sbStartPolling(){
@@ -1368,6 +1742,7 @@ document.addEventListener("visibilitychange", ()=>{
     sbFlushOnExit();
   }else{
     sbPull({silent:true});
+    if(!sbConfigured()) cleanupExpiredAbsences();
   }
 });
 window.addEventListener("pagehide", sbFlushOnExit);
@@ -1382,7 +1757,7 @@ const STORAGE_KEY = "micPlannerAugsburg";
 const THEME_KEY = "micPlannerTheme";
 let __lastSavedSnapshot = null;
 
-const APP_VERSION = "3.4.1";
+const APP_VERSION = "3.5.0";
 
 let appData = {
  brothers: [],
@@ -1442,7 +1817,6 @@ function formatMeetingTime(hhmm){
  return `${hour12}:${String(m||0).padStart(2,"0")} ${suffix}`;
 }
 
-/* The header reflects the congregation you are actually working on. */
 function renderMeetingSettings(){
  const m = getMeetings();
  [["setMidweekDay","midweekDay"],["setWeekendDay","weekendDay"]].forEach(([id,key])=>{
@@ -1486,19 +1860,20 @@ function wireMeetingSettings(){
  bind("setWeekendTime","weekendTime", v=>v);
 }
 
+/* The header reflects the congregation you are actually working on. */
 function updateHeaderTitle(){
  const h1 = document.getElementById("headerTitle");
  const sub = document.getElementById("headerSubtitle");
  const unlocked = sbConfigured() ? !!sbCurrentCode() : true;
  const name = (unlocked && getCongregationName()) ? getCongregationName() : "Sample Congregation";
 
- if(h1) h1.textContent = `${name} \u2013 Microphone Assignments`;
+ if(h1) h1.innerHTML = `${esc(name)} <span class="h-sep">–</span> <span class="h-app">Microphone Assignments</span>`;
 
  if(sub){
   const m = getMeetings();
   sub.textContent =
-   `Midweek Meeting (${DAY_NAMES[m.midweekDay]} ${formatMeetingTime(m.midweekTime)})` +
-   ` \u00b7 Weekend Meeting (${DAY_NAMES[m.weekendDay]} ${formatMeetingTime(m.weekendTime)})`;
+   `Midweek ${DAY_NAMES[m.midweekDay]} ${formatMeetingTime(m.midweekTime)}` +
+   ` · Weekend ${DAY_NAMES[m.weekendDay]} ${formatMeetingTime(m.weekendTime)}`;
  }
 
  document.title = `${name} – Microphone Assignments`;
@@ -1606,6 +1981,10 @@ function formatDate(dateISO){
  const d = parseISODate(dateISO);
  return d ? d.toLocaleDateString("de-DE") : dateISO;
 }
+function formatDateShort(dateISO){
+ const d = parseISODate(dateISO);
+ return d ? d.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit"}) : dateISO;
+}
 function daysBetween(a,b){
  const ms=b.getTime()-a.getTime();
  return Math.round(ms/(1000*60*60*24));
@@ -1638,6 +2017,27 @@ function isBrotherAvailable(b, meetingDateISO){
  return meet.getTime() > until.getTime();
 }
 
+/* "Unavailable until" dates that lie in the past have no effect any more,
+   so they are removed. Only runs when local data matches the cloud (right
+   after a successful sync) or when the cloud is not used at all – that way a
+   device with stale data can never overwrite newer cloud data. */
+function cleanupExpiredAbsences(){
+ if(sbUserIsTyping()) return false;
+ const todayISO = dateToISO(new Date());
+ const cleared = [];
+ appData.brothers.forEach(b=>{
+  if(b.unavailableUntil && b.unavailableUntil < todayISO){
+   b.unavailableUntil = "";
+   cleared.push(b.name);
+  }
+ });
+ if(!cleared.length) return false;
+ saveLocal();
+ renderBrothers();
+ renderAssignments();
+ return true;
+}
+
 function buildStats(uptoDateISO=null){
  const stats = {};
  appData.brothers.forEach(b=> stats[b.name]={ mic1:0, mic2:0, last:null });
@@ -1652,6 +2052,7 @@ function buildStats(uptoDateISO=null){
 
 function servedInfoLine(brotherName, meetingDateISO){
  if(!brotherName) return "—";
+ if(brotherName==="__NO_MEETING__") return "No meeting / special program";
  const stats=buildStats(meetingDateISO);
  const s=stats[brotherName];
  if(!s) return "served 0× · last —";
@@ -1774,17 +2175,39 @@ function populateSelect(sel, selected, meetingDateISO){
  compactSelectSelectedLabel(sel);
 }
 
+/* Colored edge on the select itself – phone pickers do not show option colors. */
+function applySelectHeat(sel, a){
+ sel.classList.remove("heat-green","heat-orange","heat-red");
+ if(isPastMeeting(a.dateISO)) return;
+ const opt = sel.options[sel.selectedIndex];
+ if(!opt || !opt.value || opt.value==="__NO_MEETING__") return;
+ if(opt.classList.contains("stat-red")) sel.classList.add("heat-red");
+ else if(opt.classList.contains("stat-orange")) sel.classList.add("heat-orange");
+ else if(opt.classList.contains("stat-green")) sel.classList.add("heat-green");
+}
+
 const FOCUS_ROWS_BEFORE = 4;   // last meetings shown above the next free one
 const FOCUS_ROWS_AFTER  = 12;  // next free meeting + empty rows below it
+
+/* A meeting marked "No Meeting" counts as done, even if the other slot is empty. */
+function isMeetingOpen(a){
+ if(a.mic1==="__NO_MEETING__" || a.mic2==="__NO_MEETING__") return false;
+ return !a.mic1 || !a.mic2;
+}
 
 /* Next free meeting = first meeting from today on with an open mic slot.
    Gaps in the past (e.g. a forgotten Sunday) are ignored. */
 function firstOpenIndex(list){
  const todayISO = dateToISO(new Date());
- let idx = list.findIndex(a=> a.dateISO>=todayISO && (!a.mic1 || !a.mic2));
+ let idx = list.findIndex(a=> a.dateISO>=todayISO && isMeetingOpen(a));
  if(idx<0) idx = list.findIndex(a=> a.dateISO>=todayISO);
  if(idx<0) idx = list.length;
  return idx;
+}
+
+function sortedAssignments(){
+ return [...appData.assignments].sort((a,b)=>
+  a.dateISO.localeCompare(b.dateISO) || a.meetingType.localeCompare(b.meetingType));
 }
 
 /* Generates only as many future meetings as needed so that there are
@@ -1795,8 +2218,7 @@ function ensureFutureMeetingsForFocus(rowsAfter){
  if(!appData.assignments.length) return;
  __focusExtending=true;
  try{
- const sortedAll=()=>[...appData.assignments].sort((a,b)=>a.dateISO.localeCompare(b.dateISO)||a.meetingType.localeCompare(b.meetingType));
- let sorted=sortedAll();
+ let sorted=sortedAssignments();
  const idx=firstOpenIndex(sorted);
  if(sorted.length >= idx + rowsAfter) return;
 
@@ -1822,6 +2244,49 @@ function ensureFutureMeetingsForFocus(rowsAfter){
  }finally{
  __focusExtending=false;
  }
+}
+
+/* Suggestion for the next open meeting: the available brothers who served
+   longest ago (never served first), avoiding anyone who already serves
+   within a few days. Only fills empty slots – everything can be changed. */
+function suggestFor(a){
+ const meet = parseISODate(a.dateISO);
+ if(!meet) return;
+ const stats = buildStats(a.dateISO);
+
+ const taken = new Set([a.mic1, a.mic2].filter(Boolean));
+ const nearby = new Set();
+ appData.assignments.forEach(x=>{
+  if(x.id===a.id) return;
+  const xd = parseISODate(x.dateISO);
+  if(xd && Math.abs(daysBetween(xd, meet)) <= 4){
+   [x.mic1, x.mic2].forEach(n=>{ if(n && n!=="__NO_MEETING__") nearby.add(n); });
+  }
+ });
+
+ const rank = (list)=> list
+  .map(b=>{
+   const s = stats[b.name] || { mic1:0, mic2:0, last:null };
+   return { name:b.name, last:s.last || "", total:s.mic1+s.mic2 };
+  })
+  .sort((x,y)=> x.last.localeCompare(y.last) || (x.total-y.total) || x.name.localeCompare(y.name));
+
+ const available = appData.brothers.filter(b=> isBrotherAvailable(b, a.dateISO) && !taken.has(b.name));
+ let pool = rank(available.filter(b=> !nearby.has(b.name)));
+ if(pool.length < 2) pool = pool.concat(rank(available.filter(b=> nearby.has(b.name))));
+
+ const picked = [];
+ ["mic1","mic2"].forEach(key=>{
+  if(a[key]) return;
+  const next = pool.shift();
+  if(next){ a[key] = next.name; picked.push(next.name); }
+ });
+
+ if(!picked.length){ sbToast("No available brother for this meeting."); return; }
+ saveLocal();
+ renderAssignments();
+ renderStats();
+ sbToast(`Suggested: ${picked.join(" & ")} – you can still change it.`);
 }
 
 function updateFilterOptions(){
@@ -1858,14 +2323,131 @@ function updateFilterOptions(){
  monthSelect.value = (filterMonth!=="all") ? filterMonth : "all";
 }
 
+/* ---------- desktop table vs. phone cards ---------- */
+
+const mqMobile = window.matchMedia("(max-width: 700px)");
+let __printMode = false;
+let __scrolledToNext = false;
+function isMobileView(){ return !__printMode && mqMobile.matches; }
+
+function buildMicControl(a, key){
+ const sel=document.createElement("select");
+ sel.setAttribute("aria-label", key==="mic1" ? "Mic 1" : "Mic 2");
+ populateSelect(sel, a[key], a.dateISO);
+ applySelectHeat(sel, a);
+
+ const info=document.createElement("div");
+ info.className="select-info";
+ info.textContent=servedInfoLine(sel.value, a.dateISO);
+
+ sel.onchange=()=>{
+  a[key]=sel.value;
+  saveLocal();
+  renderAssignments();
+  renderStats();
+ };
+ return { sel, info };
+}
+
+function makeSuggestBtn(a){
+ const btn=document.createElement("button");
+ btn.type="button";
+ btn.className="secondary suggest-btn";
+ btn.textContent="✨ Suggest";
+ btn.title="Fill the open slots with the available brothers who served longest ago";
+ btn.onclick=()=>suggestFor(a);
+ return btn;
+}
+
+function meetingFlags(a, isNext){
+ const cls=[];
+ if(isPastMeeting(a.dateISO)) cls.push("is-past");
+ if(isNext) cls.push("is-next");
+ if(a.mic1==="__NO_MEETING__" || a.mic2==="__NO_MEETING__") cls.push("is-nomeeting");
+ return cls;
+}
+
+function canSuggest(a, isNext){
+ return isNext && !isPastMeeting(a.dateISO) && isMeetingOpen(a) && appData.brothers.length>0;
+}
+
+function buildMeetingRow(a, isNext){
+ const tr=document.createElement("tr");
+ meetingFlags(a,isNext).forEach(c=>tr.classList.add(c));
+
+ tr.innerHTML = `
+  <td>${formatDate(a.dateISO)}</td>
+  <td>${esc(a.weekday)}</td>
+  <td>${esc(a.timeStr)}</td>
+  <td><div class="meeting-cell">${isNext?'<span class="pill-next">NEXT</span>':''}<span class="badge ${a.meetingType==="Midweek"?"badge-midweek":"badge-weekend"}">${esc(a.meetingType)}</span></div></td>
+ `;
+ if(canSuggest(a,isNext)) tr.querySelector(".meeting-cell").appendChild(makeSuggestBtn(a));
+
+ ["mic1","mic2"].forEach(key=>{
+  const { sel, info } = buildMicControl(a, key);
+  const td=document.createElement("td");
+  td.appendChild(sel);
+  td.appendChild(info);
+  tr.appendChild(td);
+ });
+ return tr;
+}
+
+function buildMeetingCard(a, isNext){
+ const card=document.createElement("div");
+ card.className="mcard";
+ meetingFlags(a,isNext).forEach(c=>card.classList.add(c));
+
+ card.innerHTML = `
+  <div class="mcard-head">
+   <div class="mcard-when">
+    <span class="mcard-day">${esc(a.weekday)}</span>
+    <span class="mcard-date">${formatDate(a.dateISO)}</span>
+    <span class="mcard-time">${esc(a.timeStr)}</span>
+   </div>
+   <div class="mcard-tags">
+    ${isNext?'<span class="pill-next">NEXT</span>':''}
+    <span class="badge ${a.meetingType==="Midweek"?"badge-midweek":"badge-weekend"}">${esc(a.meetingType)}</span>
+   </div>
+  </div>
+  <div class="mslots"></div>
+ `;
+ const slots=card.querySelector(".mslots");
+ ["mic1","mic2"].forEach(key=>{
+  const { sel, info } = buildMicControl(a, key);
+  const wrap=document.createElement("div");
+  wrap.className="mslot";
+  const lbl=document.createElement("div");
+  lbl.className="mslot-label";
+  lbl.textContent = key==="mic1" ? "Mic 1" : "Mic 2";
+  wrap.appendChild(lbl);
+  wrap.appendChild(sel);
+  wrap.appendChild(info);
+  slots.appendChild(wrap);
+ });
+ if(canSuggest(a,isNext)) card.appendChild(makeSuggestBtn(a));
+ return card;
+}
+
+function updatePlanSummary(nextA){
+ const el=document.getElementById("planSummary");
+ if(!el) return;
+ if(nextA){
+  el.innerHTML = `Next open: <b>${esc(nextA.weekday)} ${formatDate(nextA.dateISO)}</b> · ${esc(nextA.meetingType)}`;
+ }else if(appData.assignments.length){
+  el.textContent = "All upcoming meetings are assigned ✓";
+ }else{
+  el.textContent = "";
+ }
+}
+
 function renderAssignments(){
  const tbody=document.querySelector("#assignmentsTable tbody");
+ const cards=document.getElementById("assignmentsCards");
  tbody.innerHTML="";
+ cards.innerHTML="";
 
- let list=[...appData.assignments].sort((a,b)=>
- a.dateISO.localeCompare(b.dateISO) ||
- a.meetingType.localeCompare(b.meetingType)
- );
+ let list=sortedAssignments();
 
  list = list.filter(a=>{
  if(filterYear!=="all" && a.dateISO.slice(0,4)!==filterYear) return false;
@@ -1909,10 +2491,7 @@ function renderAssignments(){
  if(filterRange==="focus"){
  ensureFutureMeetingsForFocus(FOCUS_ROWS_AFTER);
 
- list=[...appData.assignments].sort((a,b)=>
- a.dateISO.localeCompare(b.dateISO) ||
- a.meetingType.localeCompare(b.meetingType)
- );
+ list=sortedAssignments();
 
  list = list.filter(a=>{
  if(filterYear!=="all" && a.dateISO.slice(0,4)!==filterYear) return false;
@@ -1928,73 +2507,45 @@ function renderAssignments(){
  list=list.slice(start, idx+FOCUS_ROWS_AFTER);
  }
 
+ // The "next" meeting is always determined on the full list, independent of filters.
+ const all=sortedAssignments();
+ const ni=firstOpenIndex(all);
+ const nextA=(all[ni] && isMeetingOpen(all[ni])) ? all[ni] : null;
+ const nextId=nextA ? nextA.id : null;
+ updatePlanSummary(nextA);
+
+ const mobile=isMobileView();
+ document.body.classList.toggle("is-mobile", mobile);
+
  if(list.length===0){
- const tr=document.createElement("tr");
- const td=document.createElement("td");
- td.colSpan=6;
- td.className="muted";
+  const msg = appData.assignments.length
+   ? "No meetings match the selected filter."
+   : 'No meetings yet. Open "Add meetings & print", choose a start date and tap "Add 1 week".';
+  const tr=document.createElement("tr");
+  const td=document.createElement("td");
+  td.colSpan=6; td.className="muted"; td.textContent=msg;
+  tr.appendChild(td); tbody.appendChild(tr);
 
- td.textContent = appData.assignments.length
- ? "No meetings match the selected filter."
- : 'No meetings generated yet. Choose a start date and use "Add 1 week".';
+  const p=document.createElement("p");
+  p.className="muted mcards-empty"; p.textContent=msg;
+  cards.appendChild(p);
 
- tr.appendChild(td);
- tbody.appendChild(tr);
- return;
+  if(!appData.assignments.length) document.getElementById("plan-controls").open = true;
+  return;
  }
 
- list.forEach(a=>{
- const tr=document.createElement("tr");
-
- tr.innerHTML = `
- <td>${formatDate(a.dateISO)}</td>
- <td>${a.weekday}</td>
- <td>${a.timeStr}</td>
- <td><span class="badge ${a.meetingType==="Midweek"?"badge-midweek":"badge-weekend"}">${a.meetingType}</span></td>
- `;
-
- const mic1Sel=document.createElement("select");
- populateSelect(mic1Sel, a.mic1, a.dateISO);
-
- const info1=document.createElement("div");
- info1.className="select-info";
- info1.textContent=servedInfoLine(mic1Sel.value, a.dateISO);
-
- mic1Sel.onchange=()=>{
- a.mic1=mic1Sel.value;
- saveLocal();
- info1.textContent=servedInfoLine(mic1Sel.value, a.dateISO);
- renderAssignments();
- renderStats();
- };
-
- const mic2Sel=document.createElement("select");
- populateSelect(mic2Sel, a.mic2, a.dateISO);
-
- const info2=document.createElement("div");
- info2.className="select-info";
- info2.textContent=servedInfoLine(mic2Sel.value, a.dateISO);
-
- mic2Sel.onchange=()=>{
- a.mic2=mic2Sel.value;
- saveLocal();
- info2.textContent=servedInfoLine(mic2Sel.value, a.dateISO);
- renderAssignments();
- renderStats();
- };
-
- const td1=document.createElement("td");
- td1.appendChild(mic1Sel);
- td1.appendChild(info1);
-
- const td2=document.createElement("td");
- td2.appendChild(mic2Sel);
- td2.appendChild(info2);
-
- tr.appendChild(td1);
- tr.appendChild(td2);
- tbody.appendChild(tr);
- });
+ if(mobile){
+  list.forEach(a=> cards.appendChild(buildMeetingCard(a, a.id===nextId)));
+  if(!__scrolledToNext && filterRange==="focus"){
+   __scrolledToNext=true;
+   requestAnimationFrame(()=>{
+    const el=cards.querySelector(".is-next");
+    if(el) el.scrollIntoView({block:"center", behavior:"smooth"});
+   });
+  }
+ }else{
+  list.forEach(a=> tbody.appendChild(buildMeetingRow(a, a.id===nextId)));
+ }
 }
 
 function renderBrothers(){
@@ -2005,19 +2556,31 @@ function renderBrothers(){
  box.appendChild(p); return;
  }
 
+ const todayISO=dateToISO(new Date());
+
  appData.brothers.forEach((b,i)=>{
  const row=document.createElement("div"); row.className="brother-row";
+ if(!b.active) row.classList.add("inactive");
 
  const left=document.createElement("div"); left.className="left";
- const nameSpan=document.createElement("span"); nameSpan.textContent=b.name;
- const mini=document.createElement("span"); mini.className="muted"; mini.style.fontSize="0.75rem"; mini.textContent=b.note?b.note:"";
- left.appendChild(nameSpan); left.appendChild(mini);
+ const nameSpan=document.createElement("span"); nameSpan.className="name"; nameSpan.textContent=b.name;
+ const tags=document.createElement("div"); tags.className="tags";
+ if(!b.active){
+  const t=document.createElement("span"); t.className="tag tag-inactive"; t.textContent="inactive"; tags.appendChild(t);
+ }
+ if(b.unavailableUntil && b.unavailableUntil>=todayISO){
+  const t=document.createElement("span"); t.className="tag tag-away"; t.textContent=`away until ${formatDate(b.unavailableUntil)}`; tags.appendChild(t);
+ }
+ const mini=document.createElement("span"); mini.className="muted"; mini.style.fontSize="0.78rem"; mini.textContent=b.note?b.note:"";
+ left.appendChild(nameSpan);
+ if(tags.childNodes.length) left.appendChild(tags);
+ left.appendChild(mini);
 
  const right=document.createElement("div"); right.className="right";
 
  const activeChip=document.createElement("label"); activeChip.className="chip";
  const cb=document.createElement("input"); cb.type="checkbox"; cb.checked=(b.active!==false);
- cb.onchange=()=>{ b.active=cb.checked; saveLocal(); renderAssignments(); renderStats(); };
+ cb.onchange=()=>{ b.active=cb.checked; saveLocal(); renderBrothers(); renderAssignments(); renderStats(); };
  const cbTxt=document.createElement("span"); cbTxt.textContent="Active";
  activeChip.appendChild(cb); activeChip.appendChild(cbTxt);
 
@@ -2084,7 +2647,7 @@ function renderStats(){
  const barPct=Math.round((r.total/maxTotal)*100);
 
  tr.innerHTML=`
- <td>${r.name}</td>
+ <td>${esc(r.name)}</td>
  <td>${r.mic1}</td>
  <td>${r.mic2}</td>
  <td>${r.total}</td>
@@ -2183,6 +2746,10 @@ function importJSONFile(file){
  reader.readAsText(file);
 }
 
+function switchTab(tabId){
+ document.querySelectorAll(".tab-button").forEach(b=>b.classList.toggle("active", b.dataset.tab===tabId));
+ document.querySelectorAll(".tab-content").forEach(c=>c.classList.toggle("active", c.id===tabId));
+}
 
 window.addEventListener("beforeunload", (event) => {
  if(!sbConfigured()) return;
@@ -2191,11 +2758,20 @@ window.addEventListener("beforeunload", (event) => {
  event.returnValue = "";
 });
 
+window.addEventListener("beforeprint", ()=>{ __printMode=true; renderAssignments(); });
+window.addEventListener("afterprint", ()=>{ __printMode=false; renderAssignments(); });
+
 document.addEventListener("DOMContentLoaded", async ()=>{
  loadLocal();
 
  const storedTheme = localStorage.getItem(THEME_KEY) || "light";
  applyTheme(storedTheme);
+
+ // On phones the tools are folded away – the planner itself is what matters.
+ if(mqMobile.matches) document.getElementById("plan-controls").open = false;
+ const onMq = ()=>renderAssignments();
+ if(mqMobile.addEventListener) mqMobile.addEventListener("change", onMq);
+ else if(mqMobile.addListener) mqMobile.addListener(onMq);
 
  document.getElementById("startDate").value = dateToISO(new Date());
  setDeviceName(localStorage.getItem(SB_DEVICE_NAME_KEY) || "");
@@ -2268,15 +2844,14 @@ document.addEventListener("DOMContentLoaded", async ()=>{
 
  document.getElementById("filterYear").onchange=(e)=>{ filterYear=e.target.value; renderAssignments(); };
  document.getElementById("filterMonth").onchange=(e)=>{ filterMonth=e.target.value; renderAssignments(); };
- document.getElementById("filterRange").onchange=(e)=>{ filterRange=e.target.value; renderAssignments(); };
+ document.getElementById("filterRange").onchange=(e)=>{
+  filterRange=e.target.value;
+  if(filterRange==="focus") __scrolledToNext=false;
+  renderAssignments();
+ };
 
  document.querySelectorAll(".tab-button").forEach(btn=>{
- btn.onclick=()=>{
- document.querySelectorAll(".tab-button").forEach(b=>b.classList.remove("active"));
- document.querySelectorAll(".tab-content").forEach(c=>c.classList.remove("active"));
- btn.classList.add("active");
- document.getElementById(btn.dataset.tab).classList.add("active");
- };
+  btn.onclick=()=>switchTab(btn.dataset.tab);
  });
 
  // Congregation switching
@@ -2324,19 +2899,18 @@ document.addEventListener("DOMContentLoaded", async ()=>{
 
  document.getElementById("plannerSyncBtn").onclick = async ()=>{
   if(sbState === "locked" || (sbConfigured() && !sbCurrentCode())){
-   await sbUnlockCurrent();
+   openSetupModal(true);
    return;
   }
   if(!sbConfigured()){
-   document.querySelectorAll(".tab-button").forEach(b=>b.classList.remove("active"));
-   document.querySelectorAll(".tab-content").forEach(c=>c.classList.remove("active"));
-   document.querySelector('.tab-button[data-tab="json-tab"]').classList.add("active");
-   document.getElementById("json-tab").classList.add("active");
+   switchTab("json-tab");
    return;
   }
   if(sbDirty) await sbPush({silent:false});
   await sbPull({silent:false});
  };
+
+ wireSetupModal();
 
  // Start cloud sync
  if(sbInit()){
@@ -2344,12 +2918,18 @@ document.addEventListener("DOMContentLoaded", async ()=>{
   if(sbCurrentCode()){
    sbSetState(navigator.onLine ? "pending" : "offline");
    await sbPull({silent:true});
+   // Connected, but nobody said who this is yet → ask once.
+   if(!getDeviceName()) openSetupModal(false);
   } else {
    sbSetState("locked");
-   showSyncBanner("cloud-newer", "Cloud locked",
-    "Pick your congregation below and enter its 5-digit access code. Until then the planner works offline with the data stored on this device.");
+   showSyncBanner("cloud-newer", "Only on this device",
+    "This device is not connected. Tap <b>Enter access code</b> to connect with the 5-digit code of your congregation.");
+   // New device: ask actively – unless the user chose to stay local.
+   if(localStorage.getItem(SB_SETUP_SKIPPED_KEY) !== "true") openSetupModal(true);
   }
   sbStartPolling();
+ } else if(!sbConfigured()){
+  cleanupExpiredAbsences();
  }
  sbUpdateCongregationLabel();
  sbUpdateUI();
