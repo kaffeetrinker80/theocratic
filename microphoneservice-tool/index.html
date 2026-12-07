@@ -356,6 +356,64 @@
  }
  footer.app-footer a{color:var(--muted)}
 
+ /* ---------- phone mic button + picker sheet ---------- */
+ .mpick{
+  display:flex;align-items:center;gap:8px;width:100%;min-height:46px;padding:8px 12px;
+  border:1px solid var(--border-strong);border-radius:10px;background:var(--surface);color:var(--text);
+  font-size:1rem;text-align:left;cursor:pointer;font-family:inherit
+ }
+ .mpick-name{flex:1;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .mpick-empty .mpick-name{font-weight:400;color:var(--muted)}
+ .mpick-meta{font-size:.78rem;color:var(--muted);white-space:nowrap}
+ .mpick-caret{color:var(--muted);font-size:.8rem}
+ .mpick.heat-green{box-shadow:inset 5px 0 0 var(--green)}
+ .mpick.heat-orange{box-shadow:inset 5px 0 0 var(--orange)}
+ .mpick.heat-red{box-shadow:inset 5px 0 0 var(--red)}
+
+ .sheet-backdrop{
+  position:fixed;inset:0;z-index:900;display:none;align-items:flex-end;justify-content:center;
+  background:rgba(8,15,25,.5);
+ }
+ .sheet-backdrop.show{display:flex}
+ .sheet{
+  width:100%;max-width:520px;max-height:78vh;display:flex;flex-direction:column;
+  background:var(--surface);color:var(--text);border-radius:20px 20px 0 0;
+  box-shadow:0 -10px 40px rgba(0,0,0,.3);padding:6px 10px calc(10px + env(safe-area-inset-bottom));
+ }
+ .sheet-grip{width:40px;height:4px;border-radius:2px;background:var(--border-strong);margin:4px auto 8px}
+ .sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:0 6px 8px}
+ .sheet-title{font-weight:700;font-size:1.05rem}
+ .sheet-sub{font-size:.8rem;color:var(--muted)}
+ .sheet-close{border:none;background:var(--surface-2);color:var(--muted);width:34px;height:34px;border-radius:50%;font-size:.9rem;cursor:pointer}
+ .sheet-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:0 6px 8px;border-bottom:1px solid var(--border)}
+ .pick-sort{display:flex;gap:4px;background:var(--surface-2);padding:3px;border-radius:9px}
+ .pick-sort button{border:none;background:transparent;color:var(--muted);padding:5px 10px;border-radius:7px;font-size:.78rem;font-weight:600;cursor:pointer;font-family:inherit}
+ .pick-sort button.active{background:var(--surface);color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+ .pick-legend{display:flex;align-items:center;gap:4px;font-size:.72rem;color:var(--muted)}
+ .pick-legend i{width:8px;height:8px;border-radius:2px;display:inline-block;margin-left:4px}
+ .pick-legend i.stat-green{background:var(--green)}
+ .pick-legend i.stat-orange{background:var(--orange)}
+ .pick-legend i.stat-red{background:var(--red)}
+ .sheet-list{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 0;overscroll-behavior:contain}
+ .pick-item{
+  display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:6px 10px;margin:1px 0;
+  border:none;border-radius:10px;background:transparent;color:var(--text);text-align:left;cursor:pointer;
+  font-size:.95rem;font-family:inherit
+ }
+ .pick-item:active{background:var(--surface-2)}
+ .pick-item.sel{background:var(--accent-soft)}
+ .pick-item.sel .pick-name::after{content:" ✓";color:var(--accent);font-weight:700}
+ .pick-item .bar{width:5px;align-self:stretch;min-height:26px;border-radius:3px;background:transparent;flex:0 0 auto}
+ .pick-item .bar.stat-green{background:var(--green)}
+ .pick-item .bar.stat-orange{background:var(--orange)}
+ .pick-item .bar.stat-red{background:var(--red)}
+ .pick-name{flex:1;min-width:0;font-weight:500}
+ .pick-name small{display:block;font-size:.72rem;color:var(--muted);font-weight:400;margin-top:1px}
+ .pick-meta{font-size:.78rem;color:var(--muted);white-space:nowrap}
+ .pick-dim .pick-name{color:var(--muted)}
+ .pick-special .pick-name{font-weight:400}
+ .pick-nomeeting{margin-bottom:6px;border-bottom:1px solid var(--border);border-radius:10px 10px 0 0}
+
  /* ---------- setup modal ---------- */
  .modal-backdrop{
   position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:16px;
@@ -683,6 +741,28 @@
 
  </section>
 </main>
+
+<!-- ================= PHONE PICKER (bottom sheet) ================= -->
+<div class="sheet-backdrop" id="pickSheet" role="dialog" aria-modal="true" aria-labelledby="pickTitle">
+ <div class="sheet">
+  <div class="sheet-grip" aria-hidden="true"></div>
+  <div class="sheet-head">
+   <div>
+    <div class="sheet-title" id="pickTitle">Mic 1</div>
+    <div class="sheet-sub" id="pickSub"></div>
+   </div>
+   <button class="sheet-close" id="pickClose" type="button" aria-label="Close">✕</button>
+  </div>
+  <div class="sheet-tools">
+   <div class="pick-sort">
+    <button type="button" data-sort="az">A–Z</button>
+    <button type="button" data-sort="due">Longest ago</button>
+   </div>
+   <div class="pick-legend"><i class="stat-green"></i>due <i class="stat-orange"></i>recent <i class="stat-red"></i>just served</div>
+  </div>
+  <div class="sheet-list" id="pickList"></div>
+ </div>
+</div>
 
 <!-- ================= SETUP MODAL (new device / who are you) ================= -->
 <div class="modal-backdrop" id="setupModal" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
@@ -2099,6 +2179,30 @@ function compactSelectSelectedLabel(sel){
  if(opt?.dataset?.nameOnly) opt.textContent = opt.dataset.nameOnly;
 }
 
+/* Everyone who can be picked for a meeting, with recency info and color.
+   Shared by the desktop dropdown and the phone picker. */
+function getCandidates(selected, meetingDateISO){
+ const meetDate = meetingDateISO ? parseISODate(meetingDateISO) : null;
+ const stats = meetingDateISO ? buildStats(meetingDateISO) : buildStats(null);
+ const cycleWeeks = rotationCycleWeeks();
+
+ return appData.brothers
+  .filter(b=> !meetingDateISO || isBrotherAvailable(b, meetingDateISO) || b.name === selected)
+  .map(b=>{
+   const s = stats[b.name] || { mic1:0, mic2:0, last:null };
+   const total = s.mic1+s.mic2;
+   let weeksAgo="—";
+   if(s.last && meetDate){
+    const lastDate=parseISODate(s.last);
+    if(lastDate) weeksAgo = Math.max(0, Math.round(daysBetween(lastDate, meetDate)/7));
+   }
+   const unavailable = !!meetingDateISO && !isBrotherAvailable(b, meetingDateISO);
+   const heat = heatClassForBrother({ weeksAgo }, cycleWeeks);
+   return { name:b.name, total, last:s.last, weeksAgo, unavailable, heat };
+  })
+  .sort((a,b)=>a.name.localeCompare(b.name));
+}
+
 function populateSelect(sel, selected, meetingDateISO){
  sel.innerHTML="";
  const noMeeting=document.createElement("option");
@@ -2114,25 +2218,7 @@ function populateSelect(sel, selected, meetingDateISO){
  if(selected==="") empty.selected=true;
  sel.appendChild(empty);
 
- const meetDate = meetingDateISO ? parseISODate(meetingDateISO) : null;
- const stats = meetingDateISO ? buildStats(meetingDateISO) : buildStats(null);
-
- const candidates = appData.brothers
- .filter(b=> !meetingDateISO || isBrotherAvailable(b, meetingDateISO) || b.name === selected)
- .map(b=>{
- const s = stats[b.name] || { mic1:0, mic2:0, last:null };
- const total = s.mic1+s.mic2;
- let weeksAgo="—";
- if(s.last && meetDate){
- const lastDate=parseISODate(s.last);
- if(lastDate) weeksAgo = Math.max(0, Math.round(daysBetween(lastDate, meetDate)/7));
- }
- const unavailable = !!meetingDateISO && !isBrotherAvailable(b, meetingDateISO);
-  return { name:b.name, total, last:s.last, weeksAgo, unavailable };
- })
- .sort((a,b)=>a.name.localeCompare(b.name));
-
- const cycleWeeks = rotationCycleWeeks();
+ const candidates = getCandidates(selected, meetingDateISO);
 
  candidates.forEach(c=>{
  const opt=document.createElement("option");
@@ -2152,8 +2238,7 @@ function populateSelect(sel, selected, meetingDateISO){
  opt.dataset.fullLabel = fullLabel;
  opt.textContent = fullLabel;
 
- const heat = heatClassForBrother({ weeksAgo:c.weeksAgo }, cycleWeeks);
- opt.classList.add(heat);
+ opt.classList.add(c.heat);
 
  if(c.name===selected) opt.selected=true;
  sel.appendChild(opt);
@@ -2246,47 +2331,135 @@ function ensureFutureMeetingsForFocus(rowsAfter){
  }
 }
 
-/* Suggestion for the next open meeting: the available brothers who served
-   longest ago (never served first), avoiding anyone who already serves
-   within a few days. Only fills empty slots – everything can be changed. */
-function suggestFor(a){
- const meet = parseISODate(a.dateISO);
- if(!meet) return;
- const stats = buildStats(a.dateISO);
+/* ---------- phone picker (bottom sheet) ----------
+   Android/iOS dropdowns ignore option colors and use huge rows,
+   so on phones the mic slots open this compact, colored list instead. */
+const PICK_SORT_KEY = "micPlannerPickSort";
+let __pick = null; // { a, key }
 
- const taken = new Set([a.mic1, a.mic2].filter(Boolean));
- const nearby = new Set();
+function heatShort(c){
+ if(!c.last) return "never";
+ const w = Number(c.weeksAgo);
+ if(isNaN(w)) return "—";
+ return w===0 ? "this week" : `${w} wk${w===1?"":"s"}`;
+}
+
+/* Other assignments within ±4 days – useful to see while picking by hand. */
+function nearbyAssignmentsFor(a){
+ const meet = parseISODate(a.dateISO);
+ const map = {};
+ if(!meet) return map;
  appData.assignments.forEach(x=>{
   if(x.id===a.id) return;
   const xd = parseISODate(x.dateISO);
-  if(xd && Math.abs(daysBetween(xd, meet)) <= 4){
-   [x.mic1, x.mic2].forEach(n=>{ if(n && n!=="__NO_MEETING__") nearby.add(n); });
+  if(!xd || Math.abs(daysBetween(xd, meet)) > 4) return;
+  [x.mic1, x.mic2].forEach(n=>{
+   if(n && n!=="__NO_MEETING__" && !map[n]) map[n] = `${x.weekday} ${formatDateShort(x.dateISO)}`;
+  });
+ });
+ return map;
+}
+
+function openPicker(a, key){
+ __pick = { a, key };
+ const otherKey = key==="mic1" ? "mic2" : "mic1";
+ document.getElementById("pickTitle").textContent =
+  `${key==="mic1"?"Mic 1":"Mic 2"} · ${a.weekday} ${formatDate(a.dateISO)}`;
+ document.getElementById("pickSub").textContent = a.meetingType + " meeting";
+ renderPickerList();
+ document.getElementById("pickSheet").classList.add("show");
+ const selEl = document.querySelector("#pickList .pick-item.sel");
+ if(selEl) selEl.scrollIntoView({block:"center"});
+ else document.getElementById("pickList").scrollTop = 0;
+}
+
+function closePicker(){
+ document.getElementById("pickSheet").classList.remove("show");
+ __pick = null;
+}
+
+function renderPickerList(){
+ if(!__pick) return;
+ const { a, key } = __pick;
+ const otherKey = key==="mic1" ? "mic2" : "mic1";
+ const current = a[key] || "";
+ const sortMode = localStorage.getItem(PICK_SORT_KEY) || "az";
+ document.querySelectorAll(".pick-sort button").forEach(b=>b.classList.toggle("active", b.dataset.sort===sortMode));
+
+ let list = getCandidates(current, a.dateISO);
+ if(sortMode==="due"){
+  list = [...list].sort((x,y)=> (x.last||"").localeCompare(y.last||"") || x.name.localeCompare(y.name));
+ }
+ const nearby = nearbyAssignmentsFor(a);
+
+ const box = document.getElementById("pickList");
+ box.innerHTML = "";
+
+ const addItem = (value, html, extraCls)=>{
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "pick-item" + (extraCls ? " "+extraCls : "") + (value===current ? " sel" : "");
+  btn.innerHTML = html;
+  btn.onclick = ()=>{
+   // Data may have been refreshed from the cloud while the sheet was open.
+   const target = appData.assignments.find(x=>x.id===a.id) || a;
+   target[key] = value;
+   closePicker();
+   saveLocal();
+   renderAssignments();
+   renderStats();
+  };
+  box.appendChild(btn);
+ };
+
+ addItem("", `<span class="bar"></span><span class="pick-name muted">— none —</span>`, "pick-special");
+ addItem("__NO_MEETING__", `<span class="bar"></span><span class="pick-name">⛔ No Meeting / Special Program</span>`, "pick-special pick-nomeeting");
+
+ list.forEach(c=>{
+  const notes = [];
+  if(c.name===a[otherKey]) notes.push(`already ${otherKey==="mic1"?"Mic 1":"Mic 2"}`);
+  else if(nearby[c.name]) notes.push(`also ${nearby[c.name]}`);
+  if(c.unavailable) notes.push("unavailable");
+  addItem(c.name,
+   `<span class="bar ${c.heat}"></span>` +
+   `<span class="pick-name">${esc(c.name)}${notes.length?`<small>${esc(notes.join(" · "))}</small>`:""}</span>` +
+   `<span class="pick-meta">${heatShort(c)}</span>`,
+   (c.name===a[otherKey] || c.unavailable) ? "pick-dim" : "");
+ });
+}
+
+function wirePicker(){
+ const sheet = document.getElementById("pickSheet");
+ sheet.addEventListener("click", e=>{ if(e.target===sheet) closePicker(); });
+ document.getElementById("pickClose").onclick = closePicker;
+ document.querySelectorAll(".pick-sort button").forEach(b=>{
+  b.onclick = ()=>{ localStorage.setItem(PICK_SORT_KEY, b.dataset.sort); renderPickerList(); };
+ });
+ document.addEventListener("keydown", e=>{ if(e.key==="Escape" && __pick) closePicker(); });
+}
+
+function buildMicPicker(a, key){
+ const value = a[key] || "";
+ const btn = document.createElement("button");
+ btn.type = "button";
+ btn.className = "mpick";
+ let label = "— none —", meta = "", heat = "";
+ if(value==="__NO_MEETING__"){
+  label = "⛔ No Meeting / Special Program";
+ }else if(value){
+  label = value;
+  const c = getCandidates(value, a.dateISO).find(x=>x.name===value);
+  if(c){
+   if(!isPastMeeting(a.dateISO)) heat = c.heat.replace("stat-","heat-");
+   meta = c.last ? `last ${formatDateShort(c.last)}` : "first time";
   }
- });
-
- const rank = (list)=> list
-  .map(b=>{
-   const s = stats[b.name] || { mic1:0, mic2:0, last:null };
-   return { name:b.name, last:s.last || "", total:s.mic1+s.mic2 };
-  })
-  .sort((x,y)=> x.last.localeCompare(y.last) || (x.total-y.total) || x.name.localeCompare(y.name));
-
- const available = appData.brothers.filter(b=> isBrotherAvailable(b, a.dateISO) && !taken.has(b.name));
- let pool = rank(available.filter(b=> !nearby.has(b.name)));
- if(pool.length < 2) pool = pool.concat(rank(available.filter(b=> nearby.has(b.name))));
-
- const picked = [];
- ["mic1","mic2"].forEach(key=>{
-  if(a[key]) return;
-  const next = pool.shift();
-  if(next){ a[key] = next.name; picked.push(next.name); }
- });
-
- if(!picked.length){ sbToast("No available brother for this meeting."); return; }
- saveLocal();
- renderAssignments();
- renderStats();
- sbToast(`Suggested: ${picked.join(" & ")} – you can still change it.`);
+ }
+ if(heat) btn.classList.add(heat);
+ if(!value) btn.classList.add("mpick-empty");
+ btn.innerHTML = `<span class="mpick-name">${esc(label)}</span>` +
+  (meta ? `<span class="mpick-meta">${esc(meta)}</span>` : "") + `<span class="mpick-caret">▾</span>`;
+ btn.onclick = ()=>openPicker(a, key);
+ return btn;
 }
 
 function updateFilterOptions(){
@@ -2349,26 +2522,12 @@ function buildMicControl(a, key){
  return { sel, info };
 }
 
-function makeSuggestBtn(a){
- const btn=document.createElement("button");
- btn.type="button";
- btn.className="secondary suggest-btn";
- btn.textContent="✨ Suggest";
- btn.title="Fill the open slots with the available brothers who served longest ago";
- btn.onclick=()=>suggestFor(a);
- return btn;
-}
-
 function meetingFlags(a, isNext){
  const cls=[];
  if(isPastMeeting(a.dateISO)) cls.push("is-past");
  if(isNext) cls.push("is-next");
  if(a.mic1==="__NO_MEETING__" || a.mic2==="__NO_MEETING__") cls.push("is-nomeeting");
  return cls;
-}
-
-function canSuggest(a, isNext){
- return isNext && !isPastMeeting(a.dateISO) && isMeetingOpen(a) && appData.brothers.length>0;
 }
 
 function buildMeetingRow(a, isNext){
@@ -2381,8 +2540,6 @@ function buildMeetingRow(a, isNext){
   <td>${esc(a.timeStr)}</td>
   <td><div class="meeting-cell">${isNext?'<span class="pill-next">NEXT</span>':''}<span class="badge ${a.meetingType==="Midweek"?"badge-midweek":"badge-weekend"}">${esc(a.meetingType)}</span></div></td>
  `;
- if(canSuggest(a,isNext)) tr.querySelector(".meeting-cell").appendChild(makeSuggestBtn(a));
-
  ["mic1","mic2"].forEach(key=>{
   const { sel, info } = buildMicControl(a, key);
   const td=document.createElement("td");
@@ -2414,18 +2571,15 @@ function buildMeetingCard(a, isNext){
  `;
  const slots=card.querySelector(".mslots");
  ["mic1","mic2"].forEach(key=>{
-  const { sel, info } = buildMicControl(a, key);
   const wrap=document.createElement("div");
   wrap.className="mslot";
   const lbl=document.createElement("div");
   lbl.className="mslot-label";
   lbl.textContent = key==="mic1" ? "Mic 1" : "Mic 2";
   wrap.appendChild(lbl);
-  wrap.appendChild(sel);
-  wrap.appendChild(info);
+  wrap.appendChild(buildMicPicker(a, key));
   slots.appendChild(wrap);
  });
- if(canSuggest(a,isNext)) card.appendChild(makeSuggestBtn(a));
  return card;
 }
 
@@ -2911,6 +3065,7 @@ document.addEventListener("DOMContentLoaded", async ()=>{
  };
 
  wireSetupModal();
+ wirePicker();
 
  // Start cloud sync
  if(sbInit()){
