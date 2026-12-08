@@ -356,6 +356,14 @@
  }
  footer.app-footer a{color:var(--muted)}
 
+ /* ---------- danger zone ---------- */
+ details.danger-zone{border-color:color-mix(in srgb, var(--red) 35%, var(--border))}
+ details.danger-zone > summary{cursor:pointer;font-weight:600;color:var(--red);list-style:none;user-select:none}
+ details.danger-zone > summary::-webkit-details-marker{display:none}
+ details.danger-zone > summary::after{content:"▾";float:right;color:var(--muted)}
+ details.danger-zone[open] > summary{margin-bottom:8px}
+ details.danger-zone[open] > summary::after{content:"▴"}
+
  /* ---------- phone mic button + picker sheet ---------- */
  .mpick{
   display:flex;align-items:center;gap:8px;width:100%;min-height:46px;padding:8px 12px;
@@ -583,7 +591,6 @@
      <button class="primary" id="addWeekBtn" type="button">Add 1 week</button>
      <button class="secondary" id="add4WeeksBtn" type="button">Add 4 weeks</button>
      <button class="secondary" id="printBtn" type="button">🖨️ Print</button>
-     <button class="danger" id="clearMeetingsBtn" type="button">Clear all meetings</button>
     </div>
    </details>
 
@@ -620,10 +627,6 @@
    </div>
 
    <div id="brothersList"></div>
-
-   <div class="controls" style="margin-top:16px;">
-    <button class="danger" id="clearBrothersBtn" type="button">Clear all brothers</button>
-   </div>
   </div>
  </section>
 
@@ -695,7 +698,6 @@
 
    <div class="sync-row" style="margin-top:16px;">
     <button class="secondary" id="sbForgetCodeBtn" type="button">&#128274; Forget code on this device</button>
-    <button class="danger" id="sbDeleteCongBtn" type="button">&#128465; Delete congregation</button>
    </div>
   </div>
 
@@ -738,6 +740,19 @@
     <input type="file" id="jsonFileInput" accept="application/json" style="display:none;">
    </div>
   </div>
+
+  <details class="card danger-zone">
+   <summary>⚠️ Danger zone</summary>
+   <p class="muted">
+    These actions affect <b>every device</b> of the congregation. Before clearing, a JSON backup is
+    downloaded automatically, so nothing is lost by accident.
+   </p>
+   <div class="controls">
+    <button class="danger" id="clearMeetingsBtn" type="button">Clear all meetings</button>
+    <button class="danger" id="clearBrothersBtn" type="button">Clear all brothers</button>
+    <button class="danger" id="sbDeleteCongBtn" type="button">&#128465; Delete congregation</button>
+   </div>
+  </details>
 
  </section>
 </main>
@@ -2846,15 +2861,31 @@ function addWeeks(countWeeks){
  renderStats();
 }
 
+/* Wiping data is synced to every device, so it needs a typed confirmation
+   and always leaves a JSON backup in the downloads first. */
+function confirmWipe(what, count){
+ const typed = prompt(
+  `This deletes ${count} ${what} for EVERY device of the congregation.\n` +
+  `A JSON backup will be downloaded first.\n\n` +
+  `Type CLEAR in capitals to continue:`, "");
+ if(typed === null) return false;
+ if(String(typed).trim() !== "CLEAR"){
+  alert("Not confirmed. Nothing was deleted.");
+  return false;
+ }
+ exportJSON();
+ return true;
+}
+
 function clearMeetings(){
  if(!appData.assignments.length){ alert("No meetings to clear."); return; }
- if(confirm("Delete ALL meetings and assignments?")){
+ if(!confirmWipe("meetings and assignments", appData.assignments.length)) return;
  appData.assignments=[];
  saveLocal();
  updateFilterOptions();
  renderAssignments();
  renderStats();
- }
+ sbToast("All meetings cleared – backup saved to your downloads.");
 }
 
 function exportJSON(){
@@ -2974,13 +3005,13 @@ document.addEventListener("DOMContentLoaded", async ()=>{
 
  document.getElementById("clearBrothersBtn").onclick=()=>{
  if(!appData.brothers.length) return alert("No brothers to clear.");
- if(confirm("Delete ALL brothers? Assignments keep the text values.")){
+ if(!confirmWipe("brothers (assignments keep the names as text)", appData.brothers.length)) return;
  appData.brothers=[];
  saveLocal();
  renderBrothers();
  renderAssignments();
  renderStats();
- }
+ sbToast("All brothers cleared – backup saved to your downloads.");
  };
 
  document.getElementById("exportJsonBtn").onclick = exportJSON;
