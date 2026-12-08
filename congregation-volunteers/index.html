@@ -853,16 +853,16 @@
 
     /* --- Soft Dark Mode --- */
     :root[data-theme="dark"]{
-      --bg:#1e242e;
-      --bg2:#252c37;
-      --panel:#2e3641;
-      --stroke:#434d5c;
-      --stroke2:#556275;
-      --text:#eef3fc;
-      --muted:#c2cddd;
-      --muted2:#9aabc2;
-      --btn:#354052;
-      --btn2:#404d62;
+      --bg:#272e3a;
+      --bg2:#2e3643;
+      --panel:#36404e;
+      --stroke:#4d5a6c;
+      --stroke2:#617087;
+      --text:#f1f5fc;
+      --muted:#ccd6e4;
+      --muted2:#a9b7cb;
+      --btn:#404b5d;
+      --btn2:#4b586d;
       --shadow: 0 10px 26px rgba(0,0,0,.38);
       --shadowSoft: 0 2px 8px rgba(0,0,0,.25);
     }
@@ -879,7 +879,7 @@
       --accentLine: rgba(168,130,238,.34);
     }
     :root[data-theme="dark"] header{
-      background: linear-gradient(180deg, var(--accentSoft), rgba(30,35,43,.6) 60%, var(--bg2));
+      background: linear-gradient(180deg, var(--accentSoft), rgba(46,54,67,.6) 60%, var(--bg2));
     }
     :root[data-theme="dark"] .editTitle{ color: var(--text); }
     :root[data-theme="dark"] .editBlock:hover{ background: rgba(255,255,255,.05); }
@@ -898,12 +898,12 @@
       color: var(--muted);
     }
     :root[data-theme="dark"] .gTab[data-g="Brothers"].active{
-      background: linear-gradient(180deg, rgba(90,155,240,.22), rgba(37,43,52,1) 70%);
+      background: linear-gradient(180deg, rgba(90,155,240,.22), var(--panel) 70%);
       border-color: rgba(90,155,240,.45);
       box-shadow: 0 8px 20px rgba(0,0,0,.35);
     }
     :root[data-theme="dark"] .gTab[data-g="Sisters"].active{
-      background: linear-gradient(180deg, rgba(168,130,238,.22), rgba(37,43,52,1) 70%);
+      background: linear-gradient(180deg, rgba(168,130,238,.22), var(--panel) 70%);
       border-color: rgba(168,130,238,.45);
       box-shadow: 0 8px 20px rgba(0,0,0,.35);
     }
@@ -947,7 +947,19 @@
     :root[data-theme="dark"] .btn.danger:hover{ background: rgba(248, 113, 113, .22); color:#ffc4c4; }
     :root[data-theme="dark"] .btn{ background: var(--btn); border-color: var(--stroke2); }
     :root[data-theme="dark"] .btn:hover{ background: var(--btn2); }
-    :root[data-theme="dark"] .toolbar{ background: rgba(30,36,46,.75); }
+    /* primary buttons keep their accent colour in dark mode (was overridden by the generic .btn rule) */
+    :root[data-theme="dark"] .btn.primary{
+      background: var(--accent);
+      border-color: var(--accent);
+      color:#0f1720;
+      font-weight:800;
+      box-shadow: 0 4px 14px rgba(0,0,0,.35);
+    }
+    :root[data-theme="dark"] .btn.primary:hover{ background: var(--accentDark); border-color: var(--accentDark); color:#0f1720; }
+    :root[data-theme="dark"] .nwsBack{ background: rgba(10,15,24,.45); }
+    :root[data-theme="dark"] .nwsCol[data-g="Sisters"] .dot{ background:#a882ee; }
+    :root[data-theme="dark"] .nwsCol[data-g="Brothers"] .dot{ background:#5a9bf0; }
+    :root[data-theme="dark"] .toolbar{ background: rgba(46,54,67,.9); }
 
     /* ===== NWS CSV Import Modal ===== */
     .nwsBack{
@@ -1263,7 +1275,7 @@
 </div>
 </main>
 <footer>
-<div>Made with Love © – Volunteers list v 2.5.6</div>
+<div>Made with Love © – Volunteers list v 2.5.7</div>
 <div class="footerStorage">Storage: LocalStorage</div>
 </footer>
 <!-- Get started (shown when the list is empty; placed before the help modal so help opens on top) -->
