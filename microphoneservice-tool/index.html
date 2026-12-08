@@ -356,6 +356,33 @@
  }
  footer.app-footer a{color:var(--muted)}
 
+ /* ---------- name hint + change log ---------- */
+ .name-hint{
+  display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin:0 0 14px;padding:10px 12px;border-radius:10px;font-size:.88rem;line-height:1.35;
+  background:rgba(245,158,11,.13);border:1px solid rgba(245,158,11,.45);color:#92400e
+ }
+ body.dark-mode .name-hint{color:#fde68a}
+ .name-hint.show{display:flex}
+ .name-hint button{flex:0 0 auto;min-height:34px;padding:6px 14px;border-radius:999px}
+
+ .log-list{list-style:none;margin:0;padding:0}
+ .log-item{
+  display:grid;grid-template-columns:auto auto 1fr;gap:2px 12px;align-items:baseline;
+  padding:8px 0;border-bottom:1px solid var(--border);font-size:.86rem
+ }
+ .log-item:last-child{border-bottom:none}
+ .log-time{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;font-size:.8rem}
+ .log-by{font-weight:600;white-space:nowrap}
+ .log-by.unnamed{color:#b45309;font-style:italic;font-weight:500}
+ body.dark-mode .log-by.unnamed{color:#fcd34d}
+ .log-msg{min-width:0;overflow-wrap:anywhere}
+ .log-more{margin-top:10px}
+ @media (max-width:700px){
+  .log-item{grid-template-columns:auto 1fr}
+  .log-msg{grid-column:1 / -1}
+ }
+
  /* ---------- danger zone ---------- */
  details.danger-zone{border-color:color-mix(in srgb, var(--red) 35%, var(--border))}
  details.danger-zone > summary{cursor:pointer;font-weight:600;color:var(--red);list-style:none;user-select:none}
@@ -552,6 +579,11 @@
     </div>
    </div>
 
+   <div id="nameHint" class="name-hint">
+    <span>👤 This device has no name yet – your changes are saved as <b>“unnamed device”</b>.</span>
+    <button class="primary" id="nameHintBtn" type="button">Set name</button>
+   </div>
+
    <div id="planBanner" class="sync-banner"></div>
 
    <div class="filters">
@@ -647,6 +679,13 @@
      <tbody></tbody>
     </table>
    </div>
+  </div>
+
+  <div class="card">
+   <h3>Change log</h3>
+   <p class="muted" style="margin-top:0;">Who changed what – newest first, last 100 changes, shared by all devices.</p>
+   <ul class="log-list" id="changeLog"></ul>
+   <button class="secondary log-more" id="logMoreBtn" type="button">Show all</button>
   </div>
 
   <div class="card">
@@ -1122,6 +1161,7 @@ function sbUpdateUI(){
 
   updateHeaderSavedInfo();
   updateHeaderTitle();
+  updateNameHint();
 }
 
 /* ---------- core sync ---------- */
@@ -1936,6 +1976,9 @@ function renderMeetingSettings(){
 function wireMeetingSettings(){
  const apply = (key, value)=>{
   const m = getMeetings();
+  const labels = { midweekDay:"Midweek day", midweekTime:"Midweek time", weekendDay:"Weekend day", weekendTime:"Weekend time" };
+  const show = v => (key.endsWith("Day") ? DAY_NAMES[v] : v);
+  if(m[key] !== value) logChange(`Meeting times: ${labels[key]} ${show(m[key])} → ${show(value)}`);
   m[key] = value;
   appData.meetings = normalizeMeetings(m);
   saveLocal();
@@ -1994,6 +2037,7 @@ function normalizeIncomingData(obj){
  data.brothers.sort((a,b)=>a.name.localeCompare(b.name));
 
  if(!Array.isArray(data.assignments)) data.assignments = [];
+ if(!Array.isArray(data.log)) data.log = [];
  data.meetings = normalizeMeetings(data.meetings);
  return data;
 }
@@ -2037,6 +2081,7 @@ function loadLocal(){
 
  appData.brothers.sort((a,b)=>a.name.localeCompare(b.name));
  if(!Array.isArray(appData.assignments)) appData.assignments = [];
+ if(!Array.isArray(appData.log)) appData.log = [];
  try{ __lastSavedSnapshot = JSON.stringify(appData); } catch { __lastSavedSnapshot = null; }
 }
 
@@ -2127,10 +2172,75 @@ function cleanupExpiredAbsences(){
   }
  });
  if(!cleared.length) return false;
+ logChange(`Expired absence removed automatically: ${cleared.join(", ")}`);
  saveLocal();
  renderBrothers();
  renderAssignments();
  return true;
+}
+
+/* ---------- change log ----------
+   Stored inside appData, so it syncs with the normal record – no extra table. */
+const LOG_MAX = 100;
+const LOG_SHORT = 15;
+let __logShowAll = false;
+
+function logChange(msg){
+ if(!Array.isArray(appData.log)) appData.log = [];
+ appData.log.unshift({ t: new Date().toISOString(), by: getDeviceName() || "", msg: String(msg) });
+ if(appData.log.length > LOG_MAX) appData.log.length = LOG_MAX;
+}
+
+function slotLabel(a, key){
+ return `${a.weekday} ${formatDateShort(a.dateISO)} ${a.meetingType} · ${key==="mic1"?"Mic 1":"Mic 2"}`;
+}
+function slotValue(v){
+ if(v==="__NO_MEETING__") return "No meeting";
+ return v || "—";
+}
+function logSlotChange(a, key, oldVal, newVal){
+ if((oldVal||"") === (newVal||"")) return;
+ logChange(`${slotLabel(a,key)}: ${slotValue(oldVal)} → ${slotValue(newVal)}`);
+}
+
+function formatLogTime(iso){
+ const d = new Date(iso);
+ if(isNaN(d.getTime())) return "—";
+ const pad = n=>String(n).padStart(2,"0");
+ return `${pad(d.getDate())}.${pad(d.getMonth()+1)}. ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+function renderLog(){
+ const ul = document.getElementById("changeLog");
+ const more = document.getElementById("logMoreBtn");
+ if(!ul) return;
+ const log = Array.isArray(appData.log) ? appData.log : [];
+ ul.innerHTML = "";
+ if(!log.length){
+  ul.innerHTML = `<li class="muted" style="padding:6px 0;">No changes recorded yet. From now on, every change is listed here.</li>`;
+  more.style.display = "none";
+  return;
+ }
+ const shown = __logShowAll ? log : log.slice(0, LOG_SHORT);
+ shown.forEach(e=>{
+  const li = document.createElement("li");
+  li.className = "log-item";
+  const by = e.by ? esc(e.by) : "unnamed device";
+  li.innerHTML =
+   `<span class="log-time">${formatLogTime(e.t)}</span>` +
+   `<span class="log-by${e.by ? "" : " unnamed"}">${by}</span>` +
+   `<span class="log-msg">${esc(e.msg)}</span>`;
+  ul.appendChild(li);
+ });
+ more.style.display = log.length > LOG_SHORT ? "" : "none";
+ more.textContent = __logShowAll ? "Show less" : `Show all (${log.length})`;
+}
+
+/* Persistent hint on the planner as long as this device has no name. */
+function updateNameHint(){
+ const el = document.getElementById("nameHint");
+ if(!el) return;
+ el.classList.toggle("show", !getDeviceName());
 }
 
 function buildStats(uptoDateISO=null){
@@ -2418,6 +2528,7 @@ function renderPickerList(){
   btn.onclick = ()=>{
    // Data may have been refreshed from the cloud while the sheet was open.
    const target = appData.assignments.find(x=>x.id===a.id) || a;
+   logSlotChange(target, key, target[key], value);
    target[key] = value;
    closePicker();
    saveLocal();
@@ -2529,6 +2640,7 @@ function buildMicControl(a, key){
  info.textContent=servedInfoLine(sel.value, a.dateISO);
 
  sel.onchange=()=>{
+  logSlotChange(a, key, a[key], sel.value);
   a[key]=sel.value;
   saveLocal();
   renderAssignments();
@@ -2749,24 +2861,37 @@ function renderBrothers(){
 
  const activeChip=document.createElement("label"); activeChip.className="chip";
  const cb=document.createElement("input"); cb.type="checkbox"; cb.checked=(b.active!==false);
- cb.onchange=()=>{ b.active=cb.checked; saveLocal(); renderBrothers(); renderAssignments(); renderStats(); };
+ cb.onchange=()=>{ b.active=cb.checked; logChange(`${b.name}: ${b.active ? "set active" : "set inactive"}`); saveLocal(); renderBrothers(); renderAssignments(); renderStats(); };
  const cbTxt=document.createElement("span"); cbTxt.textContent="Active";
  activeChip.appendChild(cb); activeChip.appendChild(cbTxt);
 
  const untilLabel=document.createElement("label"); untilLabel.className="chip"; untilLabel.textContent="Unavailable until";
  const until=document.createElement("input"); until.type="date"; until.value=b.unavailableUntil||"";
- until.onchange=()=>{ b.unavailableUntil=until.value||""; saveLocal(); renderAssignments(); };
+ until.onchange=()=>{
+  b.unavailableUntil=until.value||"";
+  logChange(b.unavailableUntil ? `${b.name}: unavailable until ${formatDate(b.unavailableUntil)}` : `${b.name}: available again`);
+  saveLocal(); renderAssignments();
+ };
  untilLabel.appendChild(until);
 
  const note=document.createElement("input");
  note.type="text"; note.placeholder="note (optional)"; note.value=b.note||"";
  note.oninput=()=>{ b.note=note.value; mini.textContent=b.note?b.note:""; saveLocal(); renderAssignments(); };
+ // Log the note once when the field is left, not on every keystroke.
+ const noteBefore = b.note||"";
+ note.onchange=()=>{
+  if((b.note||"") === noteBefore) return;
+  logChange(b.note ? `${b.name}: note "${b.note}"` : `${b.name}: note removed`);
+  saveLocal();
+  renderStats();
+ };
 
  const del=document.createElement("button"); del.className="danger"; del.textContent="Remove";
  del.onclick=()=>{
  if(confirm(`Delete brother "${b.name}"? Assignments keep the name as text.`)){
  appData.brothers.splice(i,1);
  appData.brothers.sort((a,b)=>a.name.localeCompare(b.name));
+ logChange(`Brother removed: ${b.name}`);
  saveLocal(); renderBrothers(); renderAssignments(); renderStats();
  }
  };
@@ -2782,6 +2907,7 @@ function renderBrothers(){
 }
 
 function renderStats(){
+ renderLog();
  const tbody=document.querySelector("#statsTable tbody");
  tbody.innerHTML="";
  if(appData.brothers.length===0){
@@ -2855,6 +2981,7 @@ function addWeeks(countWeeks){
  d.setDate(d.getDate()+1);
  }
 
+ logChange(`Added ${w} week${w===1?"":"s"} of meetings`);
  saveLocal();
  updateFilterOptions();
  renderAssignments();
@@ -2880,7 +3007,9 @@ function confirmWipe(what, count){
 function clearMeetings(){
  if(!appData.assignments.length){ alert("No meetings to clear."); return; }
  if(!confirmWipe("meetings and assignments", appData.assignments.length)) return;
+ const count = appData.assignments.length;
  appData.assignments=[];
+ logChange(`All meetings cleared (${count})`);
  saveLocal();
  updateFilterOptions();
  renderAssignments();
@@ -2918,6 +3047,7 @@ function importJSONFile(file){
 
  if(!confirm("Import JSON data? Existing data will be overwritten.")) return;
  appData = normalized;
+ logChange(`JSON backup imported (${appData.brothers.length} brothers, ${appData.assignments.length} meetings)`);
  saveLocal();
  updateFilterOptions();
  renderBrothers();
@@ -2996,6 +3126,7 @@ document.addEventListener("DOMContentLoaded", async ()=>{
  if(appData.brothers.some(b=>b.name===name)) return alert("This brother is already in the list.");
  appData.brothers.push({ name, active:true, unavailableUntil:"", note:"" });
  appData.brothers.sort((a,b)=>a.name.localeCompare(b.name));
+ logChange(`Brother added: ${name}`);
  input.value="";
  saveLocal();
  renderBrothers();
@@ -3006,6 +3137,7 @@ document.addEventListener("DOMContentLoaded", async ()=>{
  document.getElementById("clearBrothersBtn").onclick=()=>{
  if(!appData.brothers.length) return alert("No brothers to clear.");
  if(!confirmWipe("brothers (assignments keep the names as text)", appData.brothers.length)) return;
+ logChange(`All brothers cleared (${appData.brothers.length})`);
  appData.brothers=[];
  saveLocal();
  renderBrothers();
@@ -3097,6 +3229,8 @@ document.addEventListener("DOMContentLoaded", async ()=>{
 
  wireSetupModal();
  wirePicker();
+ document.getElementById("nameHintBtn").onclick = ()=>openSetupModal(false);
+ document.getElementById("logMoreBtn").onclick = ()=>{ __logShowAll = !__logShowAll; renderLog(); };
 
  // Start cloud sync
  if(sbInit()){
