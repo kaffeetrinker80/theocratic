@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-group="Brothers">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <!-- Icons + Manifest -->
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -19,6 +17,8 @@
 <meta property="og:url" content="https://kaffeetrinker80.github.io/theocratic/congregation-volunteers/">
 <meta property="og:image" content="https://kaffeetrinker80.github.io/theocratic/congregation-volunteers/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Volunteers List</title>
 <style>
     :root{
@@ -1104,6 +1104,69 @@
     .nwsMissing .body{ padding:0 12px 11px; font-size:12.5px; color:var(--muted); }
     .nwsMissing .names{ display:flex; flex-wrap:wrap; gap:5px; margin-bottom:7px; }
     @media print{ .nwsBack{ display:none !important; } }
+
+    /* ===== Get started (empty list) ===== */
+    .gsBox{ max-width: 640px; }
+    .gsBody{ padding:16px 18px 6px; overflow:auto; display:flex; flex-direction:column; gap:12px; }
+    .gsHero{
+      position:relative;
+      border:2px solid rgba(13,148,136,.45);
+      background: linear-gradient(180deg, rgba(13,148,136,.10), rgba(13,148,136,.02) 70%);
+      border-radius:16px;
+      padding:16px 16px 14px;
+    }
+    .gsBadge{
+      display:inline-flex; align-items:center; gap:5px;
+      font-size:10.5px; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+      color:#0f766e; background:rgba(13,148,136,.14); border:1px solid rgba(13,148,136,.35);
+      border-radius:999px; padding:3px 9px;
+    }
+    .gsHero h3{ margin:10px 0 4px; font-size:18px; font-weight:800; letter-spacing:-.01em; display:flex; align-items:center; gap:8px; }
+    .gsHero p{ margin:0 0 12px; font-size:13.5px; color:var(--muted); line-height:1.45; }
+    .gsMini{ list-style:none; counter-reset:gs; margin:0 0 14px; padding:0; display:flex; flex-direction:column; gap:7px; }
+    .gsMini li{ counter-increment:gs; display:flex; gap:9px; align-items:flex-start; font-size:13.5px; line-height:1.4; }
+    .gsMini li::before{
+      content:counter(gs); flex:0 0 21px; height:21px; border-radius:7px;
+      background:rgba(13,148,136,.14); border:1px solid rgba(13,148,136,.35); color:#0f766e;
+      font-size:11.5px; font-weight:800; display:flex; align-items:center; justify-content:center;
+    }
+    .gsMini b{ font-weight:700; }
+    .gsHeroBtns{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    .gsGo{
+      border:1px solid #0f766e; background: linear-gradient(180deg, #14b8a6, #0d9488);
+      color:#fff; font-weight:800; font-size:14px; font-family:inherit;
+      padding:10px 16px; border-radius:12px; cursor:pointer;
+      box-shadow: 0 6px 16px rgba(13,148,136,.28);
+      display:inline-flex; align-items:center; gap:8px;
+    }
+    .gsGo:hover{ background: linear-gradient(180deg, #0d9488, #0f766e); }
+    .gsGo:focus-visible{ outline:3px solid rgba(13,148,136,.4); outline-offset:2px; }
+    .gsHowBtn{
+      border:1px solid rgba(13,148,136,.30); background:transparent; color:#0f766e;
+      font:inherit; font-size:13px; font-weight:600; padding:9px 12px; border-radius:12px; cursor:pointer;
+    }
+    .gsHowBtn:hover{ background:rgba(13,148,136,.08); }
+    .gsOrLbl{ font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted2); font-weight:700; text-align:center; }
+    .gsAlt{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .gsAltBtn{
+      text-align:left; border:1px solid var(--stroke); background:var(--bg2); color:var(--text);
+      border-radius:12px; padding:10px 12px; cursor:pointer; font:inherit;
+      display:flex; flex-direction:column; gap:2px;
+    }
+    .gsAltBtn:hover{ border-color:var(--stroke2); background:var(--btn2); }
+    .gsAltBtn .t{ font-weight:700; font-size:13.5px; }
+    .gsAltBtn .d{ font-size:12px; color:var(--muted); }
+    .gsFootLbl{ display:inline-flex; align-items:center; gap:6px; font-size:12.5px; color:var(--muted); cursor:pointer; }
+    .emptyCta{ margin-top:12px; display:none; }
+    .emptyCta .gsGo{ font-size:13.5px; padding:9px 14px; }
+    :root[data-theme="dark"] .gsHero{ border-color: rgba(94,234,212,.40); background: linear-gradient(180deg, rgba(94,234,212,.10), rgba(94,234,212,.02) 70%); }
+    :root[data-theme="dark"] .gsBadge,
+    :root[data-theme="dark"] .gsMini li::before{ color:#5eead4; background:rgba(94,234,212,.12); border-color:rgba(94,234,212,.35); }
+    :root[data-theme="dark"] .gsHowBtn{ color:#5eead4; border-color:rgba(94,234,212,.30); }
+    :root[data-theme="dark"] .gsGo{ background: linear-gradient(180deg, #5eead4, #2dd4bf); color:#0f1720; border-color:#5eead4; }
+    :root[data-theme="dark"] .gsGo:hover{ background: linear-gradient(180deg, #99f6e4, #5eead4); }
+    @media (max-width: 560px){ .gsAlt{ grid-template-columns:1fr; } }
+    @media print{ .emptyCta{ display:none !important; } }
   </style>
 </head>
 <body>
@@ -1194,14 +1257,49 @@
 </thead>
 <tbody id="tbody"></tbody>
 </table>
-<div class="emptyState" id="emptyState"><span id="emptyText">No volunteers found.</span> <span id="emptyText2">Click</span> <strong id="emptyAddWord">Add</strong> <span id="emptyText3">or import JSON.</span></div>
+<div class="emptyState" id="emptyState"><span id="emptyText">No volunteers found.</span> <span id="emptyText2">Click</span> <strong id="emptyAddWord">Add</strong> <span id="emptyText3">or import JSON.</span>
+<div class="emptyCta" id="emptyCta"><button class="gsGo" id="emptyGsBtn" type="button">🚀 <span id="emptyGsLbl">Get started</span></button></div></div>
 </div>
 </div>
 </main>
 <footer>
-<div>Made with Love © – Volunteers list v 2.5.5</div>
+<div>Made with Love © – Volunteers list v 2.5.6</div>
 <div class="footerStorage">Storage: LocalStorage</div>
 </footer>
+<!-- Get started (shown when the list is empty; placed before the help modal so help opens on top) -->
+<div class="nwsBack" id="gsBack" role="dialog" aria-modal="true" aria-labelledby="gsTitle">
+<div class="nwsModal gsBox">
+<div class="nwsHead">
+<div>
+<h2 id="gsTitle">Get started</h2>
+<div class="sub" id="gsSub">Your list is still empty – here is the fastest way to fill it.</div>
+</div>
+<button class="nwsX" id="gsClose" type="button" title="Close">&#10005;</button>
+</div>
+<div class="gsBody">
+<div class="gsHero">
+<span class="gsBadge">⚡ <span id="gsBadge">Recommended · fastest</span></span>
+<h3>📥 <span id="gsHeroTitle">Import from New World Scheduler</span></h3>
+<p id="gsHeroText">All publishers of your congregation in under a minute – already sorted into brothers and sisters, with privilege, phone and email.</p>
+<ol class="gsMini" id="gsMini"></ol>
+<div class="gsHeroBtns">
+<button class="gsGo" id="gsNws" type="button">📥 <span id="gsNwsLbl">Choose NWS-CSV file</span></button>
+<button class="gsHowBtn" id="gsHow" type="button">❓ <span id="gsHowLbl">How do I export it?</span></button>
+</div>
+</div>
+<div class="gsOrLbl" id="gsOr">or</div>
+<div class="gsAlt">
+<button class="gsAltBtn" id="gsJson" type="button"><span class="t">⬆️ <span id="gsJsonT">Restore JSON backup</span></span><span class="d" id="gsJsonD">An export from this tool</span></button>
+<button class="gsAltBtn" id="gsManual" type="button"><span class="t">＋ <span id="gsManualT">Start empty</span></span><span class="d" id="gsManualD">Add volunteers by hand</span></button>
+</div>
+</div>
+<div class="nwsFoot">
+<label class="gsFootLbl"><input type="checkbox" id="gsNoAuto"/> <span id="gsNoAutoLbl">Don't open automatically</span></label>
+<span class="spacer"></span>
+<button class="btn" id="gsLater" type="button">Later</button>
+</div>
+</div>
+</div>
 <div class="nwsBack" id="nwsHelpBack" role="dialog" aria-modal="true" aria-labelledby="nwsHelpTitle">
 <div class="nwsModal nwsHelpBox">
 <div class="nwsHead">
@@ -1872,6 +1970,8 @@
     countLabel.textContent = filtered.length;
     tbody.innerHTML = filtered.map(v => rowHtml(v, g)).join("");
     emptyState.style.display = filtered.length ? "none" : "block";
+    const cta = $("emptyCta");
+    if(cta) cta.style.display = data.length ? "none" : "block";
   }
 
   function addRow(){
@@ -2233,6 +2333,7 @@
     persist();
     toast(t("cleared"));
     render();
+    setTimeout(() => { try{ gsOpen(); }catch(e){} }, 250);
   });
 
   // PRINT: trim notes so the checkbox line stays on one row
@@ -2617,6 +2718,7 @@
     chip("nwsChipNew", "nwsNewOnly");
     chip("nwsChipMinors", "nwsShowMinors");
     nwsHelpLang();
+    gsLang();
     if($("nwsBack")?.classList.contains("open")) nwsRender();
   }
   window.__csvLang = nwsApplyLang;
@@ -2660,7 +2762,7 @@
   }
   function nwsHelpClose(){
     $("nwsHelpBack").classList.remove("open");
-    if(!$("nwsBack").classList.contains("open")) document.body.style.overflow = "";
+    if(!$("nwsBack").classList.contains("open") && !$("gsBack").classList.contains("open")) document.body.style.overflow = "";
   }
   function nwsHelpLang(){
     const steps = (LANG[currentLang] && LANG[currentLang].nwsHelpSteps) || [];
@@ -2678,7 +2780,10 @@
   $("nwsHelpOk").addEventListener("click", nwsHelpClose);
   $("nwsHelpBack").addEventListener("click", (e) => { if(e.target === $("nwsHelpBack")) nwsHelpClose(); });
   document.addEventListener("keydown", (e) => {
-    if(e.key === "Escape" && $("nwsHelpBack").classList.contains("open")) nwsHelpClose();
+    if(e.key === "Escape" && $("nwsHelpBack").classList.contains("open")){
+      nwsHelpClose();
+      e.stopImmediatePropagation(); // only close the top-most dialog
+    }
   });
 
   const importCsvFile = $("importCsvFile");
@@ -2804,11 +2909,115 @@
   });
 
 
+  /* ============================================================
+     Get started dialog (empty list) – v2.5.6
+     ============================================================ */
+  const KEY_GS_OFF = "volunteers_list_universal_v1_gs_off";
+  Object.assign(LANG.en, {
+    gsTitle: "Get started",
+    gsSub: "Your list is still empty – here is the fastest way to fill it.",
+    gsBadge: "Recommended · fastest",
+    gsHeroTitle: "Import from New World Scheduler",
+    gsHeroText: "All publishers of your congregation in under a minute – already sorted into brothers and sisters, with privilege, phone and email.",
+    gsMini: [
+      "In NWS: <b>Persons</b> → <b>Export Persons</b> → <b>To CSV file</b>",
+      "Here: choose that file",
+      "Tick the people you want → <b>Import selection</b> – done"
+    ],
+    gsNws: "Choose NWS-CSV file",
+    gsHow: "How do I export it?",
+    gsOr: "or",
+    gsJsonT: "Restore JSON backup",
+    gsJsonD: "An export from this tool",
+    gsManualT: "Start empty",
+    gsManualD: "Add volunteers by hand",
+    gsNoAuto: "Don't open automatically",
+    gsLater: "Later",
+    gsEmptyBtn: "Get started"
+  });
+  Object.assign(LANG.de, {
+    gsTitle: "Los geht’s",
+    gsSub: "Deine Liste ist noch leer – so füllst du sie am schnellsten.",
+    gsBadge: "Empfohlen · am schnellsten",
+    gsHeroTitle: "Aus dem New World Scheduler importieren",
+    gsHeroText: "Alle Verkündiger deiner Versammlung in unter einer Minute – schon nach Brüdern und Schwestern sortiert, mit Vorrecht, Telefon und E-Mail.",
+    gsMini: [
+      "In NWS: <b>Persons</b> → <b>Export Persons</b> → <b>To CSV file</b>",
+      "Hier: diese Datei auswählen",
+      "Gewünschte Personen abhaken → <b>Auswahl übernehmen</b> – fertig"
+    ],
+    gsNws: "NWS-CSV-Datei wählen",
+    gsHow: "Wie exportiere ich?",
+    gsOr: "oder",
+    gsJsonT: "JSON-Sicherung laden",
+    gsJsonD: "Ein Export aus diesem Tool",
+    gsManualT: "Leer starten",
+    gsManualD: "Freiwillige von Hand eintragen",
+    gsNoAuto: "Nicht automatisch öffnen",
+    gsLater: "Später",
+    gsEmptyBtn: "Los geht’s"
+  });
+
+  function gsLang(){
+    const set = (id, txt) => { const el = $(id); if(el) el.textContent = txt; };
+    set("gsTitle", t("gsTitle"));
+    set("gsSub", t("gsSub"));
+    set("gsBadge", t("gsBadge"));
+    set("gsHeroTitle", t("gsHeroTitle"));
+    set("gsHeroText", t("gsHeroText"));
+    set("gsNwsLbl", t("gsNws"));
+    set("gsHowLbl", t("gsHow"));
+    set("gsOr", t("gsOr"));
+    set("gsJsonT", t("gsJsonT"));
+    set("gsJsonD", t("gsJsonD"));
+    set("gsManualT", t("gsManualT"));
+    set("gsManualD", t("gsManualD"));
+    set("gsNoAutoLbl", t("gsNoAuto"));
+    set("gsLater", t("gsLater"));
+    set("emptyGsLbl", t("gsEmptyBtn"));
+    const steps = (LANG[currentLang] && LANG[currentLang].gsMini) || [];
+    const mini = $("gsMini");
+    if(mini) mini.innerHTML = steps.map(x => `<li><span>${x}</span></li>`).join("");
+  }
+
+  function gsIsOff(){ try{ return localStorage.getItem(KEY_GS_OFF) === "1"; }catch(e){ return false; } }
+  function gsOpen(){
+    const cb = $("gsNoAuto"); if(cb) cb.checked = gsIsOff();
+    $("gsBack").classList.add("open");
+    document.body.style.overflow = "hidden";
+    setTimeout(() => $("gsNws")?.focus(), 30);
+  }
+  function gsClose(){
+    $("gsBack").classList.remove("open");
+    if(!$("nwsBack").classList.contains("open") && !$("nwsHelpBack").classList.contains("open")){
+      document.body.style.overflow = "";
+    }
+  }
+
+  $("gsNoAuto").addEventListener("change", (e) => {
+    try{
+      if(e.target.checked) localStorage.setItem(KEY_GS_OFF, "1");
+      else localStorage.removeItem(KEY_GS_OFF);
+    }catch(err){}
+  });
+  $("gsClose").addEventListener("click", gsClose);
+  $("gsLater").addEventListener("click", gsClose);
+  $("gsBack").addEventListener("click", (e) => { if(e.target === $("gsBack")) gsClose(); });
+  $("gsNws").addEventListener("click", () => { gsClose(); importCsvFile.click(); });
+  $("gsHow").addEventListener("click", nwsHelpOpen);
+  $("gsJson").addEventListener("click", () => { gsClose(); importFile.click(); });
+  $("gsManual").addEventListener("click", () => { gsClose(); addRow(); });
+  $("emptyGsBtn").addEventListener("click", gsOpen);
+  document.addEventListener("keydown", (e) => {
+    if(e.key === "Escape" && $("gsBack").classList.contains("open")) gsClose();
+  });
+
   initLang();
   initTheme();
   load();
   groupFilter.value = "Brothers";
   render();
+  if(!data.length && !gsIsOff()) setTimeout(gsOpen, 150);
 
   }catch(err){
     console.error(err);
