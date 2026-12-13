@@ -238,6 +238,8 @@ details summary span:last-child{transition:transform .2s ease}
 .leaveReq{border:1px solid #e3e9ee;border-radius:14px;padding:12px;margin-top:10px}
 .leaveReq .reason{display:inline-block;background:#fff4e5;color:#8a5a00;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800;margin-top:4px}
 .mBadge{display:inline-block;min-width:17px;height:17px;line-height:17px;border-radius:999px;background:var(--open);color:#fff;font-size:11px;font-weight:900;margin-left:3px;padding:0 4px;vertical-align:top}
+.leaveIco{width:18px;height:18px;vertical-align:-4px;margin-right:6px;flex:none}
+#leaveTitle .leaveIco{width:30px;height:30px;vertical-align:-6px;margin-right:8px}
 .leaveBanner{border-left-color:#d08a00;border-color:#f0dcb4}
 </style>
 </head>
@@ -555,6 +557,7 @@ details summary span:last-child{transition:transform .2s ease}
 const API_URL="https://avuimpwjslrgpdahyloa.supabase.co/functions/v1/winter-service-api";
 const APP_VERSION="0.18.0";
 const isAdmin=()=>S.level==="admin",isStaff=()=>S.level==="admin"||S.level==="coadmin";
+const LEAVEICO='<svg class="leaveIco" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 19.6V4.4c0-.7.5-1.2 1.2-1.2h5.2c.7 0 1.2.5 1.2 1.2" fill="none" stroke="#8f939c" stroke-width="1.3" stroke-linecap="round"/><path d="M15 6.6c0-.5.3-.9.8-1.1l4.4-1.6c.4-.1.8.2.8.6v15.2c0 .5-.3.9-.8 1l-4.4 1.6c-.4.1-.8-.2-.8-.6z" fill="#8f939c"/><ellipse cx="16.5" cy="13" rx=".45" ry=".75" fill="#fff"/><circle cx="7" cy="4.6" r="2.1" fill="#1b2039"/><path d="M5.3 7.6c.8-.5 2.2-.6 3 .1l2.4 3.2 1.4.4c.6.2.9.8.7 1.3-.2.5-.8.8-1.3.6l-1.9-.6-1-1.2-.4 2.9 1.8 2.1c.3.3.4.6.4 1l.4 3.4c.1.6-.4 1.1-1 1.1-.5 0-.9-.4-1-.9l-.4-3-1.9-2-1.5 4.7c-.2.5-.8.8-1.3.6-.5-.2-.8-.8-.6-1.3l2-6.4.2-2.2-1 .9-.5 2.2c-.1.5-.6.9-1.2.8-.6-.1-.9-.6-.8-1.2l.7-2.8c.1-.3.2-.5.5-.7z" fill="#1b2039"/></svg>';
 const MAPICO='<svg class="mapIco" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5" fill="#fff" stroke="#cbd5e1"/><path d="M4 9.5 8.5 5.5 13 9.5V13H4z" fill="#64748b"/><rect x="15" y="4" width="5.5" height="10" rx="1" fill="#22c55e"/><path d="M16.2 7h3.1M16.2 10h3.1" stroke="#fff" stroke-width="1"/><path d="M8.5 13v5.5" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round"/><path d="M3.5 19.5h17" stroke="#2563eb" stroke-width="2.8" stroke-linecap="round"/></svg>';
 function setPinEye(){const i=$("pinInput"),b=$("pinEye");if(!i||!b)return;const on=i.type==="text";b.textContent=on?"🙈":"👁";b.setAttribute("aria-pressed",on);b.title=t(on?"pinHide":"pinShow");b.setAttribute("aria-label",b.title)}
 const APP_URL="https://kaffeetrinker80.github.io/theocratic/kh-winterservice/";
@@ -1631,10 +1634,10 @@ function leaveBoxHtml(){
     const d=fmt(String(l.created_at).slice(0,10),{day:"2-digit",month:"2-digit",year:"numeric"});
     return `<div class="leaveBox"><div class="leavePending"><div class="name">📝 ${esc(t("leavePendingHead"))}</div><div class="helperText">${esc(t("leavePendingText").replace("{reason}",leaveReasonLabel(l.reason)).replace("{d}",d))}</div><div class="actions" style="margin-top:8px"><button type="button" class="btn ghost small" onclick="withdrawLeave()">${esc(t("leaveWithdraw"))}</button></div></div></div>`;
   }
-  return `<div class="leaveBox"><button type="button" class="leaveLink" onclick="openLeave()">🚪 ${esc(t("leaveLink"))}</button></div>`;
+  return `<div class="leaveBox"><button type="button" class="leaveLink" onclick="openLeave()">${LEAVEICO}${esc(t("leaveLink"))}</button></div>`;
 }
 function openLeave(){
-  $("leaveTitle").textContent="🚪 "+t("leaveTitle");$("leaveText").textContent=t("leaveText");
+  $("leaveTitle").innerHTML=LEAVEICO+esc(t("leaveTitle"));$("leaveText").textContent=t("leaveText");
   $("leaveReasons").innerHTML=LEAVE_REASONS.map(([k,lk])=>`<label><input type="radio" name="leaveReason" value="${k}"> <span>${esc(t(lk))}</span></label>`).join("");
   $("leaveMsg").textContent="";$("leaveCancelBtn").textContent=t("cancel");$("leaveSendBtn").textContent=t("leaveSend");$("leaveSendBtn").disabled=false;
   $("leaveModal").classList.add("show");
