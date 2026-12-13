@@ -1117,6 +1117,37 @@
     .nwsMissing .names{ display:flex; flex-wrap:wrap; gap:5px; margin-bottom:7px; }
     @media print{ .nwsBack{ display:none !important; } }
 
+
+    /* ===== Data protection & use – v2.6.0 ===== */
+    .privLink{
+      border:none; background:none; color:inherit; font:inherit; font-size:inherit;
+      padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:2px;
+    }
+    .privLink:hover{ color:var(--text); }
+    .gsBox .nwsFoot .privLink{ font-size:12.5px; color:var(--muted); }
+    .privBox, .gateBox{ max-width:620px; }
+    .privBody{ padding:14px 18px 6px; overflow:auto; }
+    .privItem{
+      background:var(--bg2); border:1px solid var(--stroke); border-radius:12px;
+      padding:10px 12px; margin-bottom:10px;
+    }
+    .privItem h3{ margin:0 0 4px; font-size:14px; }
+    .privItem p{ margin:0; font-size:13px; color:var(--muted); line-height:1.45; }
+    .privScope{ font-size:11.5px; color:var(--muted2); margin:4px 2px 10px; }
+    .gateText{ margin:0 0 12px; font-size:13.5px; line-height:1.5; }
+    .gateChk{ display:flex; gap:8px; align-items:flex-start; font-size:13.5px; font-weight:700; margin-bottom:12px; cursor:pointer; }
+    .gateChk input{ margin-top:3px; }
+    .gateBox .privLink{ font-size:12.5px; color:var(--muted); }
+    .nwsPrivNote{ margin:8px 18px 0; font-size:12px; color:var(--muted); }
+    .standingHint{ margin-top:1px; }
+    .printNote{ display:none; }
+    @media print{
+      .printNote{
+        display:block !important; margin-top:6mm; padding-top:2mm;
+        border-top:1px solid #999; font-size:8.5pt; color:#333 !important; text-align:center;
+      }
+    }
+
     /* ===== Get started (empty list) ===== */
     .gsBox{ max-width: 640px; }
     .gsBody{ padding:16px 18px 6px; overflow:auto; display:flex; flex-direction:column; gap:12px; }
@@ -1190,6 +1221,7 @@
 <div class="editBlock editTitle" contenteditable="true" id="hdrTitle" spellcheck="false"></div>
 <div class="editBlock editSubtitle" contenteditable="true" id="hdrSubtitle" spellcheck="false"></div>
 <div class="hint" id="hintLine">Tip: you can write multiple lines (Enter) – printing will wrap without cutting.</div>
+<div class="hint standingHint" id="standingHint">⚖️ Preset standing values are suggestions only – please review before printing.</div>
 <div class="meta">
 <span class="pill"><strong id="countLabel">0</strong> <span id="countUnit">volunteers</span></span>
 <span class="pill"><span id="viewPrefix">View:</span> <strong id="viewLabel">Brothers</strong></span>
@@ -1274,9 +1306,10 @@
 </div>
 </div>
 </main>
+<div class="printNote" id="printNote">Reviewed by the responsible brothers · for authorized recipients only (jwpub.org) · destroy after use</div>
 <footer>
-<div>Made with Love © – Volunteers list v 2.5.7</div>
-<div class="footerStorage">Storage: LocalStorage</div>
+<div>Made with Love © – Volunteers list v 2.6.0</div>
+<div class="footerStorage"><button class="privLink" id="privFootBtn" type="button">🔒 <span id="privFootLbl">Data protection &amp; use</span></button> · <span id="storageLbl">Stored locally in this browser</span></div>
 </footer>
 <!-- Get started (shown when the list is empty; placed before the help modal so help opens on top) -->
 <div class="nwsBack" id="gsBack" role="dialog" aria-modal="true" aria-labelledby="gsTitle">
@@ -1306,6 +1339,7 @@
 </div>
 </div>
 <div class="nwsFoot">
+<button class="privLink" id="gsPrivBtn" type="button">🔒 <span id="gsPrivLbl">Data stays on this device</span></button>
 <label class="gsFootLbl"><input type="checkbox" id="gsNoAuto"/> <span id="gsNoAutoLbl">Don't open automatically</span></label>
 <span class="spacer"></span>
 <button class="btn" id="gsLater" type="button">Later</button>
@@ -1367,9 +1401,10 @@
 </div>
 <div class="nwsStats" id="nwsStats"></div>
 <div class="nwsMissing" id="nwsMissing"></div>
+<div class="nwsPrivNote" id="nwsPrivNote">🔒 Read locally only · only name, privilege, phone and email are taken over</div>
 <div class="nwsTools">
 <input id="nwsSearch" type="search" placeholder="Search…"/>
-<button class="nwsChip on" id="nwsChipHideRemoved" type="button">🚫 <span>Hide removed / moved</span></button>
+<button class="nwsChip on" id="nwsChipHideRemoved" type="button">🚚 <span>Hide moved away</span></button>
 <button class="nwsChip" id="nwsChipActive" type="button">✅ <span>Active only</span></button>
 <button class="nwsChip" id="nwsChipNoPub" type="button">📖 <span>Publishers only</span></button>
 <button class="nwsChip" id="nwsChipNew" type="button">✨ <span>New only</span></button>
@@ -1404,6 +1439,45 @@
 <span class="spacer"></span>
 <button class="btn" id="nwsCancel" type="button">Cancel</button>
 <button class="btn primary" id="nwsApply" type="button">Import selection</button>
+</div>
+</div>
+</div>
+<!-- One-time confirmation before the first NWS import – v2.6.0 -->
+<div class="nwsBack" id="gateBack" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+<div class="nwsModal gateBox">
+<div class="nwsHead">
+<div>
+<h2 id="gateTitle">Before the first import</h2>
+</div>
+<button class="nwsX" id="gateClose" type="button" title="Close">&#10005;</button>
+</div>
+<div class="privBody">
+<p class="gateText" id="gateText"></p>
+<label class="gateChk"><input type="checkbox" id="gateChk"/> <span id="gateChkLbl">Understood – use for the volunteer list only.</span></label>
+<button class="privLink" id="gateMore" type="button">🔒 <span id="gateMoreLbl">Data protection &amp; use</span></button>
+</div>
+<div class="nwsFoot">
+<span class="spacer"></span>
+<button class="btn" id="gateCancel" type="button">Cancel</button>
+<button class="btn primary" id="gateGo" type="button" disabled>Choose file</button>
+</div>
+</div>
+</div>
+<!-- Data protection & use – v2.6.0 -->
+<div class="nwsBack" id="privBack" role="dialog" aria-modal="true" aria-labelledby="privTitle">
+<div class="nwsModal privBox">
+<div class="nwsHead">
+<div>
+<h2 id="privTitle">Data protection &amp; use</h2>
+<div class="sub" id="privSub">How this tool handles volunteer data</div>
+</div>
+<button class="nwsX" id="privClose" type="button" title="Close">&#10005;</button>
+</div>
+<div class="privBody" id="privBody"></div>
+<div class="nwsFoot">
+<button class="btn danger" id="privClear" type="button">🧹 <span id="privClearLbl">Delete data now</span></button>
+<span class="spacer"></span>
+<button class="btn primary" id="privOk" type="button">OK</button>
 </div>
 </div>
 </div>
@@ -1472,9 +1546,9 @@
       langTitle: "Language",
       ttCopyMobile: "Copy mobile",
       ttCall: "Call",
-      ttWhatsApp: "WhatsApp",
+      ttWhatsApp: "WhatsApp – opens an external service; the channel is your responsibility",
       ttCopyEmail: "Copy email",
-      ttWriteEmail: "Write email",
+      ttWriteEmail: "Write email – opens your mail app; the channel is your responsibility",
       ttDelete: "Delete",
       emptyText: "No volunteers found.",
       emptyClick: "Click",
@@ -1549,9 +1623,9 @@
       langTitle: "Sprache",
       ttCopyMobile: "Handy kopieren",
       ttCall: "Anrufen",
-      ttWhatsApp: "WhatsApp",
+      ttWhatsApp: "WhatsApp – öffnet einen externen Dienst; der Kanal liegt in deiner Verantwortung",
       ttCopyEmail: "E-Mail kopieren",
-      ttWriteEmail: "E-Mail schreiben",
+      ttWriteEmail: "E-Mail schreiben – öffnet dein Mailprogramm; der Kanal liegt in deiner Verantwortung",
       ttDelete: "Löschen",
       emptyText: "Keine Freiwilligen gefunden.",
       emptyClick: "Klicke",
@@ -1912,7 +1986,7 @@
     const standingSelect = `
       <span class="standingWrap">
         <span>${t("standing")}:</span>
-        <select class="standingSelect" data-field="standing" title="${escapeAttr(t("standing"))}">
+        <select class="standingSelect" data-field="standing" title="${escapeAttr(t("standingReview"))}">
           <option value="" ${(!v.standing) ? "selected" : ""}>—</option>
           <option value="good" ${(v.standing==="good")?"selected":""}>${t("goodStanding")}</option>
           <option value="exemplary" ${(v.standing==="exemplary")?"selected":""}>${t("exemplary")}</option>
@@ -2384,7 +2458,7 @@
     importCsv: "Import NWS-CSV",
     nwsTitle: "Import NWS-CSV",
     nwsSearchPh: "Search name…",
-    nwsHideRemoved: "Hide removed / moved",
+    nwsHideRemoved: "Hide moved away",
     nwsActiveOnly: "Active only",
     nwsPubOnly: "Publishers only",
     nwsShowMinors: "Show under 16",
@@ -2412,7 +2486,6 @@
     nwsTagUBP: "unbaptized",
     nwsTagNoPub: "no publisher",
     nwsTagInactive: "inactive",
-    nwsTagRemoved: "removed",
     nwsTagMoved: "moved",
     nwsTagHead: "family head",
     nwsTagKids: "small children",
@@ -2427,7 +2500,7 @@
     importCsv: "NWS-CSV importieren",
     nwsTitle: "NWS-CSV importieren",
     nwsSearchPh: "Name suchen…",
-    nwsHideRemoved: "Ausgeschlossene / Weggezogene aus",
+    nwsHideRemoved: "Weggezogene ausblenden",
     nwsActiveOnly: "Nur Aktive",
     nwsPubOnly: "Nur Verkündiger",
     nwsShowMinors: "Unter 16 anzeigen",
@@ -2455,7 +2528,6 @@
     nwsTagUBP: "ungetauft",
     nwsTagNoPub: "kein Verkündiger",
     nwsTagInactive: "inaktiv",
-    nwsTagRemoved: "ausgeschlossen",
     nwsTagMoved: "weggezogen",
     nwsTagHead: "Familienhaupt",
     nwsTagKids: "Kleinkinder",
@@ -2608,7 +2680,7 @@
   function nwsVisible(p){
     const f = NWS.filters;
     if(p.minor && !f.showMinors) return false;
-    if(f.hideRemoved && (p.removed || p.moved)) return false;
+    if(f.hideRemoved && p.moved) return false;
     if(f.activeOnly && !p.active) return false;
     if(f.pubOnly && p.rawPriv === "NO") return false;
     if(f.newOnly && p.dup) return false;
@@ -2629,7 +2701,6 @@
     if(p.famHead && p.group === "Brothers") tags.push(["mut", t("nwsTagHead")]);
     if(p.smallChildren) tags.push(["mut", t("nwsTagKids")]);
     if(!p.active) tags.push(["mut", t("nwsTagInactive")]);
-    if(p.removed) tags.push(["warn", t("nwsTagRemoved")]);
     if(p.moved) tags.push(["warn", t("nwsTagMoved")]);
     if(p.noGender) tags.push(["warn", t("nwsTagNoGender")]);
     if(p.dup) tags.push(["warn", t("nwsTagDup")]);
@@ -2731,6 +2802,7 @@
     chip("nwsChipMinors", "nwsShowMinors");
     nwsHelpLang();
     gsLang();
+    privLang();
     if($("nwsBack")?.classList.contains("open")) nwsRender();
   }
   window.__csvLang = nwsApplyLang;
@@ -2750,7 +2822,7 @@
       "Click <b>To CSV file</b> and save the file (the Address / Coordinates option does not matter).",
       "Back here: <b>Import NWS-CSV</b>, pick the file, tick the people you want."
     ],
-    nwsHelpNote: "The file stays on your device \u2013 nothing is uploaded. Only name, gender, privilege, date of birth, family and contact details are read; everything else in the CSV is ignored."
+    nwsHelpNote: "The file stays on your device \u2013 nothing is uploaded. Only name, gender, privilege, date of birth, family and contact details are read; everything else in the CSV is ignored. Date of birth is used for the age check only and is not saved."
   });
   Object.assign(LANG.de, {
     nwsHelpBtn: "Export aus dem New World Scheduler",
@@ -2765,7 +2837,7 @@
       "Auf <b>To CSV file</b> klicken und die Datei speichern (Address / Coordinates ist egal).",
       "Zur\u00fcck hier: <b>NWS-CSV importieren</b>, Datei w\u00e4hlen, gew\u00fcnschte Personen abhaken."
     ],
-    nwsHelpNote: "Die Datei bleibt auf deinem Ger\u00e4t \u2013 es wird nichts hochgeladen. Gelesen werden nur Name, Geschlecht, Vorrecht, Geburtsdatum, Familie und Kontaktdaten; alles \u00fcbrige in der CSV wird ignoriert."
+    nwsHelpNote: "Die Datei bleibt auf deinem Ger\u00e4t \u2013 es wird nichts hochgeladen. Gelesen werden nur Name, Geschlecht, Vorrecht, Geburtsdatum, Familie und Kontaktdaten; alles \u00fcbrige in der CSV wird ignoriert. Das Geburtsdatum dient nur der Alterspr\u00fcfung und wird nicht gespeichert."
   });
 
   function nwsHelpOpen(){
@@ -2799,7 +2871,7 @@
   });
 
   const importCsvFile = $("importCsvFile");
-  $("importCsvBtn").addEventListener("click", () => importCsvFile.click());
+  $("importCsvBtn").addEventListener("click", () => nwsPickFile());
 
   importCsvFile.addEventListener("change", async () => {
     const file = importCsvFile.files?.[0];
@@ -2808,10 +2880,16 @@
       const buf = await file.arrayBuffer();
       let text = new TextDecoder("utf-8").decode(buf);
       if(/\uFFFD/.test(text)) text = new TextDecoder("windows-1252").decode(buf);
-      const people = nwsBuild(nwsParseCSV(text));
+      const all = nwsBuild(nwsParseCSV(text));
+      if(!all.length) throw new Error("no rows");
+      // v2.6.0: entries flagged in the NWS "Removed" column are left out silently –
+      // never shown, counted, tagged or saved. They still count as "in file" so they
+      // are not listed under "not in this file" either.
+      const inFile = new Set(all.map(p => nwsNameKey(p.name)));
+      const people = all.filter(p => !p.removed);
+      for(const p of people) delete p.removed;
       if(!people.length) throw new Error("no rows");
       NWS.people = people;
-      const inFile = new Set(people.map(p => nwsNameKey(p.name)));
       NWS.missing = data
         .filter(v => (v.name || "").trim() && !inFile.has(nwsNameKey(v.name)))
         .map(v => v.name.trim())
@@ -3015,7 +3093,7 @@
   $("gsClose").addEventListener("click", gsClose);
   $("gsLater").addEventListener("click", gsClose);
   $("gsBack").addEventListener("click", (e) => { if(e.target === $("gsBack")) gsClose(); });
-  $("gsNws").addEventListener("click", () => { gsClose(); importCsvFile.click(); });
+  $("gsNws").addEventListener("click", () => { gsClose(); nwsPickFile(); });
   $("gsHow").addEventListener("click", nwsHelpOpen);
   $("gsJson").addEventListener("click", () => { gsClose(); importFile.click(); });
   $("gsManual").addEventListener("click", () => { gsClose(); addRow(); });
@@ -3023,6 +3101,155 @@
   document.addEventListener("keydown", (e) => {
     if(e.key === "Escape" && $("gsBack").classList.contains("open")) gsClose();
   });
+
+
+  /* ============================================================
+     Data protection & use + import confirmation – v2.6.0
+     ============================================================ */
+  const KEY_GATE_OK = "volunteers_list_universal_v1_import_ack";
+  Object.assign(LANG.en, {
+    privFoot: "Data protection & use",
+    storageLbl: "Stored locally in this browser",
+    gsPriv: "Data stays on this device",
+    privTitle: "Data protection & use",
+    privSub: "How this tool handles volunteer data",
+    privItems: [
+      ["🤝 Optional aid", "An aid for preparing volunteer lists. It does not replace congregation records; conventional methods (Word, Excel, paper) remain available."],
+      ["💻 Local only", "All data is processed and stored in this browser only. No NWS connection, no database, no automatic transfer. Only the program code is hosted online."],
+      ["✂️ Only what is needed", "Only name, group, privilege, phone and email are taken from the CSV. Date of birth is used for the age check only and is not saved. The CSV file itself is not stored or forwarded."],
+      ["⚖️ Responsibility", "Preset values (e.g. standing) are suggestions only. The responsible brothers remain responsible for selection, suitability and the final list."],
+      ["🔐 Handling", "Protect the device, browser data and backups; delete data when no longer needed (🧹 Clear). Share only the reviewed PDF, via jwpub.org email, to authorized recipients."],
+      ["💬 Contact buttons", "Call, WhatsApp and email buttons open external apps only when you tap them. Choosing the channel is your responsibility."]
+    ],
+    privScope: "Applies to this tool version (v 2.6.0).",
+    privClear: "Delete data now",
+    privOk: "OK",
+    gateTitle: "Before the first import",
+    gateText: "The NWS file may contain confidential information. It is read locally only, not saved and not forwarded. Do not pass the CSV file on, and delete it after importing.",
+    gateChk: "Understood – use for the volunteer list only.",
+    gateMore: "Data protection & use",
+    gateCancel: "Cancel",
+    gateGo: "Choose file",
+    nwsPrivNote: "🔒 Read locally only · only name, privilege, phone and email are taken over",
+    standingHint: "⚖️ Preset standing values are suggestions only – please review before printing.",
+    standingReview: "Standing – preset value, please review",
+    printNote: "Reviewed by the responsible brothers · for authorized recipients only (jwpub.org) · destroy after use"
+  });
+  Object.assign(LANG.de, {
+    privFoot: "Datenschutz & Verwendung",
+    storageLbl: "Lokal in diesem Browser gespeichert",
+    gsPriv: "Daten bleiben auf diesem Gerät",
+    privTitle: "Datenschutz & Verwendung",
+    privSub: "So geht dieses Tool mit Freiwilligendaten um",
+    privItems: [
+      ["🤝 Freiwillige Hilfe", "Hilfsmittel zum Erstellen von Freiwilligenlisten. Ersetzt keine Versammlungsunterlagen; herkömmliche Wege (Word, Excel, Papier) bleiben möglich."],
+      ["💻 Nur auf diesem Gerät", "Alle Daten werden nur in diesem Browser verarbeitet und gespeichert. Keine Verbindung zu NWS, keine Datenbank, keine automatische Übertragung. Online liegt nur der Programmcode."],
+      ["✂️ Nur das Nötige", "Aus der CSV werden nur Name, Gruppe, Vorrecht, Telefon und E-Mail übernommen. Das Geburtsdatum dient nur der Altersprüfung und wird nicht gespeichert. Die CSV-Datei selbst wird weder gespeichert noch weitergeleitet."],
+      ["⚖️ Verantwortung", "Voreinstellungen (z. B. Ruf) sind nur Vorschläge. Auswahl, Eignung und die fertige Liste verantworten die zuständigen Brüder."],
+      ["🔐 Umgang", "Gerät, Browserdaten und Sicherungen schützen; Daten löschen, wenn sie nicht mehr gebraucht werden (🧹 Leeren). Weitergeben nur die geprüfte PDF, nur über jwpub.org an berechtigte Empfänger."],
+      ["💬 Kontakt-Buttons", "Anruf, WhatsApp und E-Mail öffnen externe Apps nur, wenn du sie antippst. Die Wahl des Kanals liegt in deiner Verantwortung."]
+    ],
+    privScope: "Gilt für diese Tool-Version (v 2.6.0).",
+    privClear: "Daten jetzt löschen",
+    privOk: "OK",
+    gateTitle: "Vor dem ersten Import",
+    gateText: "Die NWS-Datei kann vertrauliche Angaben enthalten. Sie wird nur lokal gelesen, nicht gespeichert und nicht weitergeleitet. Gib die CSV-Datei nicht weiter und lösche sie nach dem Import.",
+    gateChk: "Verstanden – nur für die Freiwilligenliste verwenden.",
+    gateMore: "Datenschutz & Verwendung",
+    gateCancel: "Abbrechen",
+    gateGo: "Datei wählen",
+    nwsPrivNote: "🔒 Wird nur lokal gelesen · übernommen werden nur Name, Vorrecht, Telefon, E-Mail",
+    standingHint: "⚖️ Voreingestellte Ruf-Angaben sind nur Vorschläge – bitte vor dem Drucken prüfen.",
+    standingReview: "Ruf – voreingestellter Wert, bitte prüfen",
+    printNote: "Von den verantwortlichen Brüdern geprüft · nur an berechtigte Empfänger (jwpub.org) · nach Gebrauch vernichten"
+  });
+
+  function privLang(){
+    const set = (id, txt) => { const el = $(id); if(el) el.textContent = txt; };
+    set("privFootLbl", t("privFoot"));
+    set("storageLbl", t("storageLbl"));
+    set("gsPrivLbl", t("gsPriv"));
+    set("privTitle", t("privTitle"));
+    set("privSub", t("privSub"));
+    set("privClearLbl", t("privClear"));
+    set("privOk", t("privOk"));
+    set("gateTitle", t("gateTitle"));
+    set("gateText", t("gateText"));
+    set("gateChkLbl", t("gateChk"));
+    set("gateMoreLbl", t("gateMore"));
+    set("gateCancel", t("gateCancel"));
+    set("gateGo", t("gateGo"));
+    set("nwsPrivNote", t("nwsPrivNote"));
+    set("standingHint", t("standingHint"));
+    set("printNote", t("printNote"));
+    const items = (LANG[currentLang] && LANG[currentLang].privItems) || [];
+    const body = $("privBody");
+    if(body){
+      body.innerHTML = items.map(([h, p]) =>
+        `<div class="privItem"><h3>${escapeHtml(h)}</h3><p>${escapeHtml(p)}</p></div>`
+      ).join("") + `<div class="privScope">${escapeHtml(t("privScope"))}</div>`;
+    }
+  }
+
+  function anyModalOpen(){
+    return ["gsBack", "nwsBack", "nwsHelpBack", "privBack", "gateBack"]
+      .some(id => $(id)?.classList.contains("open"));
+  }
+  function privOpen(){
+    privLang();
+    $("privBack").classList.add("open");
+    document.body.style.overflow = "hidden";
+    setTimeout(() => $("privOk")?.focus(), 30);
+  }
+  function privClose(){
+    $("privBack").classList.remove("open");
+    if(!anyModalOpen()) document.body.style.overflow = "";
+  }
+
+  function gateIsOk(){ try{ return localStorage.getItem(KEY_GATE_OK) === "1"; }catch(e){ return false; } }
+  function nwsPickFile(){
+    if(gateIsOk()){ importCsvFile.click(); return; }
+    $("gateChk").checked = false;
+    $("gateGo").disabled = true;
+    $("gateBack").classList.add("open");
+    document.body.style.overflow = "hidden";
+    setTimeout(() => $("gateChk")?.focus(), 30);
+  }
+  function gateClose(){
+    $("gateBack").classList.remove("open");
+    if(!anyModalOpen()) document.body.style.overflow = "";
+  }
+
+  $("privFootBtn").addEventListener("click", privOpen);
+  $("gsPrivBtn").addEventListener("click", privOpen);
+  $("gateMore").addEventListener("click", privOpen);
+  $("privClose").addEventListener("click", privClose);
+  $("privOk").addEventListener("click", privClose);
+  $("privBack").addEventListener("click", (e) => { if(e.target === $("privBack")) privClose(); });
+  $("privClear").addEventListener("click", () => {
+    privClose();
+    gsClose();
+    $("clearBtn").click();
+  });
+
+  $("gateChk").addEventListener("change", (e) => { $("gateGo").disabled = !e.target.checked; });
+  $("gateCancel").addEventListener("click", gateClose);
+  $("gateClose").addEventListener("click", gateClose);
+  $("gateBack").addEventListener("click", (e) => { if(e.target === $("gateBack")) gateClose(); });
+  $("gateGo").addEventListener("click", () => {
+    if(!$("gateChk").checked) return;
+    try{ localStorage.setItem(KEY_GATE_OK, "1"); }catch(e){}
+    gateClose();
+    importCsvFile.click();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if(e.key !== "Escape") return;
+    if($("privBack").classList.contains("open")){ privClose(); e.stopImmediatePropagation(); return; }
+    if($("gateBack").classList.contains("open")){ gateClose(); e.stopImmediatePropagation(); }
+  }, true);
+
+  privLang();
 
   initLang();
   initTheme();
