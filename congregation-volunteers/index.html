@@ -709,11 +709,7 @@
         break-inside: avoid !important;
         page-break-inside: avoid !important;
       }
-      /* max 18 entries per page (single-group print only) */
-      body:not(.printBoth) tbody tr:nth-child(18n){
-        break-after: page;
-        page-break-after: always;
-      }
+      /* v2.6.0: no fixed 18-per-page break – rows flow naturally and are never split */
       /* group headings when printing both lists */
       .groupHeadRow{ display:table-row !important; }
       .groupHeadRow td{
@@ -1140,11 +1136,14 @@
     .gateBox .privLink{ font-size:12.5px; color:var(--muted); }
     .nwsPrivNote{ margin:8px 18px 0; font-size:12px; color:var(--muted); }
     .standingHint{ margin-top:1px; }
-    .printNote{ display:none; }
+    .printFoot{ display:none; }
     @media print{
-      .printNote{
-        display:block !important; margin-top:6mm; padding-top:2mm;
-        border-top:1px solid #999; font-size:8.5pt; color:#333 !important; text-align:center;
+      /* v2.6.0: note sits in the table footer – repeats on every page, never on a page of its own */
+      .printFoot{ display:table-footer-group !important; }
+      .printFoot td{
+        border:none !important; border-top:1px solid #999 !important; background:none !important;
+        padding:1.5mm 0 0 !important; font-size:8pt !important; line-height:1.3 !important;
+        color:#333 !important; text-align:center !important;
       }
     }
 
@@ -1300,13 +1299,13 @@
 <tr><th id="tableHeadLabel">Volunteer</th></tr>
 </thead>
 <tbody id="tbody"></tbody>
+<tfoot class="printFoot"><tr><td class="printNote" id="printNote">Reviewed by the responsible brothers · for authorized recipients only (jwpub.org) · destroy after use</td></tr></tfoot>
 </table>
 <div class="emptyState" id="emptyState"><span id="emptyText">No volunteers found.</span> <span id="emptyText2">Click</span> <strong id="emptyAddWord">Add</strong> <span id="emptyText3">or import JSON.</span>
 <div class="emptyCta" id="emptyCta"><button class="gsGo" id="emptyGsBtn" type="button">🚀 <span id="emptyGsLbl">Get started</span></button></div></div>
 </div>
 </div>
 </main>
-<div class="printNote" id="printNote">Reviewed by the responsible brothers · for authorized recipients only (jwpub.org) · destroy after use</div>
 <footer>
 <div>Made with Love © – Volunteers list v 2.6.0</div>
 <div class="footerStorage"><button class="privLink" id="privFootBtn" type="button">🔒 <span id="privFootLbl">Data protection &amp; use</span></button> · <span id="storageLbl">Stored locally in this browser</span></div>
@@ -3266,4 +3265,3 @@
 </script>
 </body>
 </html>
-
