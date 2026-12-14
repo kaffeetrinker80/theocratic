@@ -1144,7 +1144,10 @@
       background: #3a4454; border-color: #56637a; color:#eef2f8;
       box-shadow: 0 1px 2px rgba(0,0,0,.35), 0 3px 8px rgba(0,0,0,.25);
     }
-    :root[data-theme="dark"] .toolbar .btn:hover{ background:#465267; border-color: var(--accentLine); }
+    :root[data-theme="dark"] .toolbar .btn:hover{
+      background:#465267; border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accentLine), 0 3px 10px rgba(0,0,0,.35);
+    }
     :root[data-theme="dark"] .toolbar .btn.ghost{ background: rgba(120,170,230,.18); border-color: rgba(120,170,230,.45); }
     :root[data-theme="dark"] .toolbar .btn.danger{ background: rgba(248,113,113,.14); border-color: rgba(248,113,113,.45); color:#ffb4b4; }
 
@@ -1341,7 +1344,7 @@
 </div>
 </main>
 <footer>
-<div>Made with Love © – Volunteers list v 2.6.1</div>
+<div>Made with Love © – Volunteers list v 2.6.2</div>
 <div class="footerStorage"><button class="privLink" id="privFootBtn" type="button">🔒 <span id="privFootLbl">Data protection &amp; use</span></button> · <span id="storageLbl">Stored locally in this browser</span></div>
 </footer>
 <!-- Get started (shown when the list is empty; placed before the help modal so help opens on top) -->
