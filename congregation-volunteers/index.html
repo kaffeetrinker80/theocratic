@@ -924,7 +924,15 @@
       border-color: var(--stroke);
       border-left-color: var(--accentLine);
     }
-    :root[data-theme="dark"] tbody tr:hover td{ box-shadow: 0 6px 16px rgba(0,0,0,.32); }
+    :root[data-theme="dark"] tbody tr:hover td{
+      border-color: var(--stroke2);
+      border-left-color: var(--accent);
+      box-shadow: 0 6px 16px rgba(0,0,0,.32);
+    }
+    :root[data-theme="dark"] tbody tr:focus-within td{
+      border-left-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accentSoft);
+    }
     :root[data-theme="dark"] .checks label,
     :root[data-theme="dark"] .standingWrap,
     :root[data-theme="dark"] .emptyState{
@@ -1344,7 +1352,7 @@
 </div>
 </main>
 <footer>
-<div>Made with Love © – Volunteers list v 2.6.2</div>
+<div>Made with Love © – Volunteers list v 2.6.3</div>
 <div class="footerStorage"><button class="privLink" id="privFootBtn" type="button">🔒 <span id="privFootLbl">Data protection &amp; use</span></button> · <span id="storageLbl">Stored locally in this browser</span></div>
 </footer>
 <!-- Get started (shown when the list is empty; placed before the help modal so help opens on top) -->
