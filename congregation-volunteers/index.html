@@ -1114,6 +1114,40 @@
     @media print{ .nwsBack{ display:none !important; } }
 
 
+
+    /* ===== v2.6.1: toolbar buttons stand out more ===== */
+    .toolbar{ background: linear-gradient(180deg, var(--bg2), var(--bg)); }
+    .toolbar .btn{
+      background:#fff;
+      border-color: var(--stroke2);
+      font-weight:600;
+      padding:8px 10px;
+      box-shadow: 0 1px 2px rgba(20,40,80,.08), 0 2px 6px rgba(20,40,80,.06);
+      transition: background .15s ease, transform .1s ease, box-shadow .15s ease, border-color .15s ease;
+    }
+    .toolbar .btn:hover{
+      background:#fff; border-color: var(--accentLine);
+      box-shadow: 0 2px 4px rgba(20,40,80,.10), 0 6px 14px rgba(20,40,80,.10);
+      transform: translateY(-1px);
+    }
+    .toolbar .btn:active{ transform: translateY(0); box-shadow: 0 1px 2px rgba(20,40,80,.10); }
+    .toolbar .btn.ghost{ background: var(--accentSoft); border-color: var(--accentLine); }
+    .toolbar .btn.danger{ background: #fff5f6; border-color: rgba(190,35,60,.30); }
+    /* visual separator between search/filter and the action buttons */
+    .toolbar #exportBtn{ position:relative; }
+    .toolbar #exportBtn::before{
+      content:""; position:absolute; left:-5px; top:15%; bottom:15%;
+      width:1px; background: var(--stroke2);
+    }
+    :root[data-theme="dark"] .toolbar{ background: rgba(46,54,67,.9); }
+    :root[data-theme="dark"] .toolbar .btn{
+      background: #3a4454; border-color: #56637a; color:#eef2f8;
+      box-shadow: 0 1px 2px rgba(0,0,0,.35), 0 3px 8px rgba(0,0,0,.25);
+    }
+    :root[data-theme="dark"] .toolbar .btn:hover{ background:#465267; border-color: var(--accentLine); }
+    :root[data-theme="dark"] .toolbar .btn.ghost{ background: rgba(120,170,230,.18); border-color: rgba(120,170,230,.45); }
+    :root[data-theme="dark"] .toolbar .btn.danger{ background: rgba(248,113,113,.14); border-color: rgba(248,113,113,.45); color:#ffb4b4; }
+
     /* ===== Data protection & use – v2.6.0 ===== */
     .privLink{
       border:none; background:none; color:inherit; font:inherit; font-size:inherit;
@@ -1307,7 +1341,7 @@
 </div>
 </main>
 <footer>
-<div>Made with Love © – Volunteers list v 2.6.0</div>
+<div>Made with Love © – Volunteers list v 2.6.1</div>
 <div class="footerStorage"><button class="privLink" id="privFootBtn" type="button">🔒 <span id="privFootLbl">Data protection &amp; use</span></button> · <span id="storageLbl">Stored locally in this browser</span></div>
 </footer>
 <!-- Get started (shown when the list is empty; placed before the help modal so help opens on top) -->
