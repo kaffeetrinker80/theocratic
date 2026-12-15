@@ -2567,7 +2567,9 @@
                 cleaningSchedule: cleaningSchedule || [],
                 // Farbe immer mitschreiben – auch die automatisch vergebene Palettenfarbe
                 congregations: (congregations || []).map(c => Object.assign({}, c, { color: congColor(c) })),
-                globalSettings: globalSettings || {},
+                // "contact" ist das alte Feld für denselben Ansprechpartner – immer mit dem Komitee-Kontakt gleichziehen
+                globalSettings: Object.assign({}, globalSettings || {},
+                    (globalSettings && globalSettings.committee) ? { contact: globalSettings.committee } : {}),
                 yearConfigs: yearConfigs || {},
                 tasks: tasks || [],
                 blockContinuation: blockContinuation || {},
