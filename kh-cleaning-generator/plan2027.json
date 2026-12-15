@@ -68,8 +68,8 @@
     },
     {
       "date": "2027-03-20",
-      "versammlungId": "7.0",
-      "versammlungName": "Oberhausen",
+      "versammlungId": "6.0",
+      "versammlungName": "Italienisch",
       "hinweise": ""
     },
     {
@@ -92,8 +92,8 @@
     },
     {
       "date": "2027-04-17",
-      "versammlungId": "1.0",
-      "versammlungName": "Russisch-Nord",
+      "versammlungId": "7.0",
+      "versammlungName": "Oberhausen",
       "hinweise": "Fensterreinigung; 2. Ausweichtermin"
     },
     {
@@ -212,8 +212,8 @@
     },
     {
       "date": "2027-09-04",
-      "versammlungId": "7.0",
-      "versammlungName": "Oberhausen",
+      "versammlungId": "6.0",
+      "versammlungName": "Italienisch",
       "hinweise": ""
     },
     {
@@ -236,8 +236,8 @@
     },
     {
       "date": "2027-10-02",
-      "versammlungId": "1.0",
-      "versammlungName": "Russisch-Nord",
+      "versammlungId": "7.0",
+      "versammlungName": "Oberhausen",
       "hinweise": "Fensterreinigung"
     },
     {
@@ -317,7 +317,7 @@
     {
       "id": "1.0",
       "name": "Russisch-Nord",
-      "groups": 5,
+      "groups": 4,
       "color": "#3f6b57",
       "contact": "Vitalii Oparko",
       "email": "vitalijoparko@gmail.com"
@@ -327,43 +327,48 @@
       "name": "Neusäß-Nord",
       "groups": 3,
       "contact": "Volker Allmendinger",
-      "email": "allmendinger@agrama.de"
+      "email": "allmendinger@agrama.de",
+      "color": "#4d7ea8"
     },
     {
       "id": "3.0",
       "name": "Kroatisch",
       "groups": 2,
       "contact": "Mićo Puskarić",
-      "email": "puskaric.mico@gmail.com"
+      "email": "puskaric.mico@gmail.com",
+      "color": "#a8763e"
     },
     {
       "id": "4.0",
       "name": "Englisch",
       "groups": 3,
       "contact": "Gert Zimmerhackl",
-      "email": "zimmerhackl-augsburg@t-online.de"
+      "email": "zimmerhackl-augsburg@t-online.de",
+      "color": "#7a5ea8"
     },
     {
       "id": "5.0",
       "name": "Neusäß-Süd",
       "groups": 4,
       "contact": "Mario Walter",
-      "email": "mario.walter58@gmail.com"
+      "email": "mario.walter58@gmail.com",
+      "color": "#a8455e"
     },
     {
       "id": "6.0",
       "name": "Italienisch",
-      "groups": 3,
+      "groups": 4,
       "color": "#ece3a7",
-      "contact": "Vito Matera",
-      "email": "vitomatera@hotmail.de"
+      "contact": "Paolo Lorusso",
+      "email": "lorussopaolo63@gmail.com"
     },
     {
       "id": "7.0",
       "name": "Oberhausen",
       "groups": 4,
       "contact": "René Schmid",
-      "email": "rene.schmid3@web.de"
+      "email": "rene.schmid3@web.de",
+      "color": "#8a8f3f"
     }
   ],
   "globalSettings": {
@@ -491,8 +496,8 @@
       },
       {
         "date": "2027-03-20",
-        "versammlungId": "7.0",
-        "versammlungName": "Oberhausen",
+        "versammlungId": "6.0",
+        "versammlungName": "Italienisch",
         "hinweise": ""
       },
       {
@@ -515,8 +520,8 @@
       },
       {
         "date": "2027-04-17",
-        "versammlungId": "1.0",
-        "versammlungName": "Russisch-Nord",
+        "versammlungId": "7.0",
+        "versammlungName": "Oberhausen",
         "hinweise": "Fensterreinigung; 2. Ausweichtermin"
       },
       {
@@ -635,8 +640,8 @@
       },
       {
         "date": "2027-09-04",
-        "versammlungId": "7.0",
-        "versammlungName": "Oberhausen",
+        "versammlungId": "6.0",
+        "versammlungName": "Italienisch",
         "hinweise": ""
       },
       {
@@ -659,8 +664,8 @@
       },
       {
         "date": "2027-10-02",
-        "versammlungId": "1.0",
-        "versammlungName": "Russisch-Nord",
+        "versammlungId": "7.0",
+        "versammlungName": "Oberhausen",
         "hinweise": "Fensterreinigung"
       },
       {
@@ -737,13 +742,14 @@
       }
     ]
   },
+  "exportType": "year",
   "appHeader": {
     "title": "Saalreinigung Verwaltungstool",
     "subtitle": "Königreichssaal Augsburg-Oberhausen",
     "location": "Hirblinger Str. 99, 86156 Augsburg"
   },
-  "appVersion": "2.4.2-planner",
-  "exportDate": "2026-10-17T13:35:15.823Z",
-  "exportTimestampGerman": "17.10.2026 15:35:15",
+  "appVersion": "2.4.3-planner",
+  "exportDate": "2026-12-15T21:46:00.358Z",
+  "exportTimestampGerman": "15.12.2026 22:46:00",
   "exportYear": 2027
 }
