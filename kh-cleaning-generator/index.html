@@ -780,7 +780,7 @@ let state = {
     {id:'sample-a',name:'Beispielversammlung',groups:4,contact:'',email:''},
     {id:'sample-b',name:'Beispiel-Italienisch',groups:3,contact:'',email:''}
   ],
-  planUnlocked:false, planHash:{}, colors:{}, langByCong:{}, displayNameByCong:{}, schedulesByYear:{}, notesByYear:{}, coordinatorByCong:{}, tasks:[], yearConfigs:{}
+  planUnlocked:false, planHash:{}, colors:{}, langByCong:{}, displayNameByCong:{}, schedulesByYear:{}, notesByYear:{}, coordinatorByCong:{}, coordinatorManual:{}, tasks:[], yearConfigs:{}
 };
 
 const T = l => I18N[l] || I18N.de;
@@ -795,6 +795,12 @@ function hexToRgb(h){ const m=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(h
 function tintOf(hex,a){ const [r,g,b]=hexToRgb(hex); return `rgba(${r},${g},${b},${a})`; }
 function fmtDate(iso){ const p=String(iso||'').split('-'); return p.length===3?`${p[2]}.${p[1]}.${p[0]}`:String(iso||''); }
 function isoFromGerman(d){ const p=String(d).split('.'); return p.length===3?`${p[2]}-${p[1].padStart(2,'0')}-${p[0].padStart(2,'0')}`:d; }
+/* Hand-Eingabe merken, damit ein späterer Import sie nicht überschreibt; leeres Feld = wieder aus dem Planer übernehmen */
+function setCoordinatorManual(key, value){
+  if(!state.coordinatorManual) state.coordinatorManual={};
+  state.coordinatorByCong[key]=value;
+  if(String(value||'').trim()) state.coordinatorManual[key]=true; else delete state.coordinatorManual[key];
+}
 function congById(id){ return state.congregations.find(c=>String(c.id)===String(id)) || null; }
 /* Kurzer Fingerabdruck einer Terminliste, um Änderungen im Repo zu erkennen */
 function hashRows(list){
@@ -968,8 +974,13 @@ function importPlanner(data, opts){
   state.location = hd.location || gs.appLocation || state.location || '';
   if(gs.phone) state.phone=gs.phone;
   if(gs.email) state.email=gs.email;
-  if(gs.contact && !state.coordinatorByCong.__global) state.coordinatorByCong.__global=gs.contact;
-  state.congregations.forEach(c=>{ if(c.contact && !state.coordinatorByCong[c.id]) state.coordinatorByCong[c.id]=c.contact; });
+  // Namen kommen aus dem Planer (Quelle der Wahrheit) und werden bei jedem Import aktualisiert –
+  // außer, sie wurden hier im Generator bewusst von Hand überschrieben.
+  // Foyer-Aushang: Instandhaltungskomitee (committee); "contact" nur als Rückfall für ältere Exporte.
+  const manual = state.coordinatorManual || (state.coordinatorManual = {});
+  const globalName = gs.committee || gs.contact || '';
+  if(globalName && !manual.__global) state.coordinatorByCong.__global = globalName;
+  state.congregations.forEach(c=>{ if(c.contact && !manual[c.id]) state.coordinatorByCong[c.id]=c.contact; });
 
   const imported=years.map(Number).sort((a,b)=>a-b);
   if(!(opts&&opts.keepYear) && !imported.includes(+state.selectedYear)) state.selectedYear=imported[imported.length-1];
@@ -1110,7 +1121,7 @@ function buildSheet(cfg){
     const inp=document.createElement('input'); inp.className='coord-in'; inp.value=coordName;
     inp.placeholder = poster ? x.maintenancePh : '';
     inp.addEventListener('input',()=>{
-      if(poster) state.coordinatorByCong.__global=inp.value; else state.coordinatorByCong[cfg.congId]=inp.value;
+      setCoordinatorManual(poster ? '__global' : cfg.congId, inp.value);
       $('coordEdit').value=inp.value; save();
     });
     left.append(lbl,inp);
@@ -1323,8 +1334,7 @@ $('congTitleEdit').addEventListener('input',e=>{
   save(); renderSheet();
 });
 $('coordEdit').addEventListener('input',e=>{
-  if(state.mode==='poster') state.coordinatorByCong.__global=e.target.value;
-  else state.coordinatorByCong[state.selectedCong]=e.target.value;
+  setCoordinatorManual(state.mode==='poster' ? '__global' : state.selectedCong, e.target.value);
   save(); renderSheet();
 });
 $('noteLeftEdit').addEventListener('input',e=>{ ensureNotes(state.lang).left=templateToHtml(e.target.value,state.lang); save(); renderSheet(); });
