@@ -129,6 +129,7 @@ label.f{ font-size:11px; color:var(--muted); display:block; margin-bottom:3px; f
 .congsel{ display:grid; grid-template-columns:auto 1fr; gap:8px; align-items:center; }
 .congsel i{ width:13px; height:13px; border-radius:50%; background:var(--pick,#0d9488); display:block; }
 .sidebar .congcard select{ border-color:var(--pick,#0d9488); }
+/* Jahresauswahl in der Seitenleiste hervorheben (nur Bedienoberfläche, nicht das Blatt) */
 .sidebar select#year{ font-size:16px; font-weight:800; color:var(--teal-d); background-color:var(--teal-s); border:1.5px solid var(--teal); font-variant-numeric:tabular-nums; }
 .conghint{ font-size:11px; color:var(--muted); line-height:1.45; margin-top:6px; }
 
@@ -158,19 +159,7 @@ label.f{ font-size:11px; color:var(--muted); display:block; margin-bottom:3px; f
 }
 .sheet .accentbar{ height:4.5px; border-radius:3px; background:var(--accent); }
 .sheet header{ text-align:center; display:grid; gap:1.1mm; border-bottom:1.3px solid var(--line); padding-bottom:2.6mm; }
-.sheet h1{ margin:0; font-size:22pt; line-height:1.06; letter-spacing:-.4px;
-  display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:2.6mm; }
-/* Jahr als Blickfang: farbiges Feld in der Akzentfarbe des Aushangs */
-.sheet h1 .yearbadge{ display:inline-block; font-size:24pt; font-weight:800; letter-spacing:.2px; line-height:1;
-  padding:1.3mm 3.6mm 1.5mm; border-radius:2.4mm; background:var(--accent); color:#fff;
-  font-variant-numeric:tabular-nums; box-shadow:0 .6mm 0 rgba(15,23,42,.12); }
-/* Nur am Bildschirm (Link-Ansicht) – im Druck bleibt der Titel wie gehabt */
-@media print{
-  .sheet h1{ display:block; }
-  .sheet h1 .yearbadge{ display:inline; font-size:inherit; font-weight:inherit; letter-spacing:inherit; padding:0;
-    border-radius:0; background:none !important; color:inherit !important; box-shadow:none; }
-  .sheet h1 .yearbadge::before{ content:" "; }
-}
+.sheet h1{ margin:0; font-size:22pt; line-height:1.06; letter-spacing:-.4px; }
 .sheet .hall{ font-size:10pt; font-weight:650; color:#374151; }
 .sheet .meta{ font-size:8.6pt; color:var(--muted); }
 .forbadge{ justify-self:center; margin-top:.6mm; font-size:10pt; font-weight:700; padding:1.1mm 4mm; border-radius:999px; background:var(--tint); color:var(--accent); border:1.1px solid var(--accent); }
@@ -1056,18 +1045,7 @@ function buildSheet(cfg){
 
   const head=document.createElement('header');
   const h1=document.createElement('h1');
-  const h1title=document.createElement('span');
-  h1title.textContent=state.title || x.titleDefault;
-  const h1year=document.createElement('span');
-  h1year.className='yearbadge';
-  h1year.textContent=state.selectedYear;
-  // Helle Versammlungsfarben (z. B. Pastellgelb) bekommen dunkle Schrift, sonst weiß
-  const hm=/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(String(accent||''));
-  if(hm){
-    const lum=(0.299*parseInt(hm[1],16)+0.587*parseInt(hm[2],16)+0.114*parseInt(hm[3],16))/255;
-    if(lum>0.62) h1year.style.color='#111827';
-  }
-  h1.append(h1title, h1year);
+  h1.textContent=`${state.title || x.titleDefault} ${state.selectedYear}`;
   const hall=document.createElement('div'); hall.className='hall'; hall.textContent=state.hall||'';
   const meta=document.createElement('div'); meta.className='meta';
   meta.textContent=[state.location, state.subtitle || x.metaDefault].filter(Boolean).join(' · ');
