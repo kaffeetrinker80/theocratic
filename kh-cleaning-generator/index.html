@@ -1,7 +1,9 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8" />
+<!-- Der Generator übersetzt selbst (5 Sprachen) – Browser-Übersetzung würde die Aushänge verfälschen -->
+<meta name="google" content="notranslate" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
 <title>Cleaning Plan Generator | kaffeetrinker80</title>
 
@@ -241,7 +243,7 @@ label.f{ font-size:11px; color:var(--muted); display:block; margin-bottom:3px; f
       </div>
       <div id="congPick" class="congcard">
         <label class="f" data-i="congregation">Versammlung</label>
-        <div class="congsel"><i id="congDot"></i><select id="cong"></select></div>
+        <div class="congsel"><i id="congDot"></i><select id="cong" class="notranslate" translate="no"></select></div>
         <div class="conghint" data-i="congPickHint">Hier die Versammlung umstellen. Sprache und Farbe wechseln automatisch mit.</div>
       </div>
       <div><label class="f" data-i="year">Jahr</label><select id="year"></select></div>
@@ -269,12 +271,12 @@ label.f{ font-size:11px; color:var(--muted); display:block; margin-bottom:3px; f
   </details>
 
   <details class="sec"><summary data-i="secCheck">Belegung</summary>
-    <div class="sec-body"><div class="chips" id="statChips"></div><div id="checkMsg"></div></div>
+    <div class="sec-body"><div class="chips notranslate" id="statChips" translate="no"></div><div id="checkMsg"></div></div>
   </details>
 
   <details class="sec"><summary data-i="secCongs">Versammlungen: Sprache &amp; Farbe</summary>
     <div class="sec-body">
-      <div id="congList"></div>
+      <div id="congList" class="notranslate" translate="no"></div>
       <button class="btn" id="resetColorsBtn" data-i="resetColors">Standardfarben</button>
       <div class="hint" data-i="congsHint">Die Sprache wird aus dem Namen erkannt und kann hier überschrieben werden.</div>
     </div>
@@ -312,8 +314,8 @@ label.f{ font-size:11px; color:var(--muted); display:block; margin-bottom:3px; f
 </aside>
 
 <main class="main">
-  <div class="sheetwrap" id="sheetWrap"></div>
-  <div class="printstack" id="printStack"></div>
+  <div class="sheetwrap notranslate" id="sheetWrap" translate="no"></div>
+  <div class="printstack notranslate" id="printStack" translate="no"></div>
   <div class="love noprint notranslate" translate="no">Reinigungsplan Generator · V2.6 · Made with Love ©
     · <a href="mailto:cryptopower@outlook.de?subject=Feedback%3A%20Reinigungsplan%20Generator%20V2.6">✉ Feedback</a>
   </div>
@@ -1201,7 +1203,7 @@ function renderSheet(){
   else { info.textContent=t().fitOk; info.className='ok'; }
 }
 function applyTexts(){
-  const x=t(); document.documentElement.lang=state.lang;
+  const x=t(); document.documentElement.lang = state.lang==='sh' ? 'hr' : state.lang;   // 'sh' ist kein gültiger Sprachcode für Browser
   document.querySelectorAll('[data-i]').forEach(el=>{ const k=el.getAttribute('data-i'); if(x[k]) el.textContent=x[k]; });
   $('helpBody').innerHTML=x.help;
   $('helpTitle').textContent=x.helpTitle;
