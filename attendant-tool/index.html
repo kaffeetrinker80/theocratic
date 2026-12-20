@@ -251,8 +251,7 @@ tr.row-flash>td{animation:rowflash 1.8s ease-out}
 .att-table{width:100%;border-collapse:collapse;table-layout:fixed}
 
 /* col widths — generous, real-estate focused */
-.att-table col.c-act  {width:36px}
-.att-table col.c-conf {width:62px}
+.att-table col.c-conf {width:104px}
 .att-table col.c-id   {width:52px}
 .att-table col.c-name {width:130px}
 .att-table col.c-first{width:110px}
@@ -317,6 +316,29 @@ textarea.flags-wrap{min-height:76px;line-height:1.35;white-space:pre-wrap}
 .cdot.t.ext{outline:2px dashed #78909c;outline-offset:1px}
 .cdot.t.on{background:#fff8e1;border-color:#ffb300;color:#a45c00}
 .conf-mini{font-size:10px;color:var(--muted);font-weight:700;margin-top:2px}
+/* v2.11 status pill: one status instead of ✔ / A / T */
+.st-cell{display:flex;flex-direction:column;align-items:center;gap:3px}
+.st-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;border:1.5px solid;
+  font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;user-select:none;transition:transform .1s;min-width:74px;justify-content:center}
+.st-pill:hover{transform:scale(1.05)}
+.st-pill .ic{font-size:12px;line-height:1}
+.st-listed {background:#f4f6f8;border-color:#cfd8dc;color:#546e7a}
+.st-asked  {background:#e3f2fd;border-color:#64b5f6;color:#1565c0}
+.st-yes    {background:#e8f5e9;border-color:#66bb6a;color:#2e7d32}
+.st-no     {background:#fdecea;border-color:#ef9a9a;color:#c62828}
+.st-planned{background:#fff8e1;border-color:#ffb300;color:#a45c00}
+.st-mini{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:999px;border:1.5px solid;font-size:9px;font-weight:900;vertical-align:middle}
+.st-other{font-size:9.5px;font-weight:800;color:#546e7a;background:#eceff1;border:1px dashed #90a4ae;border-radius:6px;padding:1px 5px;white-space:nowrap;max-width:96px;overflow:hidden;text-overflow:ellipsis}
+.st-menu{position:fixed;z-index:9999;background:#fff;border:1px solid #d7dfe6;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:6px;display:grid;gap:3px;min-width:250px}
+.st-menu button{all:unset;display:flex;gap:9px;align-items:flex-start;padding:7px 9px;border-radius:8px;cursor:pointer;font-size:12.5px}
+.st-menu button:hover,.st-menu button:focus{background:#f1f5f9}
+.st-menu button.cur{outline:2px solid #90caf9}
+.st-menu button small{display:block;font-size:10.5px;color:var(--muted);font-weight:500;margin-top:1px}
+.st-menu .st-pill{min-width:64px;pointer-events:none}
+.st-menu .hint{font-size:10.5px;color:var(--muted);padding:4px 9px 2px;border-top:1px solid #eef2f5;margin-top:2px}
+.st-legend{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11px;color:var(--muted);margin:0 0 8px}
+.st-legend .st-pill{min-width:0;cursor:default;padding:2px 8px;font-size:10.5px}
+.st-legend .st-pill:hover{transform:none}
 .conf-mini .c{color:#2e7d32}
 .conf-mini .a{color:#1565c0}
 .conf-mini .t{color:#a45c00}
@@ -565,13 +587,13 @@ table.dash-table tbody tr:hover td{background:#fafcff}
     <button class="primary" onclick="openCongModal()">+ Congregation / Group</button>
     <button class="primary" onclick="openAttendantModal()">+ Attendant</button>
     <button class="xi-top" id="xiTopBtn" onclick="openXiHub()" title="Take over congregations or attendants from the other event" style="display:none">⇩ From …</button>
-    <button class="success" onclick="copyActiveAttendantsSummary(this)" title="Copies everyone with ✔ and A (available and answered), alphabetical – without the ones who never answered" style="display:inline-flex;align-items:center;gap:7px">
+    <button class="success" onclick="copyActiveAttendantsSummary(this)" title="Copies everyone with status Yes or Planned, alphabetical" style="display:inline-flex;align-items:center;gap:7px">
       <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="display:block;flex:0 0 auto">
         <path fill="currentColor" d="M6 2h8l4 4v16H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" opacity=".95"/>
         <path fill="#fff" d="M14 2v5h5v1h-6V2h1Z" opacity=".9"/>
         <path fill="#fff" d="M7 10h8v8H7v-8Zm1.2 1.2v1.6h2.4v-1.6H8.2Zm3.6 0v1.6h2v-1.6h-2Zm-3.6 2.8v1.6h2.4V14H8.2Zm3.6 0v1.6h2V14h-2Z"/>
       </svg>
-      <span>Copy answered A–Z</span>
+      <span>Copy “Yes” list A–Z</span>
     </button>
     <button class="warn-btn" onclick="resetStatuses()">Reset contacted / replied</button>
 
@@ -722,26 +744,26 @@ Loving greetings,
           <option value="early">Early</option><option value="morning">Morning</option>
           <option value="afternoon">Afternoon</option><option value="late">Late</option>
         </select></div>
-      <div class="sf narrow"><label for="filterActive">Status</label>
-        <select id="filterActive" onchange="renderAttendantTable()">
-          <option value="all">All</option><option value="active">Active</option><option value="inactive">Inactive</option>
-        </select></div>
-      <div class="sf"><label>Confirmation</label>
-        <select id="filterStatus" onchange="renderAttendantTable()" title="A = his own reply · T = planned (on a team)">
+      <div class="sf"><label for="filterStatus">Status</label>
+        <select id="filterStatus" onchange="renderAttendantTable()">
           <option value="all">All</option>
-          <option value="unconfirmed">Waiting for his reply (✔, no A)</option>
-          <option value="available">Available: answered, not planned (A, no T)</option>
-          <option value="availfree">Available, not in another team either (best picks)</option>
-          <option value="planned">Planned (T)</option>
+          <option value="listed">○ Listed – not asked yet</option>
+          <option value="asked">✉ Asked – waiting for his answer</option>
+          <option value="available">✓ Yes – not planned yet</option>
+          <option value="availfree">✓ Yes – not planned, not on another team (best picks)</option>
+          <option value="yes">✓ Yes – all (planned or not)</option>
+          <option value="planned">★ Planned</option>
+          <option value="no">✕ No</option>
+          <option value="other">↗ On a team of another department</option>
         </select></div>
       <div class="sf btn">
         <button class="secondary small-btn" onclick="fillAndRenumberIds()" title="Sort A–Z, renumber IDs 1,2,3... (active first)">Fill IDs</button>
         <button class="secondary small-btn" id="expandAllBtn" onclick="toggleExpandAll()">Expand all</button>
-        <button class="warn-btn small-btn" onclick="openResetModal()" title="Start a new round: choose what to clear (A, teams, possible shifts …). Can be undone.">Reset for new round…</button>
+        <button class="warn-btn small-btn" onclick="openResetModal()" title="Start a new round: choose what to clear (status, teams, possible shifts …). Can be undone.">Reset for new round…</button>
       </div>
     </div>
     <div class="toolbar no-print" style="margin-bottom:10px">
-      <button class="primary small-btn" onclick="openPrintModal()" title="Print a follow-up list: who is available (✔) and who has answered (A)">🖨 Print list…</button>
+      <button class="primary small-btn" onclick="openPrintModal()" title="Print a follow-up list, e.g. everyone you asked who has not answered yet">🖨 Print list…</button>
       <button class="success small-btn" onclick="exportFilteredJson()" title="For the Team Captain Manager. No team in the filter: everyone assigned to Auditorium, Cafeteria, Lobby or Welcome, grouped by team. One team selected: only that team.">📥 Export filtered (JSON)</button>
       <button class="success small-btn" onclick="exportFilteredCsv()" title="Export currently visible attendants as CSV">📥 Export filtered (CSV)</button>
       <button class="secondary small-btn" id="xiAttBtn" onclick="openAttImportModal()" title="Take over several attendants at once from the other event">⇩ Attendants from …</button>
@@ -750,18 +772,17 @@ Loving greetings,
 
     <div class="table-wrap" style="max-height:80vh;overflow-y:auto">
       <table class="att-table" id="attTable">
-        <col class="c-act"><col class="c-conf"><col class="c-id"><col class="c-name"><col class="c-first">
+        <col class="c-conf"><col class="c-id"><col class="c-name"><col class="c-first">
         <col class="c-cong"><col class="c-priv"><col class="c-teams"><col class="c-shift">
         <col class="c-mob"><col class="c-rem"><col class="c-act2"><col class="c-del">
         <thead><tr>
-          <th title="On the list: is he taking part at all? Inactive = dropped out / not available. This is what the congregations see in the request mail.">●</th>
-          <th title="A = he answered (red = answered but declined, ✔ is off; set automatically when you enter his possible shifts) · T = planned (lights up automatically once he is on Welcome, Lobby, Cafeteria or Auditorium)"><span class="lk-a">A</span>&nbsp;<span class="lk-t">T</span></th>
+          <th title="Click the pill to change it: Listed → Asked → Yes / No. Planned appears by itself once he is on Welcome, Lobby, Cafeteria or Auditorium.">Status</th>
           <th>ID</th>
           <th class="left">Name</th>
           <th class="left">First name</th>
           <th class="left">Congregation</th>
           <th class="left">Privilege</th>
-          <th>Main <span class="lk-t">T</span>eams</th>
+          <th>Main Teams</th>
           <th>Possible Shifts</th>
           <th class="left">Mobile</th>
           <th class="left">Remarks / Flags</th>
@@ -838,7 +859,7 @@ Loving greetings,
 </div>
 
 <datalist id="congregationOptions"></datalist>
-<div class="footer-bar">Made with Love © – Attendant Department Planner v2.10.2</div>
+<div class="footer-bar">Made with Love © – Attendant Department Planner v2.11.0</div>
 </div>
 
 <script>
@@ -905,7 +926,7 @@ function defaultState(){
     attendants:[normalizeAttendant({id:'001',name:'Sample',firstName:'Brother',
       congregation:'Sample Congregation',email:'brother.sample@example.org',
       jwpub:'brother.jwpub@example.org',mobile:'+49 000 000001',privilege:'Ministerial Servant',
-      active:true,children:false,otherDepartment:false,
+      status:'yes',children:false,otherDepartment:false,
       teams:['lobby'],roles:[],shifts:['blockatt','morning','afternoon'],
       customTags:[],flags:'',remarks:'Example data only'})]
   };
@@ -962,17 +983,18 @@ function normalizeAttendant(r){
   if(r.children && !/children|child|family|kids|kinder/i.test(`${flags} ${remarks}`)){
     flags = [flags, 'has children'].filter(Boolean).join(' | ');
   }
-  return {
+  return syncLegacy({
     id:normId(r.id),name:r.name||'',firstName:r.firstName||'',
     congregation:r.congregation||'',email:r.email||'',jwpub:r.jwpub||'',mobile:r.mobile||'',
     privilege:DEFAULT_PRIVILEGES.includes(r.privilege)?r.privilege:'Publisher',
-    active:r.active===undefined?true:!!r.active,children:!!r.children,sister:!!r.sister,
-    confirmed:!!r.confirmed,confirmedAt:r.confirmedAt||'',
+    status:statusFromRecord(r),statusAt:r.statusAt||r.confirmedAt||'',
+    active:true,children:!!r.children,sister:!!r.sister,
+    confirmed:false,confirmedAt:'',
     otherDepartment:r.otherDepartment!==undefined?!!r.otherDepartment:teams.some(t=>otherKeys.includes(t)),
     teams,roles,shifts,
     customTags:Array.isArray(r.customTags)?r.customTags:[],
     flags,remarks
-  };
+  });
 }
 
 function ensureValidState(){
@@ -1012,7 +1034,7 @@ function matchTerms(text){
 }
 function attHay(row){
   return[row.id,row.name,row.firstName,row.congregation,shortCong(row.congregation),
-    row.email,row.jwpub,row.mobile,row.privilege,row.sister?'sister schwester':'',row.confirmed?'confirmed':'',isPlanned(row)?'planned':'',row.active===false?'inactive':'',row.flags,row.remarks,
+    row.email,row.jwpub,row.mobile,row.privilege,row.sister?'sister schwester':'',STATUS_DEFS[statusView(row)].label,isPlanned(row)?'planned':'',row.status==='no'?'inactive declined':'',row.flags,row.remarks,
     (row.teams||[]).join(' '),(row.roles||[]).join(' '),(row.shifts||[]).join(' '),(row.customTags||[]).join(' ')].join(' ');
 }
 
@@ -1126,8 +1148,8 @@ function renderCongTable(){
           <div class="field-actions">${row.congJwpub?`<span class="mini-copy" onclick="copyText('${js(row.congJwpub)}',false,this)">⧉</span>`:''}</div></div>
       </div></td>
       <td><div class="att-cell">
-        ${names.length?names.map(a=>`<div class="att-link" onclick="openAttendantModal(${state.attendants.indexOf(a)})" title="Edit ${esc(dispName(a))}">${a.confirmed&&a.active!==false?'<span class="cdot a on" style="width:15px;height:15px;font-size:8px;display:inline-flex;vertical-align:middle;cursor:default">A</span> ':''}${isPlanned(a)?'<span class="cdot t on" style="width:15px;height:15px;font-size:8px;display:inline-flex;vertical-align:middle;cursor:default">T</span> ':''}${a.sister?'<span class="pill sis">Sr.</span> ':''}${esc(dispName(a))}${a.active===false?' <span class="muted">(inactive)</span>':''}</div>`).join(''):'<span class="muted mini">no attendants yet</span>'}
-        ${names.length?`<div class="conf-mini"><span class="a">A ${names.filter(a=>a.confirmed&&a.active!==false).length}</span> · <span class="t">T ${names.filter(isPlanned).length}</span> of ${names.length}</div>`:''}
+        ${names.length?names.map(a=>`<div class="att-link" onclick="openAttendantModal(${state.attendants.indexOf(a)})" title="Edit ${esc(dispName(a))}">${statusMini(a)} ${a.sister?'<span class="pill sis">Sr.</span> ':''}${esc(dispName(a))}${a.active===false?' <span class="muted">(inactive)</span>':''}</div>`).join(''):'<span class="muted mini">no attendants yet</span>'}
+        ${names.length?`<div class="conf-mini"><span style="color:#2e7d32">✓ ${names.filter(a=>a.status==='yes').length} yes</span> · <span class="t">★ ${names.filter(a=>a.status!=='no'&&isPlanned(a)).length} planned</span> · ${names.filter(a=>a.status==='asked').length} waiting · of ${names.length}</div>`:''}
         <button class="quick-add no-print" onclick="openAttendantModal(null,'${js(row.congregation||'')}')" title="Add an attendant to this congregation">+ Attendant</button>
         ${xiCongButton(row)}
       </div></td>
@@ -1173,35 +1195,29 @@ function buildCongOptions(sel){
 /* ── ATTENDANT TABLE ── */
 /* ── mini stats ── */
 function renderMiniStats(){
-  const total=state.attendants.length;
-  const active=state.attendants.filter(a=>a.active!==false).length;
-  const inactive=total-active;
-  const noReplyNeeded=state.attendants.filter(a=>a.active===false&&!a.confirmed).length;
-  const teamStats=MAIN_TEAMS.map(t=>({label:'Team '+t.label,n:state.attendants.filter(a=>(a.teams||[]).includes(t.key)).length}));
-  const confirmedN=state.attendants.filter(a=>a.confirmed&&a.active!==false).length;
-  const declinedN=state.attendants.filter(a=>a.confirmed&&a.active===false).length;
-  /* everybody who has to answer = all except those who are out without needing an answer */
-  const askedN=state.attendants.filter(a=>!(a.active===false&&!a.confirmed)).length;
-  const answeredN=state.attendants.filter(a=>a.confirmed).length;
-  const pctN=askedN?Math.round(answeredN/askedN*100):0;
-  const answeredTip=`${answeredN} of ${askedN} have answered (yes or no). ${askedN-answeredN} still waiting (✔ without A). ${confirmedN} said yes and can be used (A + ✔).`+(noReplyNeeded?` ${noReplyNeeded} are out without needing an answer.`:'');
-  const plannedN=state.attendants.filter(a=>isPlanned(a)&&a.active!==false).length;
-  const availList=state.attendants.filter(a=>a.active!==false&&a.confirmed&&!isPlanned(a));
-  const availableN=availList.length;
-  const availElsewhere=availList.filter(a=>otherTeamsOf(a).length).length;
+  const at=state.attendants,total=at.length;
+  const n=k=>at.filter(a=>a.status===k).length;
+  const plannedN=at.filter(a=>a.status!=='no'&&isPlanned(a)).length;
+  const yesOpen=at.filter(a=>a.status==='yes'&&!isPlanned(a));
+  const elsewhere=yesOpen.filter(a=>otherTeamsOf(a).length).length;
+  const teamStats=MAIN_TEAMS.map(t=>({label:'Team '+t.label,n:at.filter(a=>(a.teams||[]).includes(t.key)).length}));
   const ms=el('miniStats');
   if(!ms)return;
+  const stat=(k,val,extra,tip)=>`<div class="stat" title="${esc(tip)}"><span class="label">${STATUS_DEFS[k].ic} ${STATUS_DEFS[k].label}</span><span class="val" style="color:${({listed:'#546e7a',asked:'#1565c0',yes:'#2e7d32',no:'#c62828',planned:'#a45c00'})[k]}">${val}${extra||''}</span></div>`;
   ms.innerHTML=`<div class="stat-row">
     <div class="stat"><span class="label">Total</span><span class="val">${total}</span></div>
-    <div class="stat"><span class="label">Active</span><span class="val" style="color:#2e7d32">${active}</span></div>
-    <div class="stat"><span class="label">Inactive</span><span class="val" style="color:#999">${inactive}${noReplyNeeded?` <span style="font-size:10px;font-weight:700;color:#78909c" title="Not available and no answer needed (e.g. the congregation said not this time). The rest of the inactive ones answered and declined themselves.">(${noReplyNeeded} no reply needed)</span>`:''}</span></div>
-    <div class="stat" title="${esc(answeredTip)}"><span class="label"><span class="lk-a">A</span>nswered</span><span class="val" style="color:${(answeredN===askedN&&askedN)?'#2e7d32':'#1565c0'}">${answeredN} / ${askedN} <span style="font-size:11px;font-weight:800">${pctN}%</span>${declinedN?` <span style="font-size:10px;font-weight:700;color:#c62828">(${declinedN} declined)</span>`:''}</span></div>
-    <div class="stat"><span class="label">Planned <span class="lk-t">(T)</span></span><span class="val" style="color:#a45c00">${plannedN}</span></div>
-    <div class="stat"><span class="label">Still available</span><span class="val" style="color:#00796b">${availableN}${availElsewhere?` <span style="font-size:10px;font-weight:700;color:#78909c" title="Already on a team of another department – you can leave them for last">(${availElsewhere} elsewhere)</span>`:''}</span></div>
+    ${stat('listed',n('listed'),'','Named by the congregation, not asked yet')}
+    ${stat('asked',n('asked'),'','You wrote to them – no answer yet')}
+    ${stat('yes',n('yes'),'','Said yes (planned ones included)')}
+    ${stat('no',n('no'),'','Not available this time')}
+    ${stat('planned',plannedN,'','On one of your 4 main teams')}
+    <div class="stat" title="Said yes, not planned yet"><span class="label">Still to plan</span><span class="val" style="color:#00796b">${yesOpen.length}${elsewhere?` <span style="font-size:10px;font-weight:700;color:#78909c" title="Already on a team of another department – you can leave them for last">(${elsewhere} elsewhere)</span>`:''}</span></div>
   </div>
   <div class="stat-row teams">
     ${teamStats.map(t=>`<div class="stat"><span class="label">${esc(t.label)}</span><span class="val">${t.n}</span></div>`).join('')}
   </div>
+  <div class="st-legend">Status: ${['listed','asked','yes','no','planned'].map(k=>`<span class="st-pill st-${k}" title="${esc(STATUS_DEFS[k].tip)}"><span class="ic">${STATUS_DEFS[k].ic}</span>${STATUS_DEFS[k].label}</span>`).join('→').replace('→<span class="st-pill st-no"',' / <span class="st-pill st-no"').replace('</span>→<span class="st-pill st-planned"','</span> → <span class="st-pill st-planned"')}
+    <span>· click a pill to change it · ↗ = already on a team of another department</span></div>
   `;
 }
 
@@ -1209,7 +1225,7 @@ function renderMiniStats(){
 function attMatchesFilters(row){
   const q=String(el('attSearch')?.value||'').trim().toLowerCase();
   const cong=el('filterCongregation').value,priv=el('filterPrivilege').value;
-  const actFil=el('filterActive').value,teamFil=el('filterTeam').value,shiftFil=el('filterShift').value;
+  const actFil=el('filterActive')?el('filterActive').value:'all',teamFil=el('filterTeam').value,shiftFil=el('filterShift').value;
   const hay=attHay(row).toLowerCase();
   if(q&&!hay.includes(q))return false;
   if(!matchTerms(hay))return false;
@@ -1219,10 +1235,15 @@ function attMatchesFilters(row){
   if(actFil==='active'&&row.active===false)return false;
   if(actFil==='inactive'&&row.active!==false)return false;
   const stFil=el('filterStatus')?el('filterStatus').value:'all';
-  if(stFil==='unconfirmed'&&(row.confirmed||row.active===false))return false;
-  if(stFil==='available'&&!(row.confirmed&&!isPlanned(row)&&row.active!==false))return false;
-  if(stFil==='availfree'&&!(row.confirmed&&!isPlanned(row)&&row.active!==false&&!otherTeamsOf(row).length))return false;
-  if(stFil==='planned'&&!isPlanned(row))return false;
+  const st=row.status;
+  if(stFil==='listed'&&st!=='listed')return false;
+  if(stFil==='asked'&&st!=='asked')return false;
+  if(stFil==='yes'&&st!=='yes')return false;
+  if(stFil==='no'&&st!=='no')return false;
+  if(stFil==='available'&&!(st==='yes'&&!isPlanned(row)))return false;
+  if(stFil==='availfree'&&!(st==='yes'&&!isPlanned(row)&&!otherTeamsOf(row).length))return false;
+  if(stFil==='planned'&&!(isPlanned(row)&&st!=='no'))return false;
+  if(stFil==='other'&&!otherTeamsOf(row).length)return false;
   if(teamFil!=='all'&&!(row.teams||[]).includes(teamFil))return false;
   if(shiftFil!=='all'&&!(row.shifts||[]).includes(shiftFil))return false;
   return true;
@@ -1239,16 +1260,8 @@ function renderAttendantTable(){
     const hasNoId=!String(row.id||'').trim();
     const isExp=allExpanded||expandedRows.has(index);
 
-    /* active dot */
-    const dotHtml=`<div class="act-dot ${row.active!==false?'on':'off'}" onclick="toggleActive(${index})" title="${esc(row.active!==false?'Available – click if he cannot be used this time (congregation said no, vacation, other team …)':(row.confirmed?'Not available – he declined himself. Click to make him available again.':'Not available – no answer needed (e.g. the congregation said not this time). Click to make him available again.'))}">${row.active!==false?'✔':'✕'}</div>`;
-
-    /* status dots: A = he answered, T = planned (derived from the teams) */
-    const confHtml=`<div class="conf-cell">
-      <div class="cdot a ${row.confirmed?'on':''}${row.confirmed&&row.active===false?' decl':''}" id="adot-${index}" onclick="toggleApproval(${index},'confirmed')"
-        title="${esc(confTitle(row))}">A</div>
-      <div class="cdot t ${isPlanned(row)?'on':''}${otherTeamsOf(row).length?' ext':''}" id="tdot-${index}"
-        title="${esc(plannedTitle(row))}">T</div>
-    </div>`;
+    /* status pill (+ hint if he is already on a team of another department) */
+    const stHtml=`<div class="st-cell" id="stcell-${index}">${statusPill(row,index)}${otherTeamTag(row)}</div>`;
 
     /* id cell */
     const idHtml=`<div style="display:flex;flex-direction:column;align-items:center;gap:1px">
@@ -1273,11 +1286,10 @@ function renderAttendantTable(){
 
     /* main row */
     const tr=document.createElement('tr');
-    tr.className=`main-row${row.active===false?' inactive':''}${hasNoId?' no-id':''}`;
+    tr.className=`main-row${row.status==='no'?' inactive':''}${hasNoId?' no-id':''}`;
     tr.dataset.idx=index;
     tr.innerHTML=`
-      <td style="text-align:center">${dotHtml}</td>
-      <td>${confHtml}</td>
+      <td style="text-align:center">${stHtml}</td>
       <td style="text-align:center">${idHtml}</td>
       <td><div style="display:flex;align-items:center;gap:4px">
         ${row.sister?'<span class="pill sis" title="Sister">Sr.</span>':''}
@@ -1350,7 +1362,7 @@ function buildExpandedRow(index, row){
 
   const mailtoHref=`mailto:${encodeURIComponent(row.email||row.jwpub||'')}?subject=${encodeURIComponent(`RC Attendant – ${dispName(row)}`)}`;
 
-  expTr.innerHTML=`<td colspan="12">
+  expTr.innerHTML=`<td colspan="11">
     <div class="exp-panel">
 
       <div class="exp-group">
@@ -1430,6 +1442,90 @@ function setSister(index,val){
   if(a.sister)a.privilege='Publisher';
   saveState();renderAttendantTable();renderCongTable();
 }
+/* ══════════ STATUS (v2.11) ══════════
+   One status per attendant – the steps you actually go through:
+   listed → asked → yes / no.  "Planned" is never set by hand: it shows by itself
+   once he is on Welcome, Lobby, Cafeteria or Auditorium.
+   The old fields active (✔) and confirmed (A) are still written, derived from the
+   status, so print lists, exports and the mail lists keep working.            */
+const STATUS_KEYS=['listed','asked','yes','no'];
+const STATUS_DEFS={
+  listed :{ic:'○',label:'Listed', tip:'His congregation named him – you have not written to him yet'},
+  asked  :{ic:'✉',label:'Asked',  tip:'You wrote to him – waiting for his answer'},
+  yes    :{ic:'✓',label:'Yes',    tip:'He said yes – you can plan him'},
+  no     :{ic:'✕',label:'No',     tip:'Not available this time (declined, vacation, congregation said no …) – reason in Remarks'},
+  planned:{ic:'★',label:'Planned',tip:'He said yes and is on one of your main teams'}
+};
+function statusFromRecord(r){
+  if(STATUS_KEYS.includes(r.status))return r.status;
+  /* records without a status (older versions): derive it once from ✔ / A */
+  if(r.active===false)return'no';
+  if(r.confirmed)return'yes';
+  return r._fresh?'listed':'asked';
+}
+function syncLegacy(a){
+  a.active=a.status!=='no';
+  a.confirmed=a.status==='yes'||a.status==='no';
+  a.confirmedAt=a.confirmed?(a.statusAt||''):'';
+  delete a._fresh;
+  return a;
+}
+function applyStatus(a,st){
+  if(!a||!STATUS_KEYS.includes(st))return;
+  if(a.status!==st){a.status=st;a.statusAt=new Date().toISOString();}
+  syncLegacy(a);
+}
+/* what the pill shows: planned wins over yes */
+function statusView(a){return(a.status!=='no'&&isPlanned(a))?'planned':a.status;}
+function statusPill(a,index){
+  const v=statusView(a),d=STATUS_DEFS[v];
+  const when=a.statusAt?' · since '+formatStamp(a.statusAt):'';
+  const tip=v==='planned'?plannedTitle(a):d.tip+when;
+  const click=index===undefined?'':` onclick="openStatusMenu(${index},this)"`;
+  return`<span class="st-pill st-${v}"${click} title="${esc(tip)}"><span class="ic">${d.ic}</span>${d.label}</span>`;
+}
+function statusMini(a){
+  const v=statusView(a),d=STATUS_DEFS[v];
+  return`<span class="st-mini st-${v}" title="${esc(d.label)}">${d.ic}</span>`;
+}
+function otherTeamTag(a){
+  const o=otherTeamsOf(a);if(!o.length)return'';
+  const txt=o.map(teamLabel).join(', ');
+  return`<span class="st-other" title="${esc('Already on a team of another department: '+txt+' – info only, he still counts as available for you')}">↗ ${esc(txt)}</span>`;
+}
+function closeStatusMenu(){document.querySelectorAll('.st-menu').forEach(m=>m.remove());}
+function openStatusMenu(index,anchor){
+  closeStatusMenu();
+  const a=state.attendants[index];if(!a)return;
+  const m=document.createElement('div');m.className='st-menu';
+  m.innerHTML=`<div style="font-size:11px;font-weight:800;padding:4px 9px 2px">${esc(dispName(a))}</div>`+
+    STATUS_KEYS.map(k=>`<button class="${a.status===k?'cur':''}" onclick="setStatus(${index},'${k}')">
+      <span class="st-pill st-${k}"><span class="ic">${STATUS_DEFS[k].ic}</span>${STATUS_DEFS[k].label}</span>
+      <span>${esc(STATUS_DEFS[k].tip)}</span></button>`).join('')+
+    `<div class="hint">★ Planned appears by itself once you tick one of the 4 main teams.${a.status==='no'?'':' Ticking his possible shifts sets Yes automatically.'}</div>`;
+  document.body.appendChild(m);
+  const r=anchor.getBoundingClientRect(),mw=m.offsetWidth,mh=m.offsetHeight;
+  let left=Math.min(r.left,window.innerWidth-mw-8),top=r.bottom+4;
+  if(top+mh>window.innerHeight-8)top=Math.max(8,r.top-mh-4);
+  m.style.left=Math.max(8,left)+'px';m.style.top=top+'px';
+  const first=m.querySelector('button.cur')||m.querySelector('button');if(first)first.focus();
+  setTimeout(()=>document.addEventListener('mousedown',outsideStatusMenu),0);
+}
+function outsideStatusMenu(e){
+  if(e.target.closest('.st-menu'))return;
+  closeStatusMenu();document.removeEventListener('mousedown',outsideStatusMenu);
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelector('.st-menu')){closeStatusMenu();e.stopPropagation();}},true);
+window.addEventListener('scroll',closeStatusMenu,true);
+function setStatus(index,st){
+  closeStatusMenu();document.removeEventListener('mousedown',outsideStatusMenu);
+  applyStatus(state.attendants[index],st);
+  saveState();renderAttendantTable();renderCongTable();updateMetrics();
+  if(el('missModal')&&window._missKey)openMissingModal(window._missKey);
+}
+/* he answered with possible shifts / you put him on a main team → that is a yes */
+function autoYes(a){if(a&&(a.status==='listed'||a.status==='asked')){applyStatus(a,'yes');return true;}return false;}
+
 /* "planned" is derived, never stored: an attendant counts as planned
    as soon as he is on at least one team (main or extra) */
 function mainTeamsOf(a){return (a&&a.teams||[]).filter(t=>MAIN_TEAMS.some(m=>m.key===t));}
@@ -1440,18 +1536,11 @@ function plannedTitle(a){
   const main=mainTeamsOf(a),other=otherTeamsOf(a);
   if(main.length)return`Planned – ${main.map(teamLabel).join(', ')}`+(other.length?` (also: ${other.map(teamLabel).join(', ')})`:'');
   if(other.length)return`Not planned by you – already on other team(s): ${other.map(teamLabel).join(', ')} (info only, still counted as available)`;
-  return'Not planned yet – lights up as soon as you tick Welcome, Lobby, Cafeteria or Auditorium';
+  return'Not planned yet – appears as soon as you tick Welcome, Lobby, Cafeteria or Auditorium';
 }
-function toggleApproval(index,key){
-  const a=state.attendants[index];if(!a)return;
-  a[key]=!a[key];
-  a[key+'At']=a[key]?new Date().toISOString():'';
-  saveState();renderAttendantTable();renderCongTable();updateMetrics();
-}
-function toggleActive(index){
-  state.attendants[index].active=!(state.attendants[index].active!==false);
-  saveState();renderAttendantTable();
-}
+/* kept for older buttons: A = answered yes, ✔ = available */
+function toggleApproval(index){const a=state.attendants[index];if(!a)return;setStatus(index,a.status==='yes'?'asked':'yes');}
+function toggleActive(index){const a=state.attendants[index];if(!a)return;setStatus(index,a.status==='no'?'listed':'no');}
 function updAttDirect(index,key,value){
   state.attendants[index][key]=value;saveState();updateMetrics();renderCongSummary();
 }
@@ -1465,12 +1554,13 @@ function toggleArrLive(index,field,key,cbEl){
   let arr=Array.isArray(state.attendants[index][field])?[...state.attendants[index][field]]:[];
   if(checked){if(!arr.includes(key))arr.push(key);}else{arr=arr.filter(k=>k!==key);}
   state.attendants[index][field]=arr;
-  if(field==='shifts'&&autoConfirmOnShifts(state.attendants[index],hadShifts))refreshConfDot(index);
+  if(field==='shifts')autoConfirmOnShifts(state.attendants[index],hadShifts);
   if(field==='teams'){
     const otherKeys=['av','stage','baptism','parking','cleaning','safety'];
     state.attendants[index].otherDepartment=arr.some(t=>otherKeys.includes(t));
-    refreshPlannedDot(index);
+    if(checked&&MAIN_TEAMS.some(m=>m.key===key))autoYes(state.attendants[index]);
   }
+  refreshStatusCell(index);
   saveState();updateMetrics();renderMiniStats();renderCongSummary();renderCongTable();
   const label=cbEl.closest('label');if(label)label.classList.toggle('off',!checked);
 }
@@ -1490,8 +1580,14 @@ function refreshConfDot(index){
 }
 /* first possible shift entered (list was empty) = he has answered -> set A automatically */
 function autoConfirmOnShifts(a,hadShifts){
-  if(!hadShifts&&(a.shifts||[]).length&&!a.confirmed){a.confirmed=true;a.confirmedAt=new Date().toISOString();return true;}
+  if(!hadShifts&&(a.shifts||[]).length)return autoYes(a);
   return false;
+}
+function refreshStatusCell(index){
+  const c=el('stcell-'+index);if(!c)return;
+  const a=state.attendants[index];
+  c.innerHTML=statusPill(a,index)+otherTeamTag(a);
+  const tr=c.closest('tr');if(tr)tr.classList.toggle('inactive',a.status==='no');
 }
 function refreshPlannedDot(index){
   const dot=el('tdot-'+index);if(!dot)return;
@@ -1583,7 +1679,7 @@ function deleteCongRow(index){
 }
 function addAttendantRow(){
   state.attendants.push(normalizeAttendant({id:nextId(),name:'',firstName:'',congregation:'',email:'',jwpub:'',mobile:'',
-    privilege:'Publisher',active:true,children:false,otherDepartment:false,teams:[],roles:[],shifts:[],customTags:[],flags:'',remarks:''}));
+    privilege:'Publisher',status:'listed',children:false,otherDepartment:false,teams:[],roles:[],shifts:[],customTags:[],flags:'',remarks:''}));
   saveState();renderAttendantTable();renderCongTable();
 }
 function deleteAttRow(index){
@@ -1616,7 +1712,7 @@ function fillAndRenumberIds(){
 /* ── Reset main teams + shifts after congress ── */
 function resetCounts(){
   const at=state.attendants;
-  return{confirmed:at.filter(a=>a.confirmed).length,
+  return{confirmed:at.filter(a=>a.status!=='listed').length,
     teams:at.filter(a=>mainTeamsOf(a).length).length,
     shifts:at.filter(a=>(a.shifts||[]).length).length,
     inactive:at.filter(a=>a.active===false).length,
@@ -1634,10 +1730,9 @@ function openResetModal(){
     </div>
     <div class="modal-body">
       <div style="display:grid;gap:7px">
-        ${row('rsA',true,`<b>A</b> – answered <b>(${c.confirmed})</b>`,'Removes the answer, including the red ones who declined.')}
-        ${row('rsTeams',true,`<b>Teams</b>: Auditorium, Cafeteria, Lobby, Welcome <b>(${c.teams})</b>`,'T goes off together with the teams.')}
-        ${row('rsShifts',true,`<b>Possible shifts</b> <b>(${c.shifts})</b>`,'Entering a shift again sets A automatically.')}
-        ${row('rsActive',false,`<b>✔</b> – make everyone available again <b>(${c.inactive} inactive)</b>`,'Only tick this if the ✔ should start fresh as well.')}
+        ${row('rsA',true,`<b>Status</b> back to ○ Listed <b>(${c.confirmed})</b>`,'Asked, Yes and No all start fresh.')}
+        ${row('rsTeams',true,`<b>Teams</b>: Auditorium, Cafeteria, Lobby, Welcome <b>(${c.teams})</b>`,'★ Planned goes off together with the teams.')}
+        ${row('rsShifts',true,`<b>Possible shifts</b> <b>(${c.shifts})</b>`,'Entering a shift again sets Yes automatically.')}
         ${row('rsExtra',false,`<b>Extra teams</b>: Stage, A/V, Parking … <b>(${c.extra})</b>`,'Other departments (info only). Roles and all other data always stay.')}
       </div>
       <div class="mini">Not happy with the result? <b>↩ Undo reset</b> (or Ctrl+Z) brings everything back.</div>
@@ -1649,7 +1744,7 @@ function openResetModal(){
   updateResetBtn();
 }
 function updateResetBtn(){
-  const any=['rsA','rsTeams','rsShifts','rsActive','rsExtra'].some(id=>el(id)?.checked);
+  const any=['rsA','rsTeams','rsShifts','rsExtra'].some(id=>el(id)?.checked);
   const b=el('rsGo');if(b){b.disabled=!any;b.style.opacity=any?'':'.45';}
   document.querySelectorAll('#resetModal .pr-opt').forEach(l=>l.classList.toggle('sel',!!l.querySelector('input')?.checked));
 }
@@ -1659,10 +1754,9 @@ function doReset(){
   if(!Object.values(o).some(Boolean))return;
   pushUndo({kind:'attAll',rows:structuredClone(state.attendants),label:'list before the reset',btn:'reset'});
   state.attendants.forEach(a=>{
-    if(o.a){a.confirmed=false;a.confirmedAt='';}
+    if(o.a){a.status='listed';a.statusAt='';syncLegacy(a);}
     if(o.teams)a.teams=(a.teams||[]).filter(t=>!RESET_TEAM_KEYS.includes(t));
     if(o.shifts)a.shifts=[];
-    if(o.active)a.active=true;
     if(o.extra){a.teams=(a.teams||[]).filter(t=>!EXTRA_TEAMS.some(x=>x.key===t));a.otherDepartment=false;}
   });
   saveState();closeOverlay('resetModal');
@@ -1869,11 +1963,11 @@ async function copyCongMessage(index){selectedCongIndex=index;await copyRichText
 async function copySelectedMessage(){if(selectedCongIndex===null){alert('Preview a congregation first.');return;}await copyRichText(buildCongMessage(selectedCongIndex),true);}
 async function copyTemplateOnly(){await copyRichText(state.meta.messageTemplate||'',true);}
 async function copyActiveAttendantsSummary(triggerEl){
-  /* only people who are available (✔) AND have answered (A) – the unanswered ones are of no use at the end */
-  const lines=sortByName(state.attendants).filter(a=>a.active!==false&&a.confirmed)
+  /* only people who said yes (planned ones included) */
+  const lines=sortByName(state.attendants).filter(a=>a.status==='yes')
     .map(a=>[String(a?.name||'').trim(),String(a?.firstName||'').trim()].filter(Boolean).join(' ')+', '+shortCong(a?.congregation||''))
     .filter(Boolean);
-  if(!lines.length){alert('Nobody with ✔ and A yet.');return;}
+  if(!lines.length){alert('Nobody with status Yes yet.');return;}
   copyText(lines.join('\n'),true,triggerEl);
 }
 async function copyRichText(text,silent,triggerEl){
@@ -1960,9 +2054,9 @@ function exportFilteredJson(){
 function exportFilteredCsv(){
   const filtered=getFilteredAttendants();
   if(!filtered.length){alert('No attendants match current filters.');return;}
-  const header=['ID','Name','First name','Congregation','Privilege','Sister','Answered','Planned','Teams','Roles','Shifts','Mobile','Email','JWPub-Mail','Flags','Remarks','Active','Other Dept.'];
+  const header=['ID','Name','First name','Congregation','Privilege','Sister','Status','Planned','Teams','Roles','Shifts','Mobile','Email','JWPub-Mail','Flags','Remarks','Active','Other Dept.'];
   const rows=[header,...filtered.map(a=>[
-    a.id,a.name,a.firstName,a.congregation,a.privilege,a.sister?'Yes':'',a.confirmed?'Yes':'',isPlanned(a)?'Yes':'',
+    a.id,a.name,a.firstName,a.congregation,a.privilege,a.sister?'Yes':'',STATUS_DEFS[a.status].label,isPlanned(a)?'Yes':'',
     (a.teams||[]).map(k=>ALL_TEAMS.find(t=>t.key===k)?.label||k).join('/'),
     (a.roles||[]).map(k=>ROLES.find(r=>r.key===k)?.label||k).join('/'),
     (a.shifts||[]).map(k=>SHIFTS.find(s=>s.key===k)?.label||k).join('/'),
@@ -2028,7 +2122,7 @@ function loadCsvFile(event){
         return normalizeAttendant({id,name:idxName!==-1?r[idxName]:'',firstName:idxFirst!==-1?r[idxFirst]:'',
           congregation:cong,email:idxEmail!==-1?r[idxEmail]:'',jwpub:idxJwpub!==-1?r[idxJwpub]:'',
           mobile:idxMob!==-1?r[idxMob]:'',privilege:idxPriv!==-1?r[idxPriv]:'',
-          active:!inactive,children:false,teams,roles:[],shifts:[],customTags:[],flags:familyNote,
+          status:inactive?'no':'listed',children:false,teams,roles:[],shifts:[],customTags:[],flags:familyNote,
           remarks:[remarks,status&&!/^\d+$/.test(status)?`CSV: ${status}`:''].filter(Boolean).join(' | ')});
       }).filter(a=>a.name||a.firstName||a.email||a.mobile);
       let added=0,updated=0;
@@ -2221,7 +2315,7 @@ function openAttendantModal(index,prefillCong){
   const row=isNew
     ? normalizeAttendant({id:nextId(),
         congregation:prefillCong||lastModalCong||(filterCong&&filterCong!=='all'?filterCong:''),
-        privilege:'Publisher',active:true})
+        privilege:'Publisher',status:'listed'})
     : state.attendants[index];
   if(!row){alert('Attendant not found.');return;}
   const teamChips=[...MAIN_TEAMS,...EXTRA_TEAMS].map(t=>chipBox('teams',t.key,t.label,t.cls,(row.teams||[]).includes(t.key))).join('')
@@ -2247,16 +2341,16 @@ function openAttendantModal(index,prefillCong){
         <div class="modal-field"><label for="amPriv">Privilege</label><select id="amPriv" ${row.sister?'disabled':''}>
           ${DEFAULT_PRIVILEGES.map(p=>`<option value="${esc(p)}" ${row.privilege===p?'selected':''}>${esc(p)}</option>`).join('')}
         </select></div>
-        <div class="modal-field"><label for="amSister">Status</label>
+        <div class="modal-field"><label for="amSister">Sister</label>
           <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:2px">
             <label class="tch sis${row.sister?'':' off'}" id="amSisterChip" style="text-transform:none;letter-spacing:0;padding:6px 11px;font-size:12px;gap:6px">
               <input type="checkbox" id="amSister" ${row.sister?'checked':''} onchange="amSisterChanged(this.checked)"> Sister
             </label>
-            <label class="tch aconf${row.confirmed?'':' off'}" id="amConfirmedChip" style="text-transform:none;letter-spacing:0;padding:6px 11px;font-size:12px;gap:6px">
-              <input type="checkbox" id="amConfirmed" ${row.confirmed?'checked':''} onchange="el('amConfirmedChip').classList.toggle('off',!this.checked)">  Answered (A)
-            </label>
           </div>
-          ${row.confirmedAt?`<div class="mini" style="margin-top:4px">Answered ${esc(formatStamp(row.confirmedAt))}</div>`:''}
+        </div>
+        <div class="modal-field"><label for="amStatus">Status</label>
+          <select id="amStatus">${STATUS_KEYS.map(k=>`<option value="${k}" ${(row.status||'listed')===k?'selected':''}>${STATUS_DEFS[k].ic} ${STATUS_DEFS[k].label}</option>`).join('')}</select>
+          ${row.statusAt?`<div class="mini" style="margin-top:4px">Since ${esc(formatStamp(row.statusAt))}${isPlanned(row)&&row.status!=='no'?' · ★ planned':''}</div>`:''}
         </div>
         <div class="modal-field"><label for="amMobile">Mobile</label><input id="amMobile" value="${esc(row.mobile||'')}"></div>
         <div class="modal-field"><label for="amEmail">Email</label><input id="amEmail" value="${esc(row.email||'')}"></div>
@@ -2273,7 +2367,6 @@ function openAttendantModal(index,prefillCong){
     </div>
     <div class="modal-foot">
       <div class="left check-row">
-        <label><input type="checkbox" id="amActive" ${row.active!==false?'checked':''}> active</label>
         <span class="mini"><span class="kbd">Ctrl</span>+<span class="kbd">Enter</span> save</span>
       </div>
       ${isNew?'':`<button class="danger small-btn" onclick="deleteFromModal(${index})">Delete</button>`}
@@ -2326,14 +2419,15 @@ function saveAttendantModal(addAnother){
   const congVal=v('amCong')==='__new__'?'':v('amCong');
   const isSister=!!el('amSister')?.checked;
   const prev=attModalIndex===null?{}:state.attendants[attModalIndex]||{};
-  const conf=!!el('amConfirmed')?.checked;
+  const stSel=el('amStatus')?.value||'listed';
   const obj={id:v('amId'),name,firstName:first,congregation:congVal,
     privilege:isSister?'Publisher':el('amPriv').value,sister:isSister,
-    confirmed:conf,confirmedAt:conf?(prev.confirmedAt||new Date().toISOString()):'',
-    mobile:v('amMobile'),email:v('amEmail'),jwpub:v('amJwpub'),active:!!el('amActive').checked,
+    status:stSel,statusAt:stSel===prev.status?(prev.statusAt||''):new Date().toISOString(),
+    mobile:v('amMobile'),email:v('amEmail'),jwpub:v('amJwpub'),
     teams:picks('teams'),roles:picks('roles'),shifts:picks('shifts'),customTags:custom,
     flags:v('amFlags'),remarks:v('amRemarks')};
-  if(!obj.confirmed&&!(prev.shifts||[]).length&&obj.shifts.length){obj.confirmed=true;obj.confirmedAt=new Date().toISOString();}
+  /* first possible shifts or a main team entered while still listed/asked = he said yes */
+  if((obj.status==='listed'||obj.status==='asked')&&((!(prev.shifts||[]).length&&obj.shifts.length)||obj.teams.some(t=>MAIN_TEAMS.some(m=>m.key===t)))){obj.status='yes';obj.statusAt=new Date().toISOString();}
   if(attModalIndex===null){
     obj.id=normId(obj.id);
     const clash=state.attendants.some(a=>String(a.id)===String(obj.id));
@@ -2362,16 +2456,16 @@ function deleteFromModal(index){
 }
 
 /* ══════════ PRINT LIST ══════════
-   ✔ = he is available (active)   A = he answered himself   → "who do I have to chase?" */
+   by status → "who do I have to chase?" */
 let printOpts={mode:'waiting',cong:'__all__',sort:'name',mobile:true,mail:true,shifts:true,teams:false,remarks:false,notes:true,landscape:false};
 let printCleanupTimer=null;
 
 function printSelection(o){
   let list=state.attendants.filter(a=>{
     if(o.cong!=='__all__'&&!matchCong(a.congregation,o.cong))return false;
-    const active=a.active!==false;
-    if(o.mode==='waiting')return active&&!a.confirmed;
-    if(o.mode==='available')return active;
+    if(o.mode==='waiting')return a.status==='asked';
+    if(o.mode==='notasked')return a.status==='listed';
+    if(o.mode==='available')return a.status!=='no';
     return true;
   });
   if(o.sort==='cong'){
@@ -2381,10 +2475,10 @@ function printSelection(o){
   return list;
 }
 function printOverall(){
-  const act=state.attendants.filter(a=>a.active!==false);
-  const replied=act.filter(a=>a.confirmed).length;
-  return{available:act.length,replied,waiting:act.length-replied};
+  const at=state.attendants,n=k=>at.filter(a=>a.status===k).length;
+  return{listed:n('listed'),asked:n('asked'),yes:n('yes'),no:n('no')};
 }
+function overallLine(ov){return`${ov.listed} listed · <b>${ov.asked} asked, waiting</b> · ${ov.yes} yes · ${ov.no} no`;}
 function readPrintOpts(){
   const mode=(document.querySelector('#printModal input[name="prMode"]:checked')||{}).value||'waiting';
   const chk=id=>!!el(id)?.checked;
@@ -2398,8 +2492,8 @@ function updatePrintPreview(){
   const box=el('prCount');
   box.innerHTML=list.length
     ?`<b>${list.length}</b> ${list.length===1?'person':'people'} will be printed.<br>
-       <span class="mini">Overall: ${ov.available} available (✔) · ${ov.replied} answered (A) · <b>${ov.waiting} still waiting</b></span>`
-    :`<b>Nothing matches these settings.</b><br><span class="mini">Overall: ${ov.available} available (✔) · ${ov.replied} answered (A) · ${ov.waiting} still waiting</span>`;
+       <span class="mini">Overall: ${overallLine(ov)}</span>`
+    :`<b>Nothing matches these settings.</b><br><span class="mini">Overall: ${overallLine(ov)}</span>`;
   const b=el('prGo');if(b){b.disabled=!list.length;b.style.opacity=list.length?'':'.45';}
 }
 function openPrintModal(){
@@ -2419,9 +2513,10 @@ function openPrintModal(){
       <div>
         <div class="modal-sub">Who</div>
         <div style="display:grid;gap:7px">
-          ${radio('waiting','Follow-up list: available, no answer yet','✔ yes, A no – the people your assistant has to chase')}
-          ${radio('available','Everyone available, with answer status','All with ✔, A filled in for those who answered')}
-          ${radio('all','Everyone, including inactive','Complete list, inactive ones marked with –')}
+          ${radio('waiting','Follow-up list: asked, no answer yet','Status ✉ Asked – the people your assistant has to chase')}
+          ${radio('notasked','Not asked yet','Status ○ Listed – you still have to write to them')}
+          ${radio('available','Everyone except No','With their status')}
+          ${radio('all','Everyone','Complete list with status')}
         </div>
       </div>
       <div class="modal-grid">
@@ -2437,7 +2532,7 @@ function openPrintModal(){
           </select></div>
       </div>
       <div>
-        <div class="modal-sub">Columns (Name, ✔ and A are always printed)</div>
+        <div class="modal-sub">Columns (Name and Status are always printed)</div>
         <div class="check-row">
           ${cb('prMobile','Mobile',o.mobile)}${cb('prMail','JWPub / Email',o.mail)}${cb('prShifts','Possible shifts',o.shifts)}${cb('prTeams','Teams',o.teams)}
           ${cb('prRemarks','Remarks',o.remarks)}${cb('prNotes','Empty notes column',o.notes)}${cb('prLand','Landscape',o.landscape)}
@@ -2454,7 +2549,7 @@ function openPrintModal(){
 }
 function buildPrintSheetHtml(o,list){
   const ov=printOverall();
-  const titles={waiting:'Follow-up list – waiting for answer',available:'Available attendants – answer status',all:'All attendants'};
+  const titles={waiting:'Follow-up list – waiting for answer',notasked:'Not asked yet',available:'Attendants – status',all:'All attendants'};
   const when=new Date().toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'});
   const event=[el('eventName')?.value,el('eventDate')?.value].filter(Boolean).join(' – ');
   const grouped=o.sort==='cong';
@@ -2462,8 +2557,7 @@ function buildPrintSheetHtml(o,list){
     {h:'ID',cls:'id',f:a=>esc(a.id||'')},
     {h:'Name',f:a=>esc(dispName(a))+(a.sister?'<span class="ps-sr">Sr.</span>':'')},
     ...(grouped?[]:[{h:'Congregation',f:a=>esc(shortCong(a.congregation)||a.congregation||'')}]),
-    {h:'✔',cls:'c',f:a=>a.active!==false?'✔':'–'},
-    {h:'A',cls:'c',f:a=>a.confirmed?'✔':'☐'},
+    {h:'Status',f:a=>{const d=STATUS_DEFS[statusView(a)];return esc(d.ic+' '+d.label);}},
     ...(o.mobile?[{h:'Mobile',f:a=>esc(a.mobile||'')}]:[]),
     ...(o.mail?[{h:'JWPub / Email',f:a=>[a.jwpub,a.email].filter(Boolean).map(esc).join('<br>')}]:[]),
     ...(o.shifts?[{h:'Possible shifts',f:a=>esc(SHIFTS.filter(x=>(a.shifts||[]).includes(x.key)).map(x=>x.label).join(', '))}]:[]),
@@ -2482,9 +2576,9 @@ function buildPrintSheetHtml(o,list){
   });
   return`<div class="ps-head"><h1 class="ps-title">${esc(titles[o.mode])}</h1>
       <div class="ps-meta">${esc(state.meta.eventType||'')}${event?' · '+esc(event):''} · printed ${esc(when)}${o.cong!=='__all__'?' · '+esc(o.cong):''}</div></div>
-    <div class="ps-sum">${list.length} on this list &nbsp;|&nbsp; overall: ${ov.available} available (✔) · ${ov.replied} answered (A) · ${ov.waiting} still waiting</div>
+    <div class="ps-sum">${list.length} on this list &nbsp;|&nbsp; overall: ${overallLine(ov)}</div>
     <table class="ps-table"><thead><tr>${cols.map(c=>`<th class="${c.cls||''}">${c.h}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table>
-    <div class="ps-foot">✔ = available (inactive: –) · A = has answered himself (☐ = still open)</div>`;
+    <div class="ps-foot">○ Listed = not asked yet · ✉ Asked = waiting for answer · ✓ Yes · ✕ No · ★ Planned = on a team</div>`;
 }
 function cleanupPrintSheet(){
   clearTimeout(printCleanupTimer);
@@ -3002,7 +3096,7 @@ function doAttImport(){
       newCongs++;
     }
     state.attendants.push(normalizeAttendant({...a,id:String(++maxId),
-      active:true,confirmed:false,confirmedAt:'',teams:[],roles:[],shifts:[],customTags:[],otherDepartment:false}));
+      status:'listed',statusAt:'',teams:[],roles:[],shifts:[],customTags:[],otherDepartment:false}));
   });
   if(newCongs)sortCongregations();
   saveState();closeOverlay('xiAttModal');
@@ -3110,21 +3204,23 @@ function undoDelete(){
 
 /* ══════════ NEEDS ATTENTION ══════════ */
 function missingSets(){
-  const noTeam=[],noShift=[],noId=[],noMail=[],waitingReply=[];
+  const noTeam=[],noShift=[],noId=[],noMail=[],waitingReply=[],notAsked=[];
   state.attendants.forEach((a,i)=>{
     if(!String(a.id||'').trim())noId.push(i);
-    if(a.active===false)return;
-    if(!isPlanned(a))noTeam.push(i);
-    if(!(a.shifts||[]).length)noShift.push(i);
-    if(!a.confirmed)waitingReply.push(i);
+    if(a.status==='no')return;
+    if(a.status==='listed')notAsked.push(i);
+    if(a.status==='asked')waitingReply.push(i);
+    if(a.status==='yes'&&!isPlanned(a))noTeam.push(i);
+    if(a.status==='yes'&&!(a.shifts||[]).length)noShift.push(i);
   });
   state.congregations.forEach((c,i)=>{if(!String(c.jwpub||'').trim())noMail.push(i);});
-  return{waitingReply,noTeam,noShift,noId,noMail};
+  return{notAsked,waitingReply,noTeam,noShift,noId,noMail};
 }
 const MISS_DEFS={
-  waitingReply:{title:'Waiting for his reply',  sub:'available, no answer yet',clear:'Everybody available has answered'},
-  noTeam :{title:'Not planned yet',     sub:'active, none of the 4 main teams',clear:'Every active attendant is on one of the 4 main teams'},
-  noShift:{title:'No shift set',       sub:'active attendants',        clear:'All active attendants have a shift'},
+  notAsked:{title:'Not asked yet',  sub:'○ Listed – write to them',clear:'Everybody listed has been asked'},
+  waitingReply:{title:'Waiting for his answer',  sub:'✉ Asked, no answer yet',clear:'Everybody you asked has answered'},
+  noTeam :{title:'Said yes, not planned', sub:'✓ Yes, none of the 4 main teams',clear:'Everyone who said yes is planned'},
+  noShift:{title:'No possible shift',  sub:'✓ Yes, no possible shift set',clear:'Everyone who said yes has a possible shift'},
   noId   :{title:'No ID',              sub:'attendants',               clear:'Every attendant has an ID'},
   noMail :{title:'No coordinator mail',sub:'congregations / groups',   clear:'Every congregation has a coordinator mail'}
 };
@@ -3140,6 +3236,7 @@ function renderMissingCard(){
   }).join('');
 }
 function openMissingModal(key){
+  window._missKey=key;
   const sets=missingSets(),list=sets[key]||[],d=MISS_DEFS[key];
   const rows=list.map(i=>{
     if(key==='noMail'){
@@ -3149,11 +3246,9 @@ function openMissingModal(key){
         <button class="secondary small-btn" onclick="focusCongRow(${i})">Go to row</button></div>`;
     }
     const a=state.attendants[i];
-    const dots=(key==='waitingReply')?`<div class="conf-cell">
-        <div class="cdot a ${a.confirmed?'on':''}" onclick="toggleApproval(${i},'confirmed');openMissingModal('${key}')" title="He answered">A</div>
-      </div>`:'';
+    const dots=`<div class="st-cell">${statusPill(a,i)}</div>`;
     return`<div class="miss-row"><div class="grow"><b>${esc(dispName(a))}</b>
-      <div class="sub">${esc(shortCong(a.congregation)||'no congregation')} · ${esc(a.privilege||'')}${a.active===false?' · inactive':''}</div></div>
+      <div class="sub">${esc(shortCong(a.congregation)||'no congregation')} · ${esc(a.privilege||'')}</div></div>
       ${dots}
       <button class="secondary small-btn" onclick="closeOverlay('missModal');openAttendantModal(${i})">✎ Fix</button></div>`;
   }).join('');
