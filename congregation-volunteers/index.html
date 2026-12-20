@@ -1352,7 +1352,7 @@
 </div>
 </main>
 <footer>
-<div>Made with Love © – Volunteers list v 2.6.3</div>
+<div>Made with Love © – Volunteers list v 2.6.4</div>
 <div class="footerStorage"><button class="privLink" id="privFootBtn" type="button">🔒 <span id="privFootLbl">Data protection &amp; use</span></button> · <span id="storageLbl">Stored locally in this browser</span></div>
 </footer>
 <!-- Get started (shown when the list is empty; placed before the help modal so help opens on top) -->
@@ -1610,6 +1610,7 @@
       deleted: "Deleted ✔",
       exported: "Exported JSON ✔",
       exportedCsv: "Exported CSV ✔",
+      exportedCsvFiltered: "Exported {n} volunteers (filtered) ✔",
       imported: "Imported {n} ✔",
       cleared: "Cleared ✔",
       noPhone: "No phone number",
@@ -1687,6 +1688,7 @@
       deleted: "Gelöscht ✔",
       exported: "JSON exportiert ✔",
       exportedCsv: "CSV exportiert ✔",
+      exportedCsvFiltered: "{n} Freiwillige exportiert (gefiltert) ✔",
       imported: "{n} importiert ✔",
       cleared: "Geleert ✔",
       noPhone: "Keine Telefonnummer",
@@ -1902,6 +1904,22 @@
     return hay.includes(q);
   }
 
+  // v2.6.4: filter state shared by CSV export and print heading
+  function filterActive(){
+    return !!(activeFlags.size || normalize(search.value) || (currentGroup() === "Brothers" && privFilter.value));
+  }
+  function filterLabel(){
+    const g = currentGroup();
+    const parts = [];
+    if(g === "Brothers" && privFilter.value){
+      parts.push(t(privFilter.value === "Elder" ? "elder" : privFilter.value === "MS" ? "ms" : "publisher"));
+    }
+    const names = { exemplary: t("exemplary"), single: t("single"), familyHead: t("familyHead"),
+                    smallChildren: t("smallChildren"), medicalExperience: t("firstAidShort") };
+    for(const f of activeFlags) parts.push(names[f] || f);
+    return parts.join(" · ");
+  }
+
   function getById(id){ return data.find(x => x.id === id); }
 
   function setHeaderState(){
@@ -2071,6 +2089,10 @@
     setHeaderState();
     renderChips();
     renderStats();
+    {
+      const lbl = filterLabel();
+      printGroup.textContent = (currentGroup() === "Brothers" ? t("brothers") : t("sisters")) + (lbl ? " – " + lbl : "");
+    }
 
     // appointed brothers are exemplary
     for(const v of data){
@@ -2373,7 +2395,9 @@
       t("single"), t("familyHead"), t("smallChildren"), t("firstAidShort"),
       t("csvNotes")
     ];
-    const rows = sorted(data).map(v => [
+    const filteredExport = filterActive();
+    const src = filteredExport ? sorted(data.filter(v => matches(v))) : sorted(data);
+    const rows = src.map(v => [
       v.group === "Sisters" ? t("sisters") : t("brothers"),
       v.name || "",
       v.group === "Brothers" ? t(v.privilege === "Elder" ? "elder" : v.privilege === "MS" ? "ms" : "publisher") : "",
@@ -2387,10 +2411,14 @@
     const blob = new Blob([csv], {type:"text/csv;charset=utf-8"});
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = `volunteers_list_${new Date().toISOString().slice(0,10)}.csv`;
+    const slug = filteredExport
+      ? "_" + (currentGroup() === "Brothers" ? "brothers" : "sisters") +
+        (activeFlags.has("medicalExperience") ? "_first-aid" : "_filtered")
+      : "";
+    a.download = `volunteers_list${slug}_${new Date().toISOString().slice(0,10)}.csv`;
     a.click();
     URL.revokeObjectURL(a.href);
-    toast(t("exportedCsv"));
+    toast(filteredExport ? t("exportedCsvFiltered",{n: rows.length}) : t("exportedCsv"));
   });
 
   const importFile = $("importFile");
