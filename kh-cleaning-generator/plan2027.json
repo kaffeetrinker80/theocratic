@@ -14,8 +14,8 @@
     },
     {
       "date": "2027-01-16",
-      "versammlungId": "4.0",
-      "versammlungName": "Englisch",
+      "versammlungId": "5.0",
+      "versammlungName": "Neusäß-Süd",
       "hinweise": "Fensterreinigung; 2. Ausweichtermin"
     },
     {
@@ -44,8 +44,8 @@
     },
     {
       "date": "2027-02-20",
-      "versammlungId": "5.0",
-      "versammlungName": "Neusäß-Süd",
+      "versammlungId": "4.0",
+      "versammlungName": "Englisch",
       "hinweise": ""
     },
     {
@@ -359,8 +359,8 @@
       "name": "Italienisch",
       "groups": 3,
       "color": "#ece3a7",
-      "contact": "Paolo Lorusso",
-      "email": "lorussopaolo63@gmail.com"
+      "contact": "Vito Matera",
+      "email": "vitomatera@hotmail.de"
     },
     {
       "id": "7.0",
@@ -442,8 +442,8 @@
       },
       {
         "date": "2027-01-16",
-        "versammlungId": "4.0",
-        "versammlungName": "Englisch",
+        "versammlungId": "5.0",
+        "versammlungName": "Neusäß-Süd",
         "hinweise": "Fensterreinigung; 2. Ausweichtermin"
       },
       {
@@ -472,8 +472,8 @@
       },
       {
         "date": "2027-02-20",
-        "versammlungId": "5.0",
-        "versammlungName": "Neusäß-Süd",
+        "versammlungId": "4.0",
+        "versammlungName": "Englisch",
         "hinweise": ""
       },
       {
@@ -749,7 +749,7 @@
     "location": "Hirblinger Str. 99, 86156 Augsburg"
   },
   "appVersion": "2.4.4-planner",
-  "exportDate": "2026-12-16T06:51:35.371Z",
-  "exportTimestampGerman": "16.12.2026 07:51:35",
+  "exportDate": "2026-12-21T20:08:43.785Z",
+  "exportTimestampGerman": "21.12.2026 21:08:43",
   "exportYear": 2027
 }
