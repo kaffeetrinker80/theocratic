@@ -133,12 +133,24 @@ label.f{ font-size:11px; color:var(--muted); display:block; margin-bottom:3px; f
 .sidebar .congcard select{ border-color:var(--pick,#0d9488); }
 /* Jahresauswahl in der Seitenleiste hervorheben (nur Bedienoberfläche, nicht das Blatt) */
 .sidebar select#year{ font-size:16px; font-weight:800; color:var(--teal-d); background-color:var(--teal-s); border:1.5px solid var(--teal); font-variant-numeric:tabular-nums; }
+.swatches{ display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; }
+.swatch{ width:24px; height:24px; padding:0; border:2px solid #fff; border-radius:50%; box-shadow:0 0 0 1px #c9d3dd; cursor:pointer; }
+.swatch.on{ box-shadow:0 0 0 2px var(--ink); }
+.swatch.first-own{ margin-left:6px; }
+.codeline{ display:grid; grid-template-columns:34px minmax(0,1fr) auto auto; gap:6px; margin-top:8px; }
+.codeline input[type=color]{ width:34px; height:33px; padding:2px; cursor:pointer; }
+.codeline input[type=text]{ font-family:ui-monospace,Consolas,monospace; }
+.codeline input.bad{ border-color:#b91c1c; outline:1px solid #b91c1c; }
+.codeline .btn{ width:auto; font-size:12px; padding:6px 8px; white-space:nowrap; }
+.codeline .btn:disabled{ opacity:.45; cursor:default; }
+.hexbtn{ font-family:ui-monospace,Consolas,monospace; font-size:10.5px; padding:5px 0; border-radius:7px; border:1px solid var(--edge); background:#fff; color:var(--muted); cursor:pointer; }
+.hexbtn:hover{ background:#f0f4f8; color:var(--ink); }
 .conghint{ font-size:11px; color:var(--muted); line-height:1.45; margin-top:6px; }
 
 .switch{ display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--ink); }
 .switch input{ width:auto; accent-color:var(--teal); }
 
-.congrow{ display:grid; grid-template-columns:34px 1fr 74px; gap:7px; align-items:center; margin-bottom:6px; }
+.congrow{ display:grid; grid-template-columns:34px minmax(0,1fr) 62px 56px; gap:7px; align-items:center; margin-bottom:6px; }
 .congrow input[type=color]{ width:34px; height:30px; padding:2px; border-radius:8px; }
 .congrow .nm{ font-size:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .congrow select{ font-size:11.5px; padding:5px 4px; }
@@ -229,7 +241,7 @@ label.f{ font-size:11px; color:var(--muted); display:block; margin-bottom:3px; f
 <div class="app">
 <aside class="sidebar noprint">
   <div class="brand">
-    <div class="dot"></div><b>Reinigungsplan</b><span class="badge">v2.6</span>
+    <div class="dot"></div><b>Reinigungsplan</b><span class="badge">v2.7</span>
     <select class="langpick" id="uiLang" aria-label="Sprache"></select>
     <button class="helpdot" id="helpBtn" aria-label="Hilfe" title="Hilfe">?</button>
     <button class="navclose" id="navClose" aria-label="Menü schließen">✕</button>
@@ -244,6 +256,8 @@ label.f{ font-size:11px; color:var(--muted); display:block; margin-bottom:3px; f
       <div id="congPick" class="congcard">
         <label class="f" data-i="congregation">Versammlung</label>
         <div class="congsel"><i id="congDot"></i><select id="cong" class="notranslate" translate="no"></select></div>
+        <div class="swatches" id="swatches"></div>
+        <div class="codeline"><input type="color" id="colorPick" aria-label="Farbe" /><input type="text" id="colorHex" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Farbcode" /><button class="btn" id="colorCopy" data-i="copyCode">Kopieren</button><button class="btn" id="colorFav">☆</button></div>
         <div class="conghint" data-i="congPickHint">Hier die Versammlung umstellen. Sprache und Farbe wechseln automatisch mit.</div>
       </div>
       <div><label class="f" data-i="year">Jahr</label><select id="year"></select></div>
@@ -316,8 +330,8 @@ label.f{ font-size:11px; color:var(--muted); display:block; margin-bottom:3px; f
 <main class="main">
   <div class="sheetwrap notranslate" id="sheetWrap" translate="no"></div>
   <div class="printstack notranslate" id="printStack" translate="no"></div>
-  <div class="love noprint notranslate" translate="no">Reinigungsplan Generator · V2.6 · Made with Love ©
-    · <a href="mailto:cryptopower@outlook.de?subject=Feedback%3A%20Reinigungsplan%20Generator%20V2.6">✉ Feedback</a>
+  <div class="love noprint notranslate" translate="no">Reinigungsplan Generator · V2.7 · Made with Love ©
+    · <a href="mailto:cryptopower@outlook.de?subject=Feedback%3A%20Reinigungsplan%20Generator%20V2.7">✉ Feedback</a>
   </div>
 </main>
 </div>
@@ -396,6 +410,7 @@ de:{
   congTitleEdit:'Versammlungsname in Kopf und Fuß', congTitleHint:'Nur für Kopfzeile und Fußzeile. Der Name im Plan bleibt unverändert.',
   noteL:'Linke Spalte', noteR:'Rechte Spalte', resetNotes:'Standardtext dieser Sprache',
   notesHint:'Eine Zeile vor einem Aufzählungspunkt wird als Überschrift fett unterstrichen.',
+  copyCode:'Kopieren', copied:'Kopiert ✓', favTitle:'Als Favorit merken / entfernen',
   resetColors:'Standardfarben', congsHint:'Die Sprache wird aus dem Namen erkannt und kann hier überschrieben werden.',
   printOne:'Aktuelles Blatt drucken', printAll:'Alle Blätter drucken',
   printHint:'„Alle Blätter“ druckt den Foyer-Aushang plus je ein Blatt pro Versammlung in deren Sprache.',
@@ -472,6 +487,7 @@ en:{
   congTitleEdit:'Congregation name in header and footer', congTitleHint:'Only for the header and footer. The name in the schedule stays unchanged.',
   noteL:'Left column', noteR:'Right column', resetNotes:'Default text for this language',
   notesHint:'A line before a bullet point is shown as a bold underlined heading.',
+  copyCode:'Copy', copied:'Copied ✓', favTitle:'Add / remove favourite',
   resetColors:'Default colours', congsHint:'The language is detected from the name and can be overridden here.',
   printOne:'Print current sheet', printAll:'Print all sheets',
   printHint:'“Print all” prints the foyer notice plus one sheet per congregation in its language.',
@@ -548,6 +564,7 @@ it:{
   congTitleEdit:'Nome della congregazione in intestazione e piè di pagina', congTitleHint:'Solo per intestazione e piè di pagina. Il nome nel piano resta invariato.',
   noteL:'Colonna sinistra', noteR:'Colonna destra', resetNotes:'Testo predefinito di questa lingua',
   notesHint:'Una riga prima di un elenco puntato diventa un titolo in grassetto sottolineato.',
+  copyCode:'Copia', copied:'Copiato ✓', favTitle:'Aggiungi / rimuovi preferito',
   resetColors:'Colori predefiniti', congsHint:'La lingua viene riconosciuta dal nome e può essere modificata qui.',
   printOne:'Stampa il foglio attuale', printAll:'Stampa tutti i fogli',
   printHint:'“Stampa tutti” stampa l’avviso per l’atrio più un foglio per ogni congregazione nella sua lingua.',
@@ -624,6 +641,7 @@ ru:{
   congTitleEdit:'Название собрания в шапке и подвале', congTitleHint:'Только для шапки и подвала. Название в графике остаётся прежним.',
   noteL:'Левая колонка', noteR:'Правая колонка', resetNotes:'Текст по умолчанию для этого языка',
   notesHint:'Строка перед маркированным списком выделяется жирным с подчёркиванием.',
+  copyCode:'Копир.', copied:'Готово ✓', favTitle:'Добавить / убрать из избранного',
   resetColors:'Цвета по умолчанию', congsHint:'Язык определяется по названию и может быть изменён здесь.',
   printOne:'Печать текущего листа', printAll:'Печать всех листов',
   printHint:'«Печать всех» печатает объявление для фойе и по одному листу на каждое собрание на его языке.',
@@ -700,6 +718,7 @@ sh:{
   congTitleEdit:'Naziv skupštine u zaglavlju i podnožju', congTitleHint:'Samo za zaglavlje i podnožje. Naziv u rasporedu ostaje nepromijenjen.',
   noteL:'Lijevi stupac', noteR:'Desni stupac', resetNotes:'Zadani tekst ovog jezika',
   notesHint:'Redak ispred natuknice prikazuje se kao podebljani podvučeni naslov.',
+  copyCode:'Kopiraj', copied:'Kopirano ✓', favTitle:'Dodaj / ukloni favorit',
   resetColors:'Zadane boje', congsHint:'Jezik se prepoznaje iz naziva i ovdje se može promijeniti.',
   printOne:'Ispiši trenutni list', printAll:'Ispiši sve listove',
   printHint:'„Ispiši sve“ ispisuje obavijest za predvorje i po jedan list za svaku skupštinu na njezinu jeziku.',
@@ -758,6 +777,26 @@ const NOTE_TRANSLATIONS = {
   sh:{ 'Fensterreinigung':'Čišćenje prozora','1. Ausweichtermin':'1. rezervni termin','2. Ausweichtermin':'2. rezervni termin',
        'Müllcheck Garten / Parkplatz':'Provjera smeća: vrt / parkiralište','Garten: Laub entfernen':'Vrt: ukloniti lišće' }
 };
+
+/* ==================== Gemeinsame Planfarben ====================
+   Dieser Block ist im Intermediate Cleaning Planner und im Cleaning Plan
+   Generator identisch. Eigene Favoriten liegen unter FAV_KEY und erscheinen
+   im selben Browser in beiden Tools.                                      */
+const PLAN_COLORS=['#1F4F7A','#3E6A8F','#1F6F78','#4A6B4E','#85601A','#96503A','#8A3F5C','#6A4F8C'];
+const FAV_KEY='kh_plan_fav_colors', FAV_MAX=8;
+function normHex(v){ let s=String(v==null?'':v).trim().replace(/^#/,''); if(/^[0-9a-f]{3}$/i.test(s)) s=s.replace(/./g,'$&$&'); return /^[0-9a-f]{6}$/i.test(s)?'#'+s.toUpperCase():''; }
+function loadFavs(){ try{ const a=JSON.parse(localStorage.getItem(FAV_KEY)||'[]'); return Array.isArray(a)?[...new Set(a.map(normHex).filter(Boolean))].slice(0,FAV_MAX):[]; }catch(e){ return []; } }
+function toggleFav(hex){ hex=normHex(hex); if(!hex) return; let a=loadFavs(); a=a.includes(hex)?a.filter(x=>x!==hex):[...a,hex].slice(-FAV_MAX); try{ localStorage.setItem(FAV_KEY,JSON.stringify(a)); }catch(e){} }
+async function copyText(txt){
+  try{ await navigator.clipboard.writeText(txt); return true; }catch(e){}
+  const ta=document.createElement('textarea'); ta.value=txt; ta.style.cssText='position:fixed;opacity:0'; document.body.appendChild(ta); ta.select();
+  let ok=false; try{ ok=document.execCommand('copy'); }catch(e){} ta.remove(); return ok;
+}
+async function copyWithFeedback(btn,txt,done){ if(btn.dataset.busy) return; const old=btn.textContent; if(await copyText(txt)){ btn.dataset.busy='1'; btn.textContent=done; setTimeout(()=>{ btn.textContent=old; delete btn.dataset.busy; },1200); } }
+function fillSwatches(box,current,onPick){
+  box.innerHTML=''; const own=loadFavs().filter(c=>!PLAN_COLORS.includes(c));
+  [...PLAN_COLORS,...own].forEach((c,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='swatch'+(c===normHex(current)?' on':'')+(i===PLAN_COLORS.length?' first-own':''); b.style.background=c; b.title=c; b.setAttribute('aria-label',c); b.addEventListener('click',()=>onPick(c)); box.appendChild(b); });
+}
 
 const PALETTE = ['#0d9488','#2563eb','#c2410c','#7c3aed','#be123c','#15803d','#a16207','#0369a1','#9333ea','#b91c1c'];
 
@@ -1254,6 +1293,20 @@ function fillSelectors(){
   const dl=$('taskList'); dl.innerHTML='';
   state.tasks.forEach(n=>{ const o=document.createElement('option'); o.value=translateNote(n,state.lang); dl.appendChild(o); });
 }
+/* Planfarbe der gewählten Versammlung: Favoriten, Farbcode, Kopieren */
+function renderColorTools(){
+  const c=normHex(colorOf(state.selectedCong)), fav=loadFavs().includes(c);
+  $('congPick').style.setProperty('--pick', state.mode==='cong'?c:'#94a3b8');
+  $('congPick').style.setProperty('--pickTint', tintOf(state.mode==='cong'?c:'#94a3b8',.10));
+  $('colorPick').value=c.toLowerCase(); $('colorHex').value=c; $('colorHex').classList.remove('bad');
+  $('colorFav').textContent=fav?'★':'☆'; $('colorFav').title=t().favTitle; $('colorFav').setAttribute('aria-label',t().favTitle);
+  $('colorFav').disabled=PLAN_COLORS.includes(c);
+  fillSwatches($('swatches'), c, v=>setCongColor(state.selectedCong,v));
+}
+function setCongColor(id,v){
+  const c=normHex(v); if(!c || !congById(id)) return;
+  state.colors[id]=c; save(); renderColorTools(); renderCongList(); renderStats(); renderSheet();
+}
 /* Sprachwahl im Startdialog */
 function renderLangRow(){
   const box=$('langRow'); box.innerHTML='';
@@ -1270,7 +1323,9 @@ function renderCongList(){
   state.congregations.forEach(c=>{
     const row=document.createElement('div'); row.className='congrow';
     const col=document.createElement('input'); col.type='color'; col.value=colorOf(c.id);
-    col.addEventListener('input',()=>{ state.colors[c.id]=col.value; save(); renderSheet(); renderStats(); });
+    const hx=document.createElement('button'); hx.type='button'; hx.className='hexbtn'; hx.textContent=normHex(colorOf(c.id)); hx.title=t().copyCode;
+    hx.addEventListener('click',()=>copyWithFeedback(hx,normHex(colorOf(c.id)),'✓'));
+    col.addEventListener('input',()=>{ state.colors[c.id]=col.value; hx.textContent=normHex(col.value); save(); renderSheet(); renderStats(); renderColorTools(); });
     const nm=document.createElement('div'); nm.className='nm'; nm.textContent=c.name; nm.title=c.name;
     const ls=document.createElement('select');
     LANGS.forEach(l=>{ const o=document.createElement('option'); o.value=l.code; o.textContent=l.code.toUpperCase(); if(l.code===langOf(c.id)) o.selected=true; ls.appendChild(o); });
@@ -1278,7 +1333,7 @@ function renderCongList(){
       state.langByCong[c.id]=ls.value; save();
       if(state.mode==='cong' && String(c.id)===String(state.selectedCong)){ syncLangToMode(); renderAll(); }
     });
-    row.append(col,nm,ls); box.appendChild(row);
+    row.append(col,nm,hx,ls); box.appendChild(row);
   });
 }
 function renderStats(){
@@ -1296,7 +1351,7 @@ function renderStats(){
   msg.className = open?'warn':'ok';
   msg.textContent = open ? t().statOpen(open) : t().statAll;
 }
-function renderAll(){ applyTexts(); fillSelectors(); renderLangRow(); renderCongList(); renderStats(); renderSheet(); }
+function renderAll(){ applyTexts(); fillSelectors(); renderColorTools(); renderLangRow(); renderCongList(); renderStats(); renderSheet(); }
 
 /* Sprache an Modus/Versammlung koppeln (wie in v2.2) */
 function syncLangToMode(){
@@ -1304,6 +1359,11 @@ function syncLangToMode(){
 }
 
 /* ==================== Events ==================== */
+$('colorPick').addEventListener('input',e=>setCongColor(state.selectedCong,e.target.value));
+$('colorHex').addEventListener('input',e=>e.target.classList.toggle('bad',!normHex(e.target.value)));
+$('colorHex').addEventListener('change',e=>{ if(normHex(e.target.value)) setCongColor(state.selectedCong,e.target.value); else renderColorTools(); });
+$('colorCopy').addEventListener('click',()=>copyWithFeedback($('colorCopy'),normHex(colorOf(state.selectedCong)),t().copied));
+$('colorFav').addEventListener('click',()=>{ toggleFav(colorOf(state.selectedCong)); renderColorTools(); });
 $('uiLang').addEventListener('change',e=>{ state.lang=e.target.value; save(); renderAll(); });
 $('year').addEventListener('change',async e=>{
   state.selectedYear=+e.target.value; save(); renderAll();
@@ -1342,7 +1402,7 @@ $('coordEdit').addEventListener('input',e=>{
 $('noteLeftEdit').addEventListener('input',e=>{ ensureNotes(state.lang).left=templateToHtml(e.target.value,state.lang); save(); renderSheet(); });
 $('noteRightEdit').addEventListener('input',e=>{ ensureNotes(state.lang).right=templateToHtml(e.target.value,state.lang); save(); renderSheet(); });
 $('resetNotesBtn').addEventListener('click',()=>{ const st=ensureNotes(state.lang); st.left=''; st.right=''; save(); fillSelectors(); renderSheet(); });
-$('resetColorsBtn').addEventListener('click',()=>{ state.colors={}; save(); renderCongList(); renderSheet(); renderStats(); });
+$('resetColorsBtn').addEventListener('click',()=>{ state.colors={}; save(); renderColorTools(); renderCongList(); renderSheet(); renderStats(); });
 
 $('importBtn').addEventListener('click',()=>$('import').click());
 $('import').addEventListener('change',()=>{
