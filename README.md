@@ -25,6 +25,7 @@ Browser-based tools for planning, scheduling and coordination – for congregati
 | [Congregation Notes](./congregation-notes/) | Meeting notes with child-friendly activities and glossary | DE / EN |
 | [Microphone Service](./microphoneservice-tool/) ☁️ | Microphone assignments for meetings | EN |
 | [Congregation Volunteers](./congregation-volunteers/) | Volunteer details and availability | DE / EN |
+| [Field Service Group Designer](./fsg-designer/) | Print-ready field service group lists from NWS exports | DE |
 | [PTC Tool](./ptc-tool/) | Public talks, speakers and outlines | EN |
 
 ### Kingdom Hall
