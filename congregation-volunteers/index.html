@@ -467,6 +467,8 @@
       padding: 6px 0 2px;
     }
 
+    .rowBottom.brothers .checks{ gap:6px; }
+
     .mono{ font-family: var(--mono); font-size:12.5px; }
     .field{ min-width:0; }
     .field .input, .field select{ width:100%; min-width:0; }
@@ -845,6 +847,54 @@
         border:none !important;
         box-shadow:none !important;
       }
+    }
+
+    /* ===== v2.7.0: Planfarbe – färbt Kopfbereich und Ausdruck, die Listen behalten Blau/Violett ===== */
+    :root[data-plan] header{
+      --accent:var(--plan); --accentDark:var(--plan);
+      --accentSoft:var(--planSoft); --accentLine:var(--planLine);
+      border-bottom:3px solid var(--plan);
+    }
+    :root[data-plan] .editTitle{ color:var(--plan); }
+    .colorBar{
+      margin-top:10px; padding:10px 12px; display:flex; flex-wrap:wrap; gap:9px 14px; align-items:center;
+      background:var(--panel); border:1px solid var(--stroke); border-radius:12px; font-size:12px; color:var(--muted);
+      width:fit-content; max-width:100%;
+    }
+    .colorBar[hidden]{ display:none; }
+    .colorBar .cbSet{ display:flex; flex-wrap:wrap; gap:7px; align-items:center; }
+    .colordots{ display:flex; flex-wrap:wrap; gap:6px; }
+    .colordot{ width:24px; height:24px; padding:0; border:2px solid var(--panel); border-radius:50%; box-shadow:0 0 0 1px var(--stroke2); cursor:pointer; }
+    .colordot.on{ box-shadow:0 0 0 2px var(--text); }
+    .colorBar input[type=color]{ width:34px; height:31px; padding:2px; border:1px solid var(--stroke2); border-radius:9px; background:var(--panel); cursor:pointer; }
+    .colorBar #colorHex{ width:88px; padding:6px 8px; font-family:var(--mono); }
+    .colorBar #colorHex.bad{ border-color:#be233c; box-shadow:0 0 0 1px #be233c; }
+    #colorBtn{ font-family:inherit; font-size:12px; color:var(--muted); cursor:pointer; }
+    #colorBtn i{ width:11px; height:11px; border-radius:50%; background:var(--plan, linear-gradient(90deg,#2f6fb3 50%,#7a4bb8 50%)); }
+
+    /* ===== v2.7.0: Erste-Hilfe-Liste (nur Ausdruck) ===== */
+    .faRow{ display:grid; grid-template-columns:1.35fr 1fr 1.7fr 1.35fr; gap:10px; align-items:start; overflow-wrap:anywhere; }
+    .faRow.faHead{ font-weight:700; }
+    .faRow b{ font-weight:700; }
+    .faSub{ display:block; font-size:9pt; font-weight:400; margin-top:1mm; }
+    @media print{
+      .colorBar{ display:none !important; }
+      :root[data-plan] header{ border-bottom:2px solid var(--plan) !important; }
+      :root[data-plan] .editTitle, :root[data-plan] .printGroup{ color:var(--plan) !important; }
+      :root[data-plan] .groupHeadRow td{ color:var(--plan) !important; border-bottom-color:var(--plan) !important; }
+      body.printFA table{ font-size:10.5pt !important; }
+      body.printFA .faRow{ line-height:1.35; padding:.6mm 0; color:#000; }
+      body.printFA .faHead{ font-size:9pt; }
+      body.printFA .groupHeadRow.second td{ padding-top:7mm !important; }
+      body.printFA .groupHeadRow, body.printFA .faHeadRow{ break-after:avoid !important; page-break-after:avoid !important; }
+      body.printFA .groupHeadRow td{ padding-top:3mm !important; }
+      /* Druck immer dunkel auf weiß, auch wenn das dunkle Design aktiv ist; nichts anschneiden */
+      html:root[data-theme="dark"]{ --text:#000; --muted:#1f2937; --muted2:#374151; --panel:#fff; --stroke:#d1d5db; --stroke2:#cbd5e1; }
+      *{ transition:none !important; }
+      input:not([type=checkbox]), .notesLine{ border-radius:0 !important; }
+      .notesLine::placeholder{ color:transparent !important; }
+      /* Brüder: Notizen kürzer, damit Erste Hilfe mit in die Zeile passt */
+      .rowBottom.brothers .checks{ gap:5px !important; font-size:10px !important; }
     }
 
     /* --- Soft Dark Mode --- */
@@ -1278,10 +1328,16 @@
 <button class="segBtn" data-mode="dark" type="button" aria-label="Dark">&#9789;</button>
 <button class="segBtn" data-mode="light" type="button" aria-label="Light">&#9788;</button>
 </span>
+<button class="pill" id="colorBtn" type="button" aria-expanded="false" aria-controls="colorBar"><i></i><span id="colorBtnLbl">Colour</span></button>
 <select id="langSwitch" style="display:none" tabindex="-1" aria-hidden="true">
 <option value="en">EN</option>
 <option value="de">DE</option>
 </select>
+</div>
+<div class="colorBar" id="colorBar" hidden>
+<div class="cbSet"><button class="btn small" id="colorDefault" type="button">Default</button><div class="colordots" id="colorDots"></div></div>
+<div class="cbSet"><strong id="favLbl">Favourites</strong><span id="favEmpty"></span><div class="colordots" id="favDots"></div></div>
+<div class="cbSet"><input type="color" id="colorPick" aria-label="Colour"/><input class="input" id="colorHex" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Colour code"/><button class="btn small" id="colorCopy" type="button">Copy</button><button class="btn small" id="colorFav" type="button">☆</button></div>
 </div>
 <div class="printGroup" id="printGroup">Brothers</div>
 </div>
@@ -1289,6 +1345,7 @@
 <button class="btn primary" id="addBtn"><span class="plus">+</span> <span id="addBtnLbl">Add</span></button>
 <button class="btn" id="printBtn">🖨️ Print / PDF</button>
 <button class="btn" id="printBothBtn">🖨️ Print both</button>
+<button class="btn" id="printFaBtn">⛑️ Print first aid</button>
 </div>
 </div>
 </div>
@@ -1299,7 +1356,7 @@
 <button class="gTab active" data-g="Brothers" id="tabBrothers" type="button" aria-pressed="true">
 <span class="gText">
 <span class="gName" id="tabBrothersName">Brothers</span>
-<span class="gSub" id="tabBrothersSub">Privileges, standing, family</span>
+<span class="gSub" id="tabBrothersSub">Privileges, standing, family, first aid</span>
 </span>
 <span class="gCount" id="tabBrothersCount">0</span>
 </button>
@@ -1352,7 +1409,7 @@
 </div>
 </main>
 <footer>
-<div>Made with Love © – Volunteers list v 2.6.4</div>
+<div>Made with Love © – Volunteers list v 2.7.0</div>
 <div class="footerStorage"><button class="privLink" id="privFootBtn" type="button">🔒 <span id="privFootLbl">Data protection &amp; use</span></button> · <span id="storageLbl">Stored locally in this browser</span></div>
 </footer>
 <!-- Get started (shown when the list is empty; placed before the help modal so help opens on top) -->
@@ -1536,12 +1593,34 @@
   const KEY_THEME = "volunteers_list_universal_v1_theme";
   const KEY_LANG  = "volunteers_list_universal_v1_lang";
 
+  /* ==================== Gemeinsame Planfarben ====================
+     Dieser Block ist auch im Intermediate Cleaning Planner, im Cleaning Plan
+     Generator und im FSG Designer enthalten. Eigene Favoriten liegen unter FAV_KEY und erscheinen
+     im selben Browser in allen diesen Tools.                                      */
+  const PLAN_COLORS=['#1F4F7A','#3E6A8F','#1F6F78','#4A6B4E','#85601A','#96503A','#8A3F5C','#6A4F8C'];
+  const FAV_KEY='kh_plan_fav_colors', FAV_MAX=8;
+  function normHex(v){ let s=String(v==null?'':v).trim().replace(/^#/,''); if(/^[0-9a-f]{3}$/i.test(s)) s=s.replace(/./g,'$&$&'); return /^[0-9a-f]{6}$/i.test(s)?'#'+s.toUpperCase():''; }
+  function loadFavs(){ try{ const a=JSON.parse(localStorage.getItem(FAV_KEY)||'[]'); return Array.isArray(a)?[...new Set(a.map(normHex).filter(Boolean))].slice(0,FAV_MAX):[]; }catch(e){ return []; } }
+  function toggleFav(hex){ hex=normHex(hex); if(!hex) return; let a=loadFavs(); a=a.includes(hex)?a.filter(x=>x!==hex):[...a,hex].slice(-FAV_MAX); try{ localStorage.setItem(FAV_KEY,JSON.stringify(a)); }catch(e){} }
+  /* Favoriten aus einer Importdatei ergänzen; vorhandene bleiben */
+  function mergeFavs(list){ if(!Array.isArray(list)) return; const a=[...new Set([...loadFavs(),...list.map(normHex).filter(Boolean)])].slice(0,FAV_MAX); try{ localStorage.setItem(FAV_KEY,JSON.stringify(a)); }catch(e){} }
+  async function copyText(txt){
+    try{ await navigator.clipboard.writeText(txt); return true; }catch(e){}
+    const ta=document.createElement('textarea'); ta.value=txt; ta.style.cssText='position:fixed;opacity:0'; document.body.appendChild(ta); ta.select();
+    let ok=false; try{ ok=document.execCommand('copy'); }catch(e){} ta.remove(); return ok;
+  }
+  async function copyWithFeedback(btn,txt,done){ if(btn.dataset.busy) return; const old=btn.textContent; if(await copyText(txt)){ btn.dataset.busy='1'; btn.textContent=done; setTimeout(()=>{ btn.textContent=old; delete btn.dataset.busy; },1200); } }
+  function fillSwatches(box,list,current,onPick){
+    box.innerHTML=''; list.forEach(c=>{ const b=document.createElement('button'); b.type='button'; b.className='colordot'+(c===normHex(current)?' on':''); b.style.background=c; b.title=c; b.setAttribute('aria-label',c); b.addEventListener('click',()=>onPick(c)); box.appendChild(b); });
+  }
+
   let data = [];
   let cfg = { title: "Volunteers Sample-Congregation", subtitle: "Local file • printable • JSON import/export • copy + one-click call/mail" };
 
   // active quick filters (flag keys)
   const activeFlags = new Set();
   let printBoth = false;
+  let printFA = false;   // v2.7.0: Erste-Hilfe-Liste
 
   // --- i18n (EN/DE) ---
   const LANG = {
@@ -1552,7 +1631,13 @@
       eyebrow: "Volunteer roster",
       brothers: "Brothers",
       sisters: "Sisters",
-      brothersSub: "Privileges, standing, family",
+      brothersSub: "Privileges, standing, family, first aid",
+      printFa: "Print first aid",
+      printFaTitle: "Brothers and sisters marked with first aid, in one document",
+      faHeading: "First aid",
+      faHeadingSub: "First-aid course not older than 2 years",
+      faNone: "Nobody is marked with first aid yet",
+      color: "Colour", colorDefault: "Default", copyCode: "Copy", favs: "Favourites", favEmpty: "none yet – save with ☆", favTitle: "Add / remove favourite",
       sistersSub: "Standing, family, first aid",
       add: "Add",
       print: "Print / PDF",
@@ -1630,7 +1715,13 @@
       eyebrow: "Freiwilligenliste",
       brothers: "Brüder",
       sisters: "Schwestern",
-      brothersSub: "Vorrechte, Ruf, Familie",
+      brothersSub: "Vorrechte, Ruf, Familie, Erste Hilfe",
+      printFa: "Erste Hilfe drucken",
+      printFaTitle: "Brüder und Schwestern mit Erste Hilfe in einem Dokument",
+      faHeading: "Erste Hilfe",
+      faHeadingSub: "Erste-Hilfe-Kurs nicht älter als 2 Jahre",
+      faNone: "Noch niemand mit Erste Hilfe markiert",
+      color: "Farbe", colorDefault: "Standard", copyCode: "Kopieren", favs: "Favoriten", favEmpty: "noch keine – mit ☆ merken", favTitle: "Als Favorit merken / entfernen",
       sistersSub: "Ruf, Familie, Erste Hilfe",
       add: "Hinzufügen",
       print: "Drucken / PDF",
@@ -1756,6 +1847,9 @@
     set("printBothBtn", "🖨️ " + t("printBoth"));
     const pb = $("printBothBtn"); if(pb) pb.title = t("printBothTitle");
     try{ if(window.__csvLang) window.__csvLang(); }catch(e){}
+    set("printFaBtn", "⛑️ " + t("printFa")); $("printFaBtn").title = t("printFaTitle");
+    set("colorBtnLbl", t("color")); set("colorDefault", t("colorDefault")); set("colorCopy", t("copyCode"));
+    set("favLbl", t("favs")); set("favEmpty", t("favEmpty")); $("colorFav").title = t("favTitle");
     set("exportBtn", "⬇️ " + t("exportJson"));
     set("csvBtn", "📄 " + t("exportCsv"));
     set("importBtn", "⬆️ " + t("importJson"));
@@ -1802,6 +1896,7 @@
     else root.removeAttribute("data-theme");
     try{ localStorage.setItem(KEY_THEME, mode); }catch(e){}
     syncToggles();
+    applyPlanColor();
   }
   function initTheme(){
     let mode = null;
@@ -1851,6 +1946,7 @@
       }
     }catch(e){}
 
+    applyPlanColor();
     hdrTitle.textContent = cfg.title || "";
     hdrSubtitle.textContent = cfg.subtitle || "";
     document.title = (cfg.title || "Volunteers List");
@@ -1882,6 +1978,32 @@
     localStorage.setItem(KEY_CFG, JSON.stringify(cfg));
     document.title = (cfg.title || "Volunteers List");
   }
+
+  /* v2.7.0: Planfarbe ('' = Standard) */
+  function applyPlanColor(){
+    const root = document.documentElement, c = normHex(cfg.color);
+    const [cr,cg,cb] = [1,3,5].map(i => parseInt((c || "#1F4F7A").slice(i,i+2), 16));
+    if(c){
+      // im dunklen Design aufhellen, damit Schrift lesbar bleibt; der Ausdruck nimmt immer den echten Ton
+      const light = [cr,cg,cb].map(x => Math.round(x*.45 + 255*.55)).join(",");
+      const dark = root.getAttribute("data-theme") === "dark" && !window.matchMedia("print").matches && !applyPlanColor.printing;
+      root.setAttribute("data-plan", "1");
+      root.style.setProperty("--plan", dark ? `rgb(${light})` : c);
+      root.style.setProperty("--planSoft", `rgba(${cr},${cg},${cb},${dark ? .30 : .14})`);
+      root.style.setProperty("--planLine", dark ? `rgba(${light},.40)` : `rgba(${cr},${cg},${cb},.38)`);
+    }else{
+      root.removeAttribute("data-plan");
+      ["--plan","--planSoft","--planLine"].forEach(k => root.style.removeProperty(k));
+    }
+    const shown = c || PLAN_COLORS[0], favs = loadFavs();
+    $("colorPick").value = shown.toLowerCase(); $("colorHex").value = shown; $("colorHex").classList.remove("bad");
+    $("colorFav").textContent = favs.includes(shown) ? "★" : "☆";
+    $("colorDefault").classList.toggle("primary", !c);
+    fillSwatches($("colorDots"), PLAN_COLORS, c, setPlanColor);
+    fillSwatches($("favDots"), favs, c, setPlanColor);
+    $("favEmpty").hidden = favs.length > 0;
+  }
+  function setPlanColor(v){ cfg.color = normHex(v); persistCfg(); applyPlanColor(); }
 
   function currentGroup(){ return groupFilter.value; }
 
@@ -1951,7 +2073,7 @@
   function renderChips(){
     const g = currentGroup();
     const flags = (g === "Brothers")
-      ? [["exemplary", t("exemplary")], ["single", t("single")], ["familyHead", t("familyHead")], ["smallChildren", t("smallChildren")]]
+      ? [["exemplary", t("exemplary")], ["single", t("single")], ["familyHead", t("familyHead")], ["smallChildren", t("smallChildren")], ["medicalExperience", t("firstAidShort")]]
       : [["exemplary", t("exemplary")], ["single", t("single")], ["smallChildren", t("smallChildren")], ["medicalExperience", t("firstAidShort")]];
 
     // drop flags that don't exist in this group
@@ -1981,6 +2103,7 @@
           [t("statElders"), n(v => v.privilege === "Elder")],
           [t("statMS"), n(v => v.privilege === "MS")],
           [t("statPublishers"), n(v => v.privilege === "Publisher")],
+          [t("statFirstAid"), n(v => v.medicalExperience)],
           [t("statPhone"), n(v => cleanTel(v.phone).length > 4)]
         ]
       : [
@@ -2063,7 +2186,8 @@
         }
         <label><input type="checkbox" data-check="single" ${v.single ? "checked":""}/> ${t("single")}</label>
         <label><input type="checkbox" data-check="familyHead" ${v.familyHead ? "checked":""}/> <span class="lblLong">${t("familyHead")}</span></label>
-        <label><input type="checkbox" data-check="smallChildren" ${v.smallChildren ? "checked":""}/> <span class="lblLong">${t("smallChildren")}</span></label>`
+        <label><input type="checkbox" data-check="smallChildren" ${v.smallChildren ? "checked":""}/> <span class="lblLong">${t("smallChildren")}</span></label>
+        <label title="${escapeAttr(t("firstAidTitle"))}"><input type="checkbox" data-check="medicalExperience" ${v.medicalExperience ? "checked":""}/> <span class="faShort">${t("firstAidShort")}</span></label>`
       : `${standingSelect}
         <label><input type="checkbox" data-check="single" ${v.single ? "checked":""}/> ${t("single")}</label>
         <label><input type="checkbox" data-check="smallChildren" ${v.smallChildren ? "checked":""}/> <span class="lblLong">${t("smallChildren")}</span></label>
@@ -2073,12 +2197,26 @@
       <tr data-id="${escapeAttr(v.id)}">
         <td>
           ${top}
-          <div class="rowBottom">
+          <div class="rowBottom${g === "Brothers" ? " brothers" : ""}">
             <input class="notesLine" data-field="notes" value="${escapeAttr(v.notes||"")}" placeholder="${escapeAttr(t("notesPh"))}" />
             <div class="checks">${checks}</div>
           </div>
         </td>
       </tr>`;
+  }
+
+  /* v2.7.0: Erste-Hilfe-Liste – Brüder und Schwestern, unabhängig von Suche und Filter */
+  function firstAidList(g){ return sorted(data.filter(v => v.group === g && v.medicalExperience)); }
+  function firstAidHtml(){
+    const cell = (x) => `<span>${escapeHtml((x || "").trim() || "–")}</span>`;
+    const head = `<tr class="faHeadRow"><td><div class="faRow faHead"><span>${t("csvName")}</span><span>${t("csvPhone")}</span><span>${t("csvEmail")}</span><span>${t("csvNotes")}</span></div></td></tr>`;
+    let n = 0;
+    return ["Brothers","Sisters"].map(g => {
+      const list = firstAidList(g);
+      if(!list.length) return "";
+      return `<tr class="groupHeadRow${n++ ? " second" : ""}"><td>${t(g === "Brothers" ? "brothers" : "sisters")} (${list.length})</td></tr>` + head +
+        list.map(v => `<tr><td><div class="faRow"><b>${escapeHtml(v.name || "–")}</b>${cell(v.phone)}${cell(v.email)}<span>${escapeHtml(v.notes || "")}</span></div></td></tr>`).join("");
+    }).join("");
   }
 
   function sorted(list){
@@ -2099,6 +2237,13 @@
       if(v && v.group === "Brothers" && (v.privilege === "Elder" || v.privilege === "MS")){
         v.standing = "exemplary";
       }
+    }
+
+    if(printFA){
+      printGroup.innerHTML = escapeHtml(t("faHeading")) + `<span class="faSub">${escapeHtml(t("faHeadingSub"))}</span>`;
+      tbody.innerHTML = firstAidHtml();
+      emptyState.style.display = "none";
+      return;
     }
 
     if(printBoth){
@@ -2144,9 +2289,8 @@
     if(g === "Brothers"){
       base.privilege = "Publisher";
       base.familyHead = false;
-    } else {
-      base.medicalExperience = false;
     }
+    base.medicalExperience = false;
 
     data.push(base);
     persist();
@@ -2196,7 +2340,17 @@
   // Toolbar events
   $("addBtn").addEventListener("click", addRow);
   $("printBtn").addEventListener("click", () => window.print());
+  $("printFaBtn").addEventListener("click", () => {
+    if(!data.some(v => v.medicalExperience)){ toast(t("faNone")); return; }
+    printBoth = false; document.body.classList.remove("printBoth");
+    printFA = true;
+    document.body.classList.add("printFA");
+    render();
+    setTimeout(() => window.print(), 30);
+    setTimeout(restoreFromPrintBoth, 20000);
+  });
   $("printBothBtn").addEventListener("click", () => {
+    printFA = false; document.body.classList.remove("printFA");
     printBoth = true;
     document.body.classList.add("printBoth");
     render();
@@ -2205,19 +2359,24 @@
     setTimeout(restoreFromPrintBoth, 20000);
   });
   function restoreFromPrintBoth(){
-    if(!printBoth) return;
-    printBoth = false;
-    document.body.classList.remove("printBoth");
+    if(!printBoth && !printFA) return;
+    printBoth = printFA = false;
+    document.body.classList.remove("printBoth", "printFA");
     render();
   }
   window.addEventListener("focus", restoreFromPrintBoth);
-  window.addEventListener("afterprint", () => {
-    if(printBoth){
-      printBoth = false;
-      document.body.classList.remove("printBoth");
-      render();
-    }
-  });
+  window.addEventListener("afterprint", restoreFromPrintBoth);
+  window.addEventListener("beforeprint", () => { applyPlanColor.printing = true; applyPlanColor(); });
+  window.addEventListener("afterprint", () => { applyPlanColor.printing = false; applyPlanColor(); });
+
+  // v2.7.0: Farbauswahl
+  $("colorBtn").addEventListener("click", () => { const b = $("colorBar"); b.hidden = !b.hidden; $("colorBtn").setAttribute("aria-expanded", String(!b.hidden)); });
+  $("colorDefault").addEventListener("click", () => setPlanColor(""));
+  $("colorPick").addEventListener("input", (e) => setPlanColor(e.target.value));
+  $("colorHex").addEventListener("input", (e) => e.target.classList.toggle("bad", !normHex(e.target.value)));
+  $("colorHex").addEventListener("change", (e) => { if(normHex(e.target.value)) setPlanColor(e.target.value); else applyPlanColor(); });
+  $("colorCopy").addEventListener("click", () => copyWithFeedback($("colorCopy"), $("colorHex").value, t("copied")));
+  $("colorFav").addEventListener("click", () => { toggleFav($("colorHex").value); applyPlanColor(); });
 
   function syncToggles(){
     const lang = ($("langSwitch") && $("langSwitch").value) || "en";
@@ -2371,7 +2530,8 @@
       app: "Volunteers List (Universal)",
       version: "1.0",
       exportedAt: new Date().toISOString(),
-      header: { title: cfg.title, subtitle: cfg.subtitle },
+      header: { title: cfg.title, subtitle: cfg.subtitle, color: normHex(cfg.color) },
+      favColors: loadFavs(),
       lang: currentLang,
       count: data.length,
       data
@@ -2442,10 +2602,13 @@
       if(parsed && parsed.header && typeof parsed.header === "object"){
         cfg.title = String(parsed.header.title || cfg.title);
         cfg.subtitle = String(parsed.header.subtitle || cfg.subtitle);
+        if(typeof parsed.header.color === "string") cfg.color = normHex(parsed.header.color);
         hdrTitle.textContent = cfg.title;
         hdrSubtitle.textContent = cfg.subtitle;
         persistCfg();
       }
+      if(parsed) mergeFavs(parsed.favColors);
+      applyPlanColor();
 
       let incoming = null;
       if(Array.isArray(parsed)) incoming = parsed;
@@ -2501,7 +2664,7 @@
     document.querySelectorAll(".notesLine").forEach(inp => {
       const orig = inp.value || "";
       __printNotes.set(inp, orig);
-      const max = 45;
+      const max = inp.closest(".rowBottom.brothers") ? 28 : 45;
       if(orig.length > max){
         inp.value = orig.slice(0, max-1) + "…";
       }
@@ -3057,9 +3220,8 @@
       if(p.group === "Brothers"){
         v.privilege = p.privilege;
         v.familyHead = !!p.famHead;
-      } else {
-        v.medicalExperience = false;
       }
+      v.medicalExperience = false;
       data.push(v);
       added++;
     }
