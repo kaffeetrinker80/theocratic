@@ -7,8 +7,8 @@
   "scope": "/theocratic/index.html",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f3f6fa",
-  "theme_color": "#172f4d",
+  "background_color": "#12151a",
+  "theme_color": "#12151a",
   "icons": [
     {
       "src": "android-chrome-192x192.png",
